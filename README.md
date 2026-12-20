@@ -6,19 +6,38 @@
 
 **Gebouwd door PortalPC** · Meer informatie via [info@portalpc.be](mailto:info@portalpc.be)
 
-## Download versie 3.1
+## Download versie 3.2
 
 | Toestel | Download of webapp | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.1/MijnHuis3D-Eigen-Woning-3.1.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.1/MijnHuis3D-Eigen-Woning-3.1-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
-| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.1/MijnHuis3D-Eigen-Woning-3.1-Windows-x64.zip)** | Windows x64 met een moderne browser |
-| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.1/MijnHuis3D-Eigen-Woning-3.1-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.2/MijnHuis3D-Eigen-Woning-3.2.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.2/MijnHuis3D-Eigen-Woning-3.2-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
+| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.2/MijnHuis3D-Eigen-Woning-3.2-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.2/MijnHuis3D-Eigen-Woning-3.2-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
 | iPhone en iPad · webapp | **[Open in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/)** | Recente Safari · [Zet op beginscherm](#iphone-en-ipad) |
 
 Je begint op elk toestel met een eigen lege woning. De apps werken zelfstandig en synchroniseren onderling geen gegevens.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.1) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.2) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+
+## Nieuw in 3.2
+
+Tijdens het luisteren houdt de **minispeler** de zender in beeld. Je kunt je huis bedienen, pauzeren en de speler verplaatsen. Je hebt internet nodig. De tablet met Eigen Woning ontvangt de radiostream rechtstreeks. De studio opent in de speler van de omroep.
+
+### Niko II en Qbus
+
+- Voor **Niko Home Control II** activeer je de [Hobby API bij Niko](https://guide.niko.eu/nl/connhc2/lv/hobby-api). Gebruik bijvoorbeeld de [Home Assistant-integratie voor generatie II](https://github.com/joleys/niko-home-control-II). Vul je persoonlijke toegang uitsluitend in bij die integratie. Selecteer in Mijn tools → IP & domotica het type Niko Home Control II en koppel je apparaten aan de ingelezen bronnen. De knop voor generatie I werkt alleen bij een controller van generatie I.
+- Voor een **Qbus CTD** gebruik je de [lokale Qbus MQTT-gateway](https://github.com/Qbus-iot/qbus-mqttgw) op een geschikte Linux-host, met een eigen MQTT-server. Koppel die server in Home Assistant via MQTT en voeg [Qbus](https://www.home-assistant.io/integrations/qbus/) toe. Kies daarna per lamp of schakelaar Qbus en de juiste bron. Het adres van de controller alleen volstaat hiervoor niet.
+
+Kies **Mijn tools → IP & domotica → Domotica**, vul het adres van je eigen controller in en kies **Verbinden via IP**. Controleer het adres voordat je de installatie in Home Assistant bevestigt. Dit werkt voor Niko Home Control I op poort 8000 en voor IPBuilding met de al geïnstalleerde community-integratie op poort 30200. Home Assistant controleert je rechten en de controller. Kies daarna je apparaten bij Koppelingen. Met **Bewaren** bewaar je alleen een lokale vermelding.
+
+In **Mijn tools** staan vier extra knoppen. De bestaande favorieten blijven op je toestel.
+
+- **IP & domotica** bewaart een naam, een lokaal IPv4-adres en eventueel een poort. Kies bij een IP-camera het juiste protocol. Kopieer de host voor [ONVIF](https://www.home-assistant.io/integrations/onvif/) of de streambron voor [Generic Camera](https://www.home-assistant.io/integrations/generic/). Vul wachtwoorden alleen in bij Home Assistant. Controleer het beeld daar, kies de camera onder Camera’s en wijs de videobron toe via **Wijzigen**. Een opgeslagen adres is nog geen liveverbinding. De kijker probeert een onderbroken stream opnieuw te openen. Een bewust gestopte camera blijft dicht.
+- Voor [Niko Home Control I](https://www.home-assistant.io/integrations/niko_home_control/) gebruik je de Home Assistant-integratie. Voor [Niko II](https://guide.niko.eu/nl/connhc2/lv/hobby-api) heb je een passende koppeling met de Hobby API nodig. [IPBuilding](https://github.com/markminnoye/HA-IPBuilding) werkt via een aparte community-integratie voor de IPBox. [Qbus](https://www.home-assistant.io/integrations/qbus/) gebruikt een MQTT-gateway. Kies zelf een beschikbare bron per apparaat. Deze hulpmiddelen installeren geen integraties op je controller.
+- **Tv & audio** toont toegestane mediaspelers uit je Home Assistant. Gebruik daarvoor bijvoorbeeld Google Cast of de integratie van je tv-merk. Selecteer de speler bij Koppelingen. Afspelen en pauzeren hangen af van je apparaat. Voor **Muziek & Bluetooth** koppel je je speaker eerst in de systeeminstellingen. Spotify, SoundCloud en andere diensten openen in hun eigen speler. Abonnementen en aanmeldingen blijven bij de aanbieder.
+- **Persoonsmelding** maakt een voorstel voor een Home Assistant-automatisering. Controleer en bewaar de YAML zelf in Home Assistant. Voor een gesproken waarschuwing heb je een ondersteunde luidspreker en spraakdienst nodig. Je hebt ook een persoonsdetector, gekoppelde telefoon en betrouwbare aanwezigheid per bewoner nodig. De regel blijft stil als een bron ontbreekt of de afwezigheid onzeker is. Geen automatische activering bij het installeren.
+
 
 ## Je eigen beginscherm in drie stappen
 
@@ -249,13 +268,13 @@ Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bi
 
 | Bestand | SHA-256 |
 | --- | --- |
-| Windows-installer | `6d10d1af6c47fe7a41a294c116214cad7daeef8a256d2dc94a4791f4a648ce9c` |
-| APK | `ef4493749e610d59ef3691462f55fdccd9fcdd2f5482f2374738d13fd7047a9f` |
-| Windows-zip | `f64ff6e047a35d668c77c9574432065179378c0f6256594716e273eb1230dc62` |
-| Mac-zip | `6e6a982929580447ee75cf0aa7bf4fe517b926fe993748618bd779370f6f04ef` |
+| Windows-installer | `0e24c36224f0fca95a3c29b6c0389645ca71b321bf5d191f42c54a03f960971b` |
+| APK | `84b6c153a3692adcf7f9ba5b40263a4eb1c20ce33f686c4ef6d5d0673914acb2` |
+| Windows-zip | `73f00a6eace579838f6476d6b2172a44ae38a455f54e6a64ddaeeff8923f2378` |
+| Mac-zip | `66b096b928d38eb41718ceafd6508a948d6faf298532881a5fe495876b45d221` |
 
-Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-3.1-macOS-universal.zip`.
+Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-3.2-macOS-universal.zip`.
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-3.1*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-3.2*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
