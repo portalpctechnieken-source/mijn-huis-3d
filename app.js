@@ -263,7 +263,9 @@ function door(cams){
 $('bellSave').onclick=()=>{
   const sensor=$('bellSensor').value,cam=$('bellCam').value;
   if(sensor&&!cam||!sensor&&cam){put('bellStatus','Kies een signaal én een camera of zet beide op Geen.');return}
-  sensorConfig={sensor,cam};save('bell',sensorConfig);lastEvent='';
+  sensorConfig={sensor,cam};save('bell',sensorConfig);
+  const baseline=states.find(x=>x.entity_id===sensor);
+  lastEvent=good(baseline)?baseline.state:'';
   if(sensor)tone(true);
   put('bellStatus',sensor?'Elke nieuwe gebeurtenis van dit signaal opent het beeld. Test de toon na opnieuw openen.':'Automatisch openen uit.');
 };
