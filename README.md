@@ -2,6 +2,8 @@
 
 Bekijk je stroomverbruik in een 3D-huis, bedien lampen en stopcontacten en houd je afspraken bij. Via je eigen Home Assistant kun je ook camera’s, een deurbel en verwarming toevoegen en opdrachten naar Google Home sturen. Je begint met een lege woning. Een P1-meter is optioneel.
 
+**Gebouwd door PortalPC** · Meer informatie via [info@portalpc.be](mailto:info@portalpc.be)
+
 ## Download versie 0.5
 
 | Toestel | Download of webapp | Vereisten |
