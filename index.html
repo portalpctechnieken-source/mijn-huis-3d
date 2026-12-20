@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08151f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mijn Huis 3D">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GqsWfEjHm73zbHa7lGbVXfv95jxypKuCtjd6kntjIRA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: wss:; media-src 'self' blob: https:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Mijn Huis 3D</title>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./app.css">
+<link rel="stylesheet" href="./energy.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="brand" data-go="home" aria-label="Mijn Huis 3D"><img src="./icon-180.png" alt="" width="42" height="42"><span>Mijn Huis <em>3D</em></span></button>
+  <div class="top-actions"><button id="linkStatus" data-open="connect" class="pill"><i></i><span>Koppelen</span></button><button class="round" data-open="settings" aria-label="Instellingen" data-icon="settings"></button></div>
+</header>
+<noscript>Schakel JavaScript in om je woning te bekijken.</noscript>
+<div id="alert" hidden><button data-go="energy"></button></div>
+<main>
+<section id="home" class="view">
+  <div class="headline"><div><p id="today" class="eyebrow">Overzicht</p><h1 id="houseTitle">Mijn woning</h1></div><div class="seg" id="theme" aria-label="Weergave" role="group"><button data-theme="day" data-icon="sun" aria-label="Dag"></button><button data-theme="night" data-icon="moon" aria-label="Nacht"></button></div></div>
+  <div class="grid">
+    <div class="hero" id="hero">
+      <div id="scene"></div>
+      <img id="photo" src="./house-day.png" alt="Huis met zonnepanelen en tuin" hidden>
+      <div class="hero-tools"><div class="seg"><button id="model" data-icon="cube">3D</button><button id="flat" data-icon="photo">Foto</button></div><button id="resetView" class="round" data-icon="reset" aria-label="Beginhoek herstellen"></button><button id="wideView" class="round" data-icon="expand" aria-label="Vergroten"></button></div>
+    </div>
+    <div class="side">
+      <div id="invitation" class="connect-card"><span class="icon-pad" data-icon="link"></span><div><h2>Verbind je huis</h2><p>Koppel Home Assistant voor actuele metingen, verlichting en camera’s.</p></div><button class="arrow" data-icon="right" data-open="connect" aria-label="Home Assistant koppelen"></button></div>
+      <div class="tiles">
+        <button data-go="energy"><span data-icon="bolt">Netvermogen</span><strong id="power">—</strong></button>
+        <button data-go="devices"><span data-icon="heat">Binnen</span><strong id="inside">—</strong></button>
+        <button data-go="devices"><span data-icon="light">Verlichting</span><strong id="lights">—</strong></button>
+        <button data-go="energy"><span data-icon="wallet">Deze maand</span><strong id="cost">—</strong></button>
+      </div>
+      <div class="actions">
+        <button class="rowlink" data-go="cameras" data-icon="cam">Camera’s en deurbel<span data-icon="right"></span></button>
+        <button class="rowlink" data-go="more" data-icon="list">Boodschappen en agenda<span data-icon="right"></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="view" id="devices" hidden>
+  <h1>Apparaten</h1><p class="intro">Lampen, stopcontacten en verwarming uit Home Assistant.</p>
+  <div class="empty"></div><div id="deviceList" class="cards"></div>
+</section>
+<section class="view" id="cameras" hidden>
+  <h1>Camera’s</h1><p class="intro">Kies een camera voor livebeeld. Tik op het beeld om het geluid aan te zetten.</p>
+  <div class="empty"></div><div class="cards" id="cameraList"></div>
+  <div class="panel" id="bellOptions" hidden><h2>Bij aanbellen</h2><p>Kies de drukknop van je bel en de bijbehorende camera. Houd de app zichtbaar en je scherm ontgrendeld.</p>
+    <label>Belsignaal<select id="bellSensor"></select></label><label>Camera<select id="bellCam"></select></label>
+    <button id="bellSave" class="primary">Bewaren en beltoon testen</button><p id="bellStatus" role="status"></p>
+  </div>
+</section>
+<section class="view" id="energy" hidden>
+  <h1>Energie</h1><p class="intro">Kies je meters uit Home Assistant en bepaal je eigen grens.</p><div class="empty"></div><div class="power-card"></div>
+</section>
+<section class="view" id="more" hidden>
+  <h1>Meer</h1><div class="cards">
+    <div class="panel"><h2 data-icon="list">Boodschappen</h2>
+      <form id="shopForm" class="inline"><input name="name" placeholder="Wat heb je nodig?" maxlength="100" required aria-label="Boodschap"><button class="primary" data-icon="plus" aria-label="Toevoegen"></button></form>
+      <ul id="shopping"></ul>
+    </div>
+    <div class="panel"><h2 data-icon="calendar">Mijn agenda</h2>
+      <form id="planForm"><input name="name" placeholder="Afspraak of herinnering" maxlength="100" required aria-label="Afspraak"><div class="inline"><input type="datetime-local" name="when" required aria-label="Tijdstip"><button class="primary" data-icon="plus" aria-label="Afspraak toevoegen"></button></div></form>
+      <ul id="agenda"></ul><small>Je lijst en afspraken staan alleen op dit toestel. Je krijgt geen melding als de app gesloten is.</small>
+    </div>
+  </div>
+  <div class="actions">
+    <button data-open="connect" class="rowlink" data-icon="link">Home Assistant<span data-icon="right"></span></button>
+    <button data-open="settings" class="rowlink" data-icon="settings">Naam, weergave en gegevens<span data-icon="right"></span></button>
+    <button data-open="install" class="rowlink" data-icon="share">Op beginscherm zetten<span data-icon="right"></span></button>
+  </div>
+  <p class="footnote">Mijn Huis 3D · Eigen Woning · Webapp 0.5<br><a href="https://github.com/portalpctechnieken-source/mijn-huis-3d#readme" target="_blank" rel="noopener noreferrer">Handleiding op GitHub</a></p>
+</section>
+</main>
+<nav id="tabs" aria-label="Onderdeel"><button data-go="home" data-icon="house" aria-current="page">Huis</button><button data-go="devices" data-icon="plug">Apparaten</button><button data-go="cameras" data-icon="cam">Camera’s</button><button data-go="energy" data-icon="bolt">Energie</button><button data-go="more" data-icon="dots">Meer</button></nav>
+<dialog id="connect">
+  <div class="head"><h2>Home Assistant</h2><button class="round" data-close data-icon="close" aria-label="Sluiten"></button></div>
+  <p id="authText" role="status">Voer het beveiligde adres van je eigen Home Assistant in. Je meldt je daar aan.</p>
+  <form id="loginForm">
+    <label>Je eigen HTTPS-adres<input id="address" type="url" required placeholder="https://mijnhuis.example" autocapitalize="none" autocomplete="off" spellcheck="false"></label>
+    <button type="submit" class="primary">Verder naar Home Assistant</button>
+    <p>Gebruik alleen een adres dat je herkent, met een geldig certificaat. Een lokaal HTTP-adres of het adres van een losse P1-meter werkt hier niet.</p>
+  </form>
+  <button id="logout" class="secondary" hidden>Verbinding verbreken</button>
+  <small>De webapp bewaart de toegang alleen zolang ze draait. Open na opnieuw starten deze koppeling opnieuw. Je kunt je eigen lijst en agenda ook zonder koppeling gebruiken.</small>
+</dialog>
+<dialog id="settings">
+  <div class="head"><h2>Jouw woning</h2><button class="round" data-close data-icon="close" aria-label="Sluiten"></button></div>
+  <form id="preferences">
+    <label>Naam van je woning<input id="homeName" required maxlength="45" autocomplete="off"></label>
+    <label>Weergave<select id="mode"><option value="day">Dag</option><option value="night">Nacht</option><option value="auto">Automatisch · 7 tot 21 uur dag</option></select></label>
+    <button class="primary">Opslaan</button>
+  </form>
+  <button data-open="install" data-icon="share" class="secondary">Op beginscherm zetten</button>
+  <details><summary>Gegevens op dit toestel</summary><p>Je kunt de verbinding, meterkeuzes, tarieven, agenda en boodschappen van deze webapp wissen. Je apparaten behouden hun instellingen.</p><button id="clear" class="secondary danger">Lokale gegevens wissen</button></details>
+</dialog>
+<dialog id="install">
+ <div class="head"><h2>Op je beginscherm</h2><button class="round" data-close data-icon="close" aria-label="Sluiten"></button></div>
+ <ol><li>Open deze pagina in <b>Safari</b> op je iPhone of iPad.</li><li>Tik op <b>Delen</b> <span data-icon="share"></span> en kies <b>Zet op beginscherm</b>.</li><li>Zet <b>Open als webapp</b> aan als die keuze er is. Tik op <b>Voeg toe</b>.</li></ol>
+ <p>Open het pictogram en stel je woning daar in. Safari en je beginschermapp kunnen elk hun eigen gegevens bewaren.</p>
+</dialog>
+<dialog id="viewer">
+  <div class="head"><h2 id="cameraTitle">Camera</h2><button class="round" data-close data-icon="close" aria-label="Beeld sluiten"></button></div>
+  <div id="media"><video id="video" playsinline muted controls hidden></video><img id="snapshot" alt="Actueel camerabeeld" hidden></div>
+  <p id="cameraState" role="status"></p>
+  <div class="inline"><button id="unmute" class="primary" hidden>Geluid aan</button><button id="pip" class="secondary" hidden>Zwevend beeld</button><button id="retry" class="secondary">Opnieuw</button></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+</body></html>
