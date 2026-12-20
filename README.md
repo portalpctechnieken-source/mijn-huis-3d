@@ -35,12 +35,30 @@ Meer uitleg van Apple vind je voor [iPhone](https://support.apple.com/nl-nl/guid
 
 - Bij **Apparaten** bedien je gekoppelde lampen en schakelaars en stel je een geschikte thermostaat in.
 - Bij **Energie → Instellen** kies je sensoren die al in Home Assistant staan, bijvoorbeeld van een P1-meter. Vul je eigen tarieven en maandbudget in. De kosten beginnen bij de eerste beschikbare beginstanden. De piekgrens staat standaard op 3 kW. Houd de app open voor piekmeldingen.
-- Bij **Camera’s** werkt livebeeld met een geschikte HLS-stream. Geluid en zwevend beeld hangen af van je camera en Safari. Als terugval kan de app foto’s verversen als je server dit toestaat. Kies voor de deurbel een specifiek druksignaal en de bijbehorende camera. Houd de webapp zichtbaar en het scherm ontgrendeld. De webapp wekt een vergrendeld toestel niet.
+- Bij **Camera’s** werkt livebeeld met een geschikte HLS-stream. Geluid en zwevend beeld hangen af van je camera en Safari. Als terugval kan de app foto’s verversen als je server dit toestaat.
 
 Dit is een webapp in testfase. De onderstaande instructies voor de APK, Windows, Mac, rechtstreeks zoeken naar een P1-meter en het gebruik van een langdurig toegangstoken gelden alleen voor de genoemde andere platformen.
 
+### Deurbel op iPhone en iPad
+
+**Met Mijn Huis 3D open** verschijnt de camera bij een druk op de bel. De webapp houdt de camera gesloten bij het laden van de eerste status of na opnieuw verbinden.
+
+1. Koppel je eigen Home Assistant. Open **Camera’s → Bij aanbellen**. Kies de drukknop van de bel en de bijbehorende camera. Als de gekozen gebeurtenis ook beweging doorgeeft, vul dan bij **Soort gebeurtenis** de exacte waarde voor aanbellen in.
+2. Tik op **Bewaren en geluid activeren** en daarna op **Test beeld en geluid**. Test de stem met iemand bij de deur. Je camera moet een HLS-stream met audio doorgeven. [Safari kan een tik vragen](https://webkit.org/blog/6784/new-video-policies-for-ios/) op **Persoon horen**. Een camerafoto heeft geen geluid. Tik na het herstarten van de app opnieuw op **Test beeld en geluid**.
+3. Gebruik op een vaste iPad **Wandstand aanzetten** om het scherm wakker te houden zolang de app vooraan staat. Gebruik bij voorkeur een lader. Het scherm blijft hierbij ontgrendeld. Bij verbergen van de webapp stopt het camerabeeld.
+
+**Op het vergrendelscherm** kan de [Home Assistant-app](https://apps.apple.com/app/home-assistant/id1099568401) een melding met geluid tonen, ook als de webapp gesloten is. iOS bepaalt of het scherm oplicht. De webapp kan je toestel niet ontgrendelen of de stem van je bezoeker afspelen terwijl het scherm vergrendeld is.
+
+1. Open de Home Assistant-app op elk toestel, koppel je eigen server en geef toestemming voor meldingen op het toegangsscherm en voor geluid.
+2. [Importeer de deurbelautomatisering in Home Assistant](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fportalpctechnieken-source%2Fmijn-huis-3d%2Fblob%2Fgh-pages%2Fdeurbel-ios.yaml) vanaf versie 2024.10. Je kunt ook [het bestand op GitHub bekijken](https://github.com/portalpctechnieken-source/mijn-huis-3d/blob/gh-pages/deurbel-ios.yaml).
+3. Maak één automatisering per toestel. Kies de drukknop, eventueel het gebeurtenistype, de camera en de ontvangende iPhone of iPad. Het cameravoorbeeld staat standaard uit voor je privacy. Wie je toegangsscherm kan zien, kan mogelijk ook het voorbeeld zien.
+4. Sla op en druk op de echte bel. Handmatig uitvoeren verstuurt geen melding. Bij ingeschakeld voorbeeld kun je [de melding ingedrukt houden voor livebeeld als de camera MJPEG ondersteunt](https://companion.home-assistant.io/docs/notifications/dynamic-content/). Controleer bij problemen ook Focus en de geluidsinstellingen.
+
+**Uitzetten** doe je in de webapp met **Bel uitzetten in deze app**. Schakel de aparte melding uit in Home Assistant bij **Automatiseringen**.
+
 ## Bijwerken vanaf een eerdere versie
 
+- **iPhone en iPad** · Open de webapp met internetverbinding en geef de update even tijd. Sluit de webapp daarna volledig en open ze opnieuw. Onder **Camera’s** zie je **Wandstand** en **Vergrendeld scherm**.
 - **Android** · Open de nieuwe APK op hetzelfde toestel en kies **Bijwerken**. Laat de bestaande app staan.
 - **Windows** · Sluit het programma, pak de nieuwe zip in een aparte map uit en open **MijnHuis.exe**. Gebruik dezelfde Windows-gebruiker en browser. Neem de oude programmamap niet over.
 - **Mac** · Stop Mijn Huis 3D, pak de Mac-zip uit en vervang de app in de map Apps. Gebruik dezelfde Mac-gebruiker en hetzelfde browserprofiel.
