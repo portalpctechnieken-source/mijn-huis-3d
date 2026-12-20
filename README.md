@@ -8,8 +8,9 @@ Bekijk je stroomverbruik in een 3D-huis, bedien lampen en stopcontacten en houd 
 | --- | --- | --- |
 | Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.5/MijnHuis3D-Eigen-Woning-0.5.apk)** | Android 8 of hoger met een actuele Android System WebView |
 | Windows-pc | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.5/MijnHuis3D-Eigen-Woning-0.5-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.5/MijnHuis3D-Eigen-Woning-0.5-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
 
-Kies het bestand voor je toestel. De APK werkt zelfstandig, ook als je pc uitstaat. De Windows-app werkt op de pc zelf. Als je beide gebruikt, stel je je woning op elk toestel apart in. De twee apps synchroniseren onderling geen gegevens.
+Je begint op elk toestel met een eigen lege woning. De drie apps werken zelfstandig en synchroniseren onderling geen gegevens.
 
 Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v0.5) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
 
@@ -19,6 +20,7 @@ Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/release
 
 - **Android** · Open de nieuwe APK op hetzelfde toestel en kies **Bijwerken**. Laat de bestaande app staan.
 - **Windows** · Sluit het programma, pak de nieuwe zip in een aparte map uit en open **MijnHuis.exe**. Gebruik dezelfde Windows-gebruiker en browser. Neem de oude programmamap niet over.
+- **Mac** · Stop Mijn Huis 3D, pak de Mac-zip uit en vervang de app in de map Apps. Gebruik dezelfde Mac-gebruiker en hetzelfde browserprofiel.
 
 Vanaf versie 0.3 kun je via **Updates → Nu controleren** de laatste publicatie opvragen. Wil je automatisch een melding? Vink **Dagelijks controleren** aan. De app kijkt bij het openen en tijdens gebruik of de vorige controle minstens 24 uur geleden was. Een nieuw versienummer verschijnt bovenaan. Tik erop om de download te openen. Je beslist zelf of je de update installeert.
 
@@ -30,8 +32,14 @@ Ook zonder geopende app kun je via GitHub een seintje krijgen. Kies bovenaan dez
 
 **Windows** · Kies **Alles uitpakken** en open **MijnHuis3D → MijnHuis.exe**. Laat de mappen `_internal` en `Licenties` bij het programma staan. Het dashboard opent in de browser. Houd het programmavenster open om metingen te verzamelen. Via **Dashboard openen** kom je terug als je de browser sluit. De Windows-app is niet digitaal ondertekend.
 
+**Mac · testversie** · Pak de zip uit en zet **Mijn Huis 3D.app** in de map **Apps**. De app is op Windows samengesteld voor beide Mac-processors en nog niet getest op een echte Mac. De app heeft geen Apple Developer ID-handtekening of notarisatie. macOS kan het openen blokkeren. Lees [Apps veilig openen op je Mac](https://support.apple.com/nl-be/102445).
+
+Bij het starten opent het dashboard in je standaardbrowser. Laat het kleine venster open om metingen te bewaren. Voor de deurbel houd je de Mac wakker en het tabblad zichtbaar. Met **Zwevend beeld** kun je geschikte livevideo in een eigen venster bekijken als je browser dat ondersteunt.
+
+Onder **Grenzen instellen** kies je de piekgrens en een eigen maandbudget. De waarschuwing start standaard bij 3 kW. Het lopende kwartier heeft een aaneengesloten meetreeks nodig. Laat het dashboard open. De kostenraming gebruikt de beschikbare standen en je eigen tarieven. Bewaar de map `~/Library/Application Support/MijnHuis3D-EigenWoning` privé. De app gebruikt de macOS-sleutelhanger voor gekoppelde apparaten.
+
 1. Geef je woning een naam. Je kunt de andere velden leeg laten.
-2. Kies **Mijn huis openen**. Kies een eigen foto via **Huisfoto** op Android of **Mijn woning** op Windows.
+2. Kies **Mijn huis openen**. Kies een eigen foto via **Huisfoto** op Android of **Mijn woning** op Windows of Mac.
 3. Voeg later een meter of een Hue Bridge toe via **Mijn huis instellen**.
 
 ## Je HomeWizard P1-meter koppelen
@@ -66,13 +74,13 @@ Onder **Vandaag gemeten → Kosten en tarieven** zie je de kosten per post. De a
 
 ## Lampen en stopcontacten toevoegen
 
-Open **Apparaten** op Android of **Apparaten & verlichting** op Windows.
+Open **Apparaten** op Android of **Apparaten & verlichting** op Windows of Mac.
 
 | Systeem | Zo koppel je het |
 | --- | --- |
 | Philips Hue | Vul bij **Mijn huis instellen** het adres van je Hue Bridge in. Druk op de ronde knop van de bridge en kies binnen 30 seconden **Hue koppelen**. |
 | Shelly Gen2 of nieuwer | Vul de naam, het lokale IPv4-adres, het type en het kanaal in. Het eerste kanaal is 0. De app ondersteunt lokale RPC zonder aanmelding. |
-| Tuya of Smart Life · alleen Windows | Voor ondersteunde lokale schakelaars heb je het apparaat-ID, de lokale sleutel, het IP-adres, de protocolversie en het aan/uit-datapunt nodig. |
+| Tuya of Smart Life · Windows en Mac | Voor ondersteunde lokale schakelaars heb je het apparaat-ID, de lokale sleutel, het IP-adres, de protocolversie en het aan/uit-datapunt nodig. |
 
 Ondersteuning verschilt per model en firmware. Dit is een testversie. Een rechtstreekse My Chacon/DiO-koppeling is niet inbegrepen.
 
@@ -92,7 +100,7 @@ Hiervoor heb je een eigen, werkende [Home Assistant](https://www.home-assistant.
 | Verwarming | Bekijk de gemeten en ingestelde temperatuur. Bij een geschikte thermostaat kun je de doeltemperatuur aanpassen en **Verwarmen** of **Uit** kiezen. Ondersteuning hangt af van de standen en temperatuurlimieten in Home Assistant. |
 | Lamp of schakelaar | Kies **Aan** of **Uit**. De app vraagt de stand opnieuw op bij Home Assistant. |
 
-### Livebeeld en geluid op Android en Windows
+### Livebeeld en geluid op Android, Windows en Mac
 
 De speler vraagt de stream op via je eigen Home Assistant. Controleer eerst of je daar livebeeld en geluid hebt. Je camera moet een HLS-stream via de [Stream-integratie van Home Assistant](https://www.home-assistant.io/integrations/stream/) kunnen leveren. Gebruik bij voorkeur **H.264-video met AAC-audio**. Het beeld kan enkele seconden achterlopen. De app kan geluid van de camera afspelen. Terugspreken wordt niet ondersteund.
 
@@ -136,6 +144,8 @@ De speler gebruikt [hls.js 1.7.5](https://github.com/video-dev/hls.js). De Andro
 
 De Windows-zip bevat licenties van de gebruikte bibliotheken in de map `Licenties`. Voor het zoeken van een meter gebruikt de Windows-app python-zeroconf 0.148.0. Deze bibliotheek is vervangbaar. Zie `Licenties/zeroconf/LEESMIJ.txt` voor de instructies.
 
+Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bijbehorende bibliotheken. De meegeleverde handleiding wijst de mappen aan.
+
 <details>
 <summary>Downloads controleren met SHA-256</summary>
 
@@ -143,6 +153,9 @@ De Windows-zip bevat licenties van de gebruikte bibliotheken in de map `Licentie
 | --- | --- |
 | APK | `b6d5ddb1fdb42147f4c5a9cbe8ab5ae1a10938fd4116fa5b19361dfe9242a06f` |
 | Windows-zip | `422776589bf531d58c1e0cbe420a98b39937905822d9628acd1dc16799f4414e` |
+| Mac-zip | `00b249f3e1e248f6618ffe40dfebd03a78d5fbedb737c7237305b88c577ad5c5` |
+
+Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-0.5-macOS-universal.zip`.
 
 In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-0.5*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
