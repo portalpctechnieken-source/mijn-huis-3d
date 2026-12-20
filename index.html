@@ -16,11 +16,12 @@
 <link rel="stylesheet" href="./app.css">
 <link rel="stylesheet" href="./energy.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<link rel="stylesheet" href="support.css"><script src="support.js" data-product="Webapp" data-version="0.6"></script>
 <script type="module" src="./app.js"></script>
 </head>
 <body>
 <header class="top">
-  <button class="brand" data-go="home" aria-label="Mijn Huis 3D"><img src="./icon-180.png" alt="" width="42" height="42"><span>Mijn Huis <em>3D</em></span></button>
+  <button class="brand" data-go="home" aria-label="Mijn Huis 3D"><img src="./icon-180.png" alt="" width="42" height="42"><span>Mijn Huis <em>3D</em><small class="portal-credit">Gebouwd door PortalPC</small></span></button>
   <div class="top-actions"><button id="linkStatus" data-open="connect" class="pill"><i></i><span>Koppelen</span></button><button class="round" data-open="settings" aria-label="Instellingen" data-icon="settings"></button></div>
 </header>
 <noscript>Schakel JavaScript in om je woning te bekijken.</noscript>
@@ -115,9 +116,10 @@
   <div class="actions">
     <button data-open="connect" class="rowlink" data-icon="link">Home Assistant<span data-icon="right"></span></button>
     <button data-open="settings" class="rowlink" data-icon="settings">Naam, weergave en gegevens<span data-icon="right"></span></button>
+    <button type="button" aria-haspopup="dialog" data-portal-support>Fout melden</button>
     <button data-open="install" class="rowlink" data-icon="share">Op beginscherm zetten<span data-icon="right"></span></button>
   </div>
-  <p class="footnote">Mijn Huis 3D · Eigen Woning · Webapp 0.5<br><strong>Gebouwd door PortalPC</strong><br>Meer informatie via <a href="mailto:info@portalpc.be">info@portalpc.be</a><br><a href="https://github.com/portalpctechnieken-source/mijn-huis-3d#readme" target="_blank" rel="noopener noreferrer">Handleiding op GitHub</a></p>
+  <p class="footnote">Mijn Huis 3D · Eigen Woning · Webapp 0.6<br><strong>Gebouwd door PortalPC</strong><br>Meer informatie via <a href="mailto:info@portalpc.be">info@portalpc.be</a><br><a href="https://github.com/portalpctechnieken-source/mijn-huis-3d#readme" target="_blank" rel="noopener noreferrer">Handleiding op GitHub</a></p>
 </section>
 </main>
 <nav id="tabs" aria-label="Onderdeel"><button data-go="home" data-icon="house" aria-current="page">Huis</button><button data-go="devices" data-icon="plug">Apparaten</button><button data-go="cameras" data-icon="cam">Camera’s</button><button data-go="energy" data-icon="bolt">Energie</button><button data-go="more" data-icon="dots">Meer</button></nav>
@@ -140,6 +142,7 @@
     <button class="primary">Opslaan</button>
   </form>
   <button data-open="install" data-icon="share" class="secondary">Op beginscherm zetten</button>
+  <button type="button" aria-haspopup="dialog" data-portal-support>Fout melden</button>
   <details><summary>Gegevens op dit toestel</summary><p>Je kunt de verbinding, meterkeuzes, tarieven, agenda en boodschappen van deze webapp wissen. Je apparaten behouden hun instellingen.</p><button id="clear" class="secondary danger">Lokale gegevens wissen</button></details>
 </dialog>
 <dialog id="install">

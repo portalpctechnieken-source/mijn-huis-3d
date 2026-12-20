@@ -93,6 +93,7 @@ export function installBell({read,save,good,label,watch,tell}){
   function arm(){
     armed=true;
     const played=tone(true);
+    if(!played)window.PortalLog?.mark('BEL-01');
     readyMessage(played?'Bel actief. De app probeert ook de stem af te spelen. Gebruik zo nodig Persoon horen.':'Bel actief. Geen testtoon beschikbaar. Controleer het mediavolume.',!played);
   }
   function ring(test=false){

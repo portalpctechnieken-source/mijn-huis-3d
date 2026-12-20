@@ -34,7 +34,7 @@ function tell(msg){
 }
 const prefix='mh.ios.home.v1.';
 function read(key,def){try{return JSON.parse(localStorage.getItem(prefix+key))??def}catch{return def}}
-function save(key,v){try{localStorage.setItem(prefix+key,JSON.stringify(v))}catch{tell('Opslaan lukt niet. Controleer je browseropslag.')}}
+function save(key,v){try{localStorage.setItem(prefix+key,JSON.stringify(v))}catch{window.PortalLog?.mark('DATA-01');tell('Opslaan lukt niet. Controleer je browseropslag.')}}
 let mode=read('mode','day'),page='home',model,photo=read('photo',false),power=null,night=false;
 let status='offline',states=[];
 const ha=createHA({onStatus:connection,onStates:update});
@@ -99,6 +99,7 @@ const energy=installEnergy($('energy'),{onChange:r=>{
 }});
 function connection(s){
   status=s.state;
+  if(status==='error')window.PortalLog?.mark('HA-01');
   const online=status==='online',busy=status==='connecting';
   const label={online:'Verbonden',connecting:'Verbinden',offline:'Koppelen',error:'Opnieuw'};
   $('linkStatus').classList.toggle('online',online);$('linkStatus').lastElementChild.textContent=label[status];
@@ -109,9 +110,9 @@ function connection(s){
   if(status==='error'&&!$('connect').open)openDialog('connect');
 }
 $('loginForm').onsubmit=async e=>{
-  e.preventDefault();try{await ha.login($('address').value.trim())}catch(err){put('authText',err.message)}
+  e.preventDefault();try{await ha.login($('address').value.trim())}catch(err){window.PortalLog?.mark('HA-01');put('authText',err.message)}
 };
-$('logout').onclick=async()=>{await ha.logout();$('address').value=''};
+$('logout').onclick=async()=>{await ha.logout();window.PortalLog?.reset();$('address').value=''};
 const label=s=>s.attributes.friendly_name||s.entity_id;
 const good=s=>!!s&&!['unavailable','unknown'].includes(s.state);
 function noItems(id,n,empty){

@@ -133,6 +133,7 @@ export function createPlayer({ha,openDialog,put,label,good,states,isArmed=()=>fa
       status('Foto ontvangen om '+time+' · '+(s.photo?'zonder geluid':'video laden…'));
     }catch{
       if(valid(s)&&s.photo){
+        window.PortalLog?.mark('CAM-02');
         clearPhoto();status('Geen camerabeeld ontvangen. Controleer Home Assistant en tik op Opnieuw.');
       }
     }finally{
@@ -142,6 +143,7 @@ export function createPlayer({ha,openDialog,put,label,good,states,isArmed=()=>fa
   }
   function failed(s){
     if(!valid(s)||s.photo)return;
+    window.PortalLog?.mark('CAM-01');
     if(s.source&&!s.second){
       // De huidige stream kan verlopen zijn. Behoud ook een handmatig gekozen demping.
       return start(s.id,s.ring,true,!muted());

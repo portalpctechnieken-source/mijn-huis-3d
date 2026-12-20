@@ -1,0 +1,32 @@
+/* PortalPC support is scoped so the controls cannot cover the home or camera. */
+body button[data-portal-support],#homeSetup button[data-portal-support],#woning button[data-portal-support]{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;background:#142f3e;color:#b9f4e3;border:1px solid #345463;border-radius:12px;padding:12px 15px;font-size:15px;line-height:1.35;cursor:pointer;font-weight:600;white-space:normal;text-align:left;letter-spacing:normal}
+button[data-portal-support]::after{content:'›';font-size:21px;line-height:1}
+#portalHelp,#woning #portalHelp{color-scheme:dark;box-sizing:border-box;position:fixed;inset:0;margin:auto;background:#102331;border:1px solid #456275;color:#f2f8fb;box-shadow:0 12px 48px #020e1a88;border-radius:22px;width:min(516px,94vw);height:fit-content;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:clamp(16px,4vw,25px);text-align:left;font:normal 15px/1.45 system-ui,sans-serif;letter-spacing:normal}
+#portalHelp:not([open]){display:none!important}
+#portalHelp[open]{display:block}
+#portalHelp::backdrop{background:rgba(1,9,16,.76)}
+#portalHelp *{box-sizing:border-box}
+#portalHelp .ph-head,#portalHelp .ph-row,#portalHelp .ph-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#portalHelp .ph-row{margin:12px 0 4px}
+#portalHelp .ph-head small{color:#8cead0;font:600 14px/1.4 system-ui,sans-serif}
+#portalHelp h2{color:#f3f8fa;font:650 24px/1.3 system-ui,sans-serif;margin:2px 0 0;text-transform:none;letter-spacing:-.4px}
+#portalHelp p{margin:13px 0;color:#d9e8ef;font:400 15px/1.5 system-ui,sans-serif}
+#portalHelp label{display:block;color:#edf6fb;font:600 15px/1.4 system-ui,sans-serif}
+#portalHelp textarea,#portalHelp select{color:#f3f8fb;background:#081926;border:1px solid #39596c;border-radius:11px;width:100%;display:block;padding:10px 12px;min-height:44px;min-width:0;margin:6px 0 0;font:400 16px/1.4 system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+#portalHelp textarea{font:400 14px/1.45 ui-monospace,Consolas,monospace;height:152px;resize:vertical;white-space:pre;user-select:text;-webkit-user-select:text}
+#portalHelp .ph-notes{white-space:pre-line;font-size:14px;color:#ffe1a3;margin:8px 0}
+#portalHelp .ph-info{color:#b4cad8;font-size:14px}
+#portalHelp [role=status]{color:#86ebca;margin:0}
+#portalHelp button,#portalHelp a{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:1px solid #416579;border-radius:11px;color:#f7fbff;background:#1a3a4d;font:600 15px/1.3 system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:normal;text-align:center;letter-spacing:normal}
+#portalHelp [data-dismiss]{flex:none;width:44px;font-size:24px;padding:0}
+#portalHelp .ph-actions>*{flex:1 1 152px}
+#portalHelp [data-email]{background:#86e6c6;color:#082720;border-color:#86e6c6}
+#portalHelp [data-erase]{background:transparent;color:#aad5e7;font-size:14px;padding:6px 4px;border:none}
+#portalHelp [data-erase]:disabled{opacity:.55;cursor:default}
+#portalHelp :focus-visible,[data-portal-support]:focus-visible{outline:3px solid #ffcc78;outline-offset:2px}
+#portalHelp button:enabled:hover,#portalHelp a:hover,[data-portal-support]:hover{filter:brightness(1.13)}
+.brand .portal-credit,.top .brand .portal-credit,#woning .home-nav .brand .portal-credit{display:block;letter-spacing:0;font:500 12px/1.25 system-ui,sans-serif;text-transform:none;color:#b6d6df;white-space:nowrap;margin-top:3px}
+#homeSetup #profileFields .portal-contact{display:grid;gap:6px;grid-column:1/-1}
+#homeSetup #profileFields .portal-contact small{color:#b6d6df;letter-spacing:0;font:500 13px/1.4 system-ui,sans-serif}
+@media(max-width:470px){.brand .portal-credit,.top .brand .portal-credit{font-size:11px}}
+@media(max-width:370px){.top .brand img{display:none}.top .brand .portal-credit{font-size:10px}.top .brand>span{text-align:left}}
