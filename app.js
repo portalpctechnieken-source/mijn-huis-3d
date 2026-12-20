@@ -38,6 +38,78 @@ function save(key,v){try{localStorage.setItem(prefix+key,JSON.stringify(v))}catc
 let mode=read('mode','day'),page='home',model,photo=read('photo',false),power=null,night=false;
 let status='offline',states=[];
 const ha=createHA({onStatus:connection,onStates:update});
+// Public tools receive minimal observations. Never expose raw HA attributes or retain a previous connection.
+const toolPrivate=/(?:password|passwd|wachtwoord|passcode|secret|geheim|private|prive|token|credential|api[ _-]?key|sleutel|cookie|(?:^|[^a-z0-9])(?:code|pin|pincode|key|otp|totp|auth|ssid|url|uri|email|address|adres|barcode|qr)(?:$|[^a-z0-9])|https?:|:\/\/|www\.|[\x00-\x1f<>@\\])/i;
+const toolValue=/^(?:[+-]?(?:[0-9]{1,18}(?:\.[0-9]{1,18})?|\.[0-9]{1,18})(?:e[+-]?[0-9]{1,3})?|on|off|open|closed|active|inactive|online|offline|available|unavailable|unknown|idle|busy|pending|paused|printing|preparing|slicing|heating|cooling|running|stopped|ready|working|standby|waiting|starting|finishing|finished|complete|completed|done|failed|error|fault|cancelled|canceled|success|ok|normal|warning|critical|sleeping|connected|disconnected|charging|discharging|charged|not_charging|full|empty|low|high|importing|exporting|producing|consuming|home|away|aan|uit|bezig|gereed|klaar|verbonden|actief|inactief|gepauzeerd|gestopt|fout|laden|ontladen|vol|leeg)$/i;
+const toolUnit=/^[a-zA-Z0-9°µμ²³€£$¥Ω·%‰\/ .^*_-]{1,20}$/;
+const toolRows=new Map();
+let toolFreshUntil=0,toolExpiry=0;
+function toolNotify(){window.dispatchEvent(new Event('huis-sources'))}
+function toolClear(){
+  clearTimeout(toolExpiry);toolFreshUntil=0;toolRows.clear();toolNotify();
+}
+function toolActive(){
+  return !!window.huisToolScope()&&!document.hidden&&Date.now()<toolFreshUntil;
+}
+function toolRead(row){
+  const id=row?.entity_id,state=row?.state;
+  if(typeof id!=='string'||!/^(sensor|binary_sensor|event|camera|climate|light|switch)\.[a-z0-9_]{1,240}$/.test(id))return;
+  toolRows.delete(id);
+  const kind=id.split('.')[0];
+  const label=row.attributes?.friendly_name,measure=row.attributes?.unit_of_measurement;
+  const name=typeof label==='string'&&label.trim()&&label.length<=100?label.trim():id;
+  const unit=kind==='sensor'&&typeof measure==='string'&&toolUnit.test(measure)?measure:'';
+  if(typeof state!=='string'||state.length>48||[id,name,state,unit].some(v=>toolPrivate.test(v)))return;
+  if(kind==='event'){
+    if(!['unknown','unavailable'].includes(state)&&!(
+      /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(state)&&Number.isFinite(Date.parse(state))))return;
+  }else if(kind==='sensor'){
+    if(!toolValue.test(state))return;
+  }else if(!/^(on|off|unavailable|unknown|idle|streaming|recording|heat|auto|cool|heat_cool|fan_only|dry)$/.test(state))return;
+  toolRows.set(id,{id,name,state,unit,kind});
+}
+function toolRefresh(rows){
+  if(document.hidden||!window.huisToolScope())return toolClear();
+  toolRows.clear();
+  for(const row of rows)toolRead(row);
+  clearTimeout(toolExpiry);
+  toolFreshUntil=Date.now()+60000;
+  toolExpiry=setTimeout(toolClear,60000);
+  toolNotify();
+}
+window.huisToolSources=()=>toolActive()?Array.from(toolRows.values(),item=>({...item})):[];
+window.huisToolSelected=id=>toolActive()&&toolRows.has(id)&&toolChosen(id);
+function toolTarget(id,scope,camera){
+  if(!toolActive()||window.huisToolScope()!==scope)throw Error('Controleer eerst de verbinding met je woning.');
+  const item=toolRows.get(id);
+  if(!item||!(camera?item.kind==='camera':['switch','light'].includes(item.kind)))
+    throw Error('Kies een apparaat van het juiste type.');
+  if(!toolChosen(id))throw Error(camera?'Voeg deze camera eerst toe aan je camera’s.':'Kies dit apparaat eerst bij Koppelingen.');
+  if(camera?['unknown','unavailable'].includes(item.state):!['on','off'].includes(item.state))
+    throw Error('Dit apparaat is momenteel niet beschikbaar.');
+}
+window.huisToolCamera=async(id,scope=window.huisToolScope())=>{
+  toolTarget(id,scope,true);
+  await watch(id);
+};
+window.huisToolSwitch=async(id,on,scope=window.huisToolScope())=>{
+  toolTarget(id,scope,false);
+  if(typeof on!=='boolean')throw Error('Kies aan of uit.');
+  await toolPower(id,on,scope);
+  if(window.huisToolScope()!==scope||!toolActive())throw Error('Verbinding gewijzigd. Controleer de stand in Home Assistant.');
+};
+let toolScope='';
+window.huisToolScope=()=>toolScope;
+function toolChosen(id){
+  // The Apple app exposes every accessible lamp and switch in Apparaten. Cameras require a pin.
+  return /^(light|switch)\./.test(id)||Object.prototype.hasOwnProperty.call(pins,id);
+}
+function toolPower(id,on){return ha.setPower(id,on)}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)toolClear();
+  else if(status==='online')ha.refreshTools();
+});
+
 function sizing(){
   $('photo').hidden=!photo;$('scene').hidden=photo;
   $('model').setAttribute('aria-pressed',String(!photo));$('flat').setAttribute('aria-pressed',String(photo));
@@ -99,6 +171,8 @@ const energy=installEnergy($('energy'),{onChange:r=>{
 }});
 function connection(s){
   status=s.state;
+  if(status==='online')toolScope=s.cameraScope||'';
+  else if(status!=='connecting')toolScope='';
   if(status==='error')window.PortalLog?.mark('HA-01');
   const online=status==='online',busy=status==='connecting';
   const label={online:'Verbonden',connecting:'Verbinden',offline:'Koppelen',error:'Opnieuw'};
@@ -166,6 +240,7 @@ function storeCameras(next,filter){
   pins=next;onlyMine=filter;
   if(setup.open)setup.close();
   showCameras(cameras());
+  toolNotify();
   bell.update(states);
 }
 function cameraOptions(cams){
@@ -282,6 +357,8 @@ function rows(id,items){
 }
 function update(next){
   states=next;
+  if(status==='online')toolRefresh(states);
+  else toolClear();
   energy.update(states);
   const devices=states.filter(x=>/^(light|climate|switch)\./.test(x.entity_id)),cams=states.filter(x=>x.entity_id.startsWith('camera.'));
   const lights=devices.filter(x=>x.entity_id.startsWith('light.')&&good(x));

@@ -1,0 +1,143 @@
+#port31,#tool31{color:#eef8fc;font:500 15px/1.45 system-ui,sans-serif;letter-spacing:normal}
+#port31{display:flex;align-items:center;gap:8px;max-width:100%;margin:12px auto;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin;scrollbar-color:#34596a transparent}
+#port31 button,#tool31 button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;background:#193547;border:1px solid #335568;border-radius:13px;font:inherit;line-height:1.28;cursor:pointer;color:inherit;padding:10px 14px;letter-spacing:0;text-transform:none;text-align:left;box-shadow:none}
+#port31 button{flex:none;white-space:nowrap;font-size:14px}
+#port31 svg,#tool31 svg{flex:none}
+#port31 button svg{color:#8ae5d1}
+#port31 #myTools31,#tool31 button.tPrimary,#tool31 #toolDone31{background:#83eed0;color:#092d29;font-weight:700;border-color:transparent}
+#port31 #myTools31 svg{color:inherit;width:19px}
+#port31 button.pGuide{border:0;background:transparent;color:#bad3de;white-space:normal;flex:0 1 auto;padding:2px 7px;font-size:13px;min-width:125px}
+#tool31{box-sizing:border-box;position:fixed;inset:0;width:min(820px,96vw);height:auto;max-height:92vh;max-height:92dvh;border:1px solid #3c6171;margin:auto;overflow:hidden;padding:0;border-radius:24px;background:#0d202d;color-scheme:dark;box-shadow:0 25px 90px #0007}
+#tool31[open]{display:flex;flex-direction:column}
+#tool31:not([open]){display:none}
+#tool31::backdrop{background:#030b14c7}
+#tool31 *{box-sizing:border-box}
+#tool31>header,#tool31 .tFoot{position:static;background:#102634;display:flex;align-items:center;justify-content:space-between;margin:0;padding:16px 23px;gap:14px;height:auto;flex:none;border:solid #2b4658;border-width:0 0 1px}
+#tool31 h2,#tool31 h3{margin:0;color:#f1fbff;text-align:left;line-height:1.3;text-transform:none;font-weight:650;font-size:24px}
+#tool31 h3{font-size:19px;overflow-wrap:anywhere}
+#tool31 header small{font-size:11px;letter-spacing:1.7px;font-weight:700;color:#7ce6ce}
+#tool31 .tFoot{border-width:1px 0 0;padding-block:12px;font-size:14px;color:#c5dbe5}
+#toolBody31{padding:18px 23px 24px;min-height:0;overflow:auto;overscroll-behavior:contain}
+#toolBody31 p{font-size:15px;line-height:1.5;color:#cee1e9;margin:6px 0 15px}
+#tool31 label{display:grid;min-width:0;gap:6px;font-size:14px;color:#c9e6ef}
+#tool31 input,#tool31 select{display:block;color:#f3fbff;background:#081823;border:1px solid #416070;font:inherit;font-size:16px;padding:12px;border-radius:11px;min-height:46px;width:100%;min-width:0;box-shadow:none}
+#tool31 .tTags{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 17px}
+#tool31 .tTags button{font-size:13px;padding:7px 12px;min-height:39px;border-radius:30px}
+#tool31 button[aria-pressed=true]{color:#87f4d6;background:#153e40;border-color:#5ac8af}
+#toolCards31{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#tool31 .tCard{display:flex;align-items:center;background:#142e40;border:1px solid #2e4a5b;border-radius:17px;padding-right:10px;gap:2px;--c:#80e7cf}
+#tool31 .tCard[data-color="1"]{--c:#ffdb89}
+#tool31 .tCard[data-color="2"]{--c:#b9a2ff}
+#tool31 .tCard[data-color="3"]{--c:#ffa793}
+#tool31 .tCard[data-color="4"]{--c:#84cbfa}
+#tool31 .tCard .tOpen{flex:1;justify-content:flex-start;background:none;padding:15px 10px 15px 13px;border:0;align-self:stretch;min-width:0;overflow-wrap:anywhere}
+#tool31 .tCard b{font-size:16px;line-height:1.35;color:#f4fcff}
+#tool31 .tCard small{display:block;color:#bdd2df;font:400 13px/1.4 system-ui;margin-top:3px}
+#tool31 .tIcon{display:grid;place-items:center;flex:none;color:var(--c);background:#091e2c;border-radius:12px;width:40px;height:40px}
+#tool31 .tPin,#tool31 #toolClose31{width:44px;min-width:44px;padding:0;flex:none}
+#tool31 .tForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;align-items:end;margin:15px 0}
+#tool31 .tUnit,#tool31 .tMsg{margin:16px auto;padding:16px;background:#132e40;border-radius:14px;white-space:pre-line}
+#tool31 .tReading{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #325066;color:#bfd6e2;overflow-wrap:anywhere}
+#tool31 .tReading b{color:#8fead6;text-align:right}
+#toolBody31>button,#tool31 .tUnit button{margin:8px 8px 0 0}
+#port31 button:focus-visible,#tool31 :focus-visible{outline:2px solid #9aebff;outline-offset:-3px}
+@media (hover:hover){#tool31 button:hover,#port31 button:hover{filter:brightness(1.16)}#tool31 .tCard:hover{border-color:var(--c)}}
+@media(max-width:680px){#toolCards31{grid-template-columns:minmax(0,1fr)}#toolBody31,#tool31>header,#tool31 .tFoot{padding:13px}#tool31 .tTags button{padding:7px 10px}#tool31 .tFoot{font-size:12px}#tool31 .tOpen{font-size:14px}#port31 button.pGuide{font-size:12px}#tool31 h2{font-size:21px}}
+/* Compact top line, large touch surfaces and legible status colours. */
+#tool31 .tTags button{min-height:44px}
+#tool31 input::placeholder{color:#98b3c2;opacity:1}
+#tool31 .tSearch input{background:#071b28}
+#port31 .tPins{display:flex;align-items:center;gap:8px;overflow:auto;scrollbar-width:thin;scrollbar-color:#45667e transparent}
+#port31 .tPins:empty{display:none}
+#port31 .tPins button{border-radius:24px;min-height:44px}
+#port31 .tPins button svg{height:19px;width:19px}
+#port31 .tPins [data-hue="1"] svg{color:#ffd88a}
+#port31 .tPins [data-hue="2"] svg{color:#ccb7ff}
+#port31 .tPins [data-hue="3"] svg{color:#ffb79b}
+#port31 .tPins [data-hue="4"] svg{color:#90cafe}
+body[data-view]{--ink:#f3f9ff;--muted:#b3cada;--sky:#81dfcc;--line:#283e50;--pad:clamp(14px,1.8vw,32px);font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(ellipse at 60% -30%,#194255 0,transparent 58%),#081621;color:var(--ink)}
+body[data-view]>header{background:#0b1b28e6;height:68px;padding:8px var(--pad);gap:14px;border-bottom:1px solid #264153}
+body[data-view]>header .brand{gap:12px;letter-spacing:-.4px;font-size:21px;font-weight:650;min-width:0}
+body[data-view]>header .brand>div{min-width:0}
+body[data-view] #houseName{white-space:nowrap;display:block;text-overflow:ellipsis;overflow:hidden}
+body[data-view]>header .brand .logo{width:42px;height:42px;background:#144140;color:#89f4d8;display:grid;place-items:center;flex:none;border-radius:14px;border:1px solid #286355}
+body[data-view]>header .logo svg{width:25px;height:25px}
+body[data-view]>header .portal-credit{color:#adc7d7;letter-spacing:.1px;font-weight:450;font-size:12px}
+body[data-view] #status{min-height:44px;border-radius:14px;font-weight:550;flex:none}
+body[data-view] #clock{font-size:18px;font-weight:600;letter-spacing:.3px;font-variant-numeric:tabular-nums;color:#c3dfef}
+body[data-view] .home-nav{background:#0c1e2c;border-bottom:1px solid #264153;padding:5px var(--pad);gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-color:#355667 transparent;scrollbar-width:thin}
+body[data-view] .home-nav button{flex:0 0 auto;min-height:44px;padding:9px 13px;font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;min-width:44px;color:#d4e4ef;border-radius:12px}
+body[data-view] .home-nav #setupHome{background:#203c4f;color:#e2f3fe;font-weight:600;border:1px solid #30526b;width:auto;flex:none}
+body[data-view] .home-nav #viewToggle{background:#123942;border:1px solid #336461;color:#a6f1db}
+body[data-view] .home-nav button:hover{background:#254258}
+body[data-view] #woningStart{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;display:grid;max-width:none;padding:14px var(--pad) 0;margin:0 auto}
+body[data-view] #woningStart>button,body[data-view] #port31 #myTools31{line-height:1.3;min-height:68px;margin:0;padding:12px 16px;justify-content:flex-start;gap:13px;border:1px solid #2d4b60;border-radius:17px;background:#142b3c;box-shadow:0 4px 12px #040e181f}
+body[data-view] #woningStart>button svg,body[data-view] #port31 #myTools31 svg{width:26px;height:26px}
+body[data-view] #wonSignal svg{color:#ffd78b}
+body[data-view] #wonVoice svg{color:#b4b1ff}
+body[data-view] #port31{display:contents}
+body[data-view] #port31 #myTools31{color:#072c2a;background:#83ead0;border-color:#95f0d7;font-weight:670;font-size:16px;white-space:normal}
+body[data-view] #port31 #myTools31 svg:last-child{margin-left:auto;width:20px}
+body[data-view] #port31 #myTools31 small{color:#175449;font-weight:500}
+body[data-view] #port31 .tPins,body[data-view] #wonWarning{grid-column:1/-1}
+body[data-view] #woningStart .tPins button{background:#152e40;color:#eff8ff;border-color:#365367;min-height:44px;padding:8px 14px;flex-direction:row;gap:8px;font-size:14px}
+body[data-view] #woningStart button:hover{border-color:#74d7c3}
+body[data-view] main{padding:16px var(--pad) 28px;gap:16px}
+body[data-view] main>aside>section,body[data-view] main .chart-card{background:#102433;border:1px solid #284353;border-radius:18px;color:#eaf4fb;padding:16px;box-shadow:0 8px 20px #0001}
+body[data-view] main>aside .power-card{background:linear-gradient(145deg,#153f53,#122c3e);border-color:#36607a}
+body[data-view] main #power{color:#a1dbff;letter-spacing:-.04em;font-weight:650}
+body[data-view] main .eyebrow{letter-spacing:1px;font-size:11.5px;font-weight:650;color:#a9c7d7}
+body[data-view] main>aside small,body[data-view] main .muted,body[data-view] main .scene-foot{color:#bdd1df}
+body[data-view] main .scene-head{margin:0 0 12px;padding:0 3px;align-items:center}
+body[data-view] .scene-head div:first-child{display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap}
+body[data-view] .scene-head div:first-child>.eyebrow{display:none}
+body[data-view] main .scene-head h1{margin:0;font:650 22px/1.26 'Segoe UI',system-ui,sans-serif;letter-spacing:-.45px}
+body[data-view] main #flowText{margin:0;color:#b9d1e0;font-size:14px}
+body[data-view] main #scene{border-color:#345469;box-shadow:0 14px 36px #0002}
+body[data-view] #scene .legend{background:#081927ea;border:1px solid #244150;color:white}
+body[data-view] #scene #chimneySmoke span{display:none}
+body[data-view] #scene #gasNote31{position:absolute;left:14px;top:14px;z-index:5;font:600 13px/1.3 system-ui;background:#1f242df2;color:#ffdea3;border:1px solid #8e6e3e;border-radius:20px;padding:8px 12px;pointer-events:none}
+body[data-view] #scene #gasNote31[hidden]{display:none}
+body[data-view] button:focus-visible{outline:2px solid #99f5e1;outline-offset:-3px}
+@media(min-width:1101px){body[data-view=photo] main{grid-template-columns:clamp(212px,17vw,310px) minmax(0,1fr) clamp(220px,18vw,315px)}}
+@media(max-width:1100px){
+ body[data-view] #woningStart>button,body[data-view] #port31 #myTools31{padding:10px 12px;gap:9px}
+ body[data-view] #woningStart b{font-size:15px}
+ body[data-view] #woningStart small{font-size:12px}
+ body[data-view] .home-nav #viewToggle{order:-1;margin-left:0}
+ body[data-view] .home-nav button{padding:9px 10px}
+}
+@media(max-width:830px){
+ body[data-view]{--pad:12px}
+ body[data-view]>header{height:64px;gap:6px}
+ body[data-view]>header .brand{gap:8px;font-size:17px}
+ body[data-view]>header .brand .logo{width:36px;height:36px;border-radius:11px}
+ body[data-view]>header .portal-credit{font-size:11px}
+ body[data-view] #clock{display:none}
+ body[data-view] #status{font-size:12px;padding:6px 9px;white-space:normal;max-width:38vw}
+ body[data-view] #woningStart{gap:7px;padding-top:10px}
+ body[data-view] #woningStart>button,body[data-view] #port31 #myTools31{padding:9px 3px;gap:6px;min-height:72px;flex-direction:column;text-align:center;justify-content:center;border-radius:13px}
+ body[data-view] #woningStart>button svg,body[data-view] #port31 #myTools31 svg{width:23px;height:23px}
+ body[data-view] #woningStart b{font-size:13px;letter-spacing:-.15px}
+ body[data-view] #woningStart small,body[data-view] #port31 #myTools31 svg:last-child{display:none}
+ body[data-view] main{padding-top:14px}
+ body[data-view] .scene-head div:first-child{gap:5px}
+ body[data-view] main .scene-head h1{font-size:20px}
+ body[data-view] main #flowText{font-size:13px}
+ body[data-view] #scene #gasNote31{left:8px;top:8px;font-size:12px;padding:6px 8px}
+}
+@media(max-width:360px){body[data-view] #woningStart{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){#tool31 *,#port31 *,body[data-view] #scene #chimneySmoke *{animation:none!important;transition:none!important}}
+/* Final controls */
+body[data-view] #woningStart #myTools31 svg{stroke:#123f3c}
+#tool31 .tSearch input{color:#eafaff}
+#tool31 .tTags{position:relative}
+body[data-view] #chart:empty{height:25px}
+body[data-view] .scene-foot .day-select select{min-height:44px;font-size:15px}
+body[data-view] main>aside>section .blue,body[data-view] main .legend .blue{color:#89bdff}
+body[data-view] main .eyebrow{overflow-wrap:anywhere}
+body[data-view] .home-nav:focus-within{scroll-padding-inline:1rem}
+body[data-view] #woningStart .tPins svg{stroke:currentColor}
+body[data-view] #woningStart .tPins{min-width:0}
+#home #port31 .tPins{display:contents}
+@media(max-width:680px){#home #port31{scroll-snap-type:x proximity}#home #port31 button{scroll-snap-align:start}}

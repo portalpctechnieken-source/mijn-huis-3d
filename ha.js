@@ -48,7 +48,7 @@ function validFlow(flow){
   return flow&&Number.isFinite(flow.start)&&Date.now()>=flow.start&&Date.now()-flow.start<AGE&&
     /^[rp]_[\w-]{43}$/.test(flow.state)&&/^[\w-]{43}$/.test(flow.verifier);
 }
-function row(item){
+function row(item,session){
   if(typeof item?.entity_id!=='string'||!ENTITY.test(item.entity_id)||item.entity_id.length>255||typeof item.state!=='string')return null;
   const attributes={};
   for(const name of ATTRS){
@@ -58,6 +58,9 @@ function row(item){
   const clean={entity_id:item.entity_id,state:item.state,attributes};
   for(const name of ['last_changed','last_updated','last_reported']){
     if(typeof item[name]==='string'&&Number.isFinite(Date.parse(item[name])))clean[name]=item[name];
+  }
+  for(const field of [clean.entity_id,clean.state,...Object.values(attributes)]){
+    if(typeof field==='string'&&[session.access,session.refresh].some(token=>token&&field.includes(token)))return null;
   }
   return clean;
 }
@@ -231,8 +234,8 @@ export function createHA({onStatus,onStates}){
       if(typeof id!=='string'||!ENTITY.test(id))return;
       if(data.new_state===null)states.delete(id);
       else{
-        const next=row(data.new_state);
-        if(next?.entity_id!==id)return;
+        const next=row(data.new_state,s);
+        if(next?.entity_id!==id){states.delete(id);emit();return}
         states.set(id,next);
       }
       emit();
@@ -244,10 +247,10 @@ export function createHA({onStatus,onStates}){
       await listening;
       const snapshot=await command('get_states');
       if(!Array.isArray(snapshot)||closed)return disconnect();
-      for(const entry of snapshot){const item=row(entry);if(item)states.set(item.entity_id,item)}
+      for(const entry of snapshot){const item=row(entry,s);if(item)states.set(item.entity_id,item)}
       for(const event of queued)update(event);
       queued.length=0;ready=true;clearTimeout(timeout);s.backoff=1200;s.authRetried=false;
-      s.api={states,command};
+      s.api={states,command,refreshTools:()=>command('ping').then(emit,disconnect)};
       heartbeat=setInterval(()=>command('ping').then(emit,disconnect),10000);
       status('online','Verbonden met Home Assistant.');emit();
     }
@@ -320,5 +323,5 @@ export function createHA({onStatus,onStates}){
     if(s!==session)fail(offline);
     return picture(data);
   }
-  return {login,resume,logout,setPower,setTemperature,stream,thumbnail};
+  return {login,resume,logout,setPower,setTemperature,stream,thumbnail,refreshTools:()=>session?.api?.refreshTools()};
 }
