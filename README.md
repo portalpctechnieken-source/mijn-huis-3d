@@ -1,24 +1,54 @@
+![PortalPC](https://raw.githubusercontent.com/portalpctechnieken-source/portalpctechnieken-source/main/beelden/portalpc.png)
+
 # Mijn Huis 3D · Eigen Woning
 
-Bekijk je stroomverbruik in een 3D-huis, bedien lampen en stopcontacten en houd je afspraken bij. Via je eigen Home Assistant kun je ook camera’s, een deurbel en verwarming toevoegen en opdrachten naar Google Home sturen. Je begint met een lege woning. Een P1-meter is optioneel.
+**Eén plek voor je huis.** Zet je camera, verbruik, radio en boodschappen naast elkaar. Kies zelf wat je wilt zien via [Mijn tools](#je-eigen-beginscherm-in-drie-stappen). Via je eigen Home Assistant kun je ook camera’s, een deurbel en verwarming toevoegen en opdrachten naar Google Home sturen. Je begint met een lege woning. Een P1-meter is optioneel.
 
 **Gebouwd door PortalPC** · Meer informatie via [info@portalpc.be](mailto:info@portalpc.be)
 
-## Download versie 3.0
+## Download versie 3.1
 
 | Toestel | Download of webapp | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.0/MijnHuis3D-Eigen-Woning-3.0.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.0/MijnHuis3D-Eigen-Woning-3.0-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
-| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.0/MijnHuis3D-Eigen-Woning-3.0-Windows-x64.zip)** | Windows x64 met een moderne browser |
-| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.0/MijnHuis3D-Eigen-Woning-3.0-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.1/MijnHuis3D-Eigen-Woning-3.1.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.1/MijnHuis3D-Eigen-Woning-3.1-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
+| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.1/MijnHuis3D-Eigen-Woning-3.1-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.1/MijnHuis3D-Eigen-Woning-3.1-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
 | iPhone en iPad · webapp | **[Open in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/)** | Recente Safari · [Zet op beginscherm](#iphone-en-ipad) |
 
 Je begint op elk toestel met een eigen lege woning. De apps werken zelfstandig en synchroniseren onderling geen gegevens.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.0) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.1) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
 
-**Nieuw in 3.0** · Voeg je eigen camera’s toe via Home Assistant. Windows heeft nu ook een installatieprogramma en een updateknop in het startvenster. Op Android, Windows en Mac vind je op het beginscherm snelknoppen voor camera’s, stroomwaarschuwingen en de assistent.
+## Je eigen beginscherm in drie stappen
+
+1. Open **Mijn tools**. Zoek een naam of kies **Woning**, **Energie**, **Dagelijks**, **Media** of **Techniek**.
+2. Tik op **+** bij de tools die je vaak gebruikt. Met het vinkje haal je een snelkoppeling weer weg. De instellingen van het apparaat blijven bewaard.
+3. Tik op de naam om een tool te openen. Je favorieten staan onder de hoofdknoppen. Veeg naar links om meer knoppen te zien.
+
+![Voorbeeld van het dashboard met vier vastgezette tools](https://raw.githubusercontent.com/portalpctechnieken-source/portalpctechnieken-source/main/beelden/voorbeeld-31.png)
+
+*Voorbeeld met fictieve metingen. Je eigen woning begint leeg.* [Bekijk de telefoonweergave](https://raw.githubusercontent.com/portalpctechnieken-source/portalpctechnieken-source/main/beelden/telefoon-31.png).
+
+### Wat kun je toevoegen?
+
+| In Mijn tools | Zo gebruik je het |
+| --- | --- |
+| Woning | Bekijk je camera’s, kies een deurbel of verbind een thermostaat. Voeg lampen en stekkers toe en stel voor een gekozen Home Assistant-lamp een schema in. |
+| Energie | Stel je P1-meter, tarieven en piekmelding in. Volg de opbrengst van je zonnepanelen of de lading van je thuisbatterij via je eigen sensoren. |
+| Dagelijks | Voeg boodschappen, afspraken en terugkerende afvalophalingen toe. Kies bij **Automatiseringen** een sensor en een voorwaarde voor een melding. |
+| Media | Kies uit 20 [VRT-radiostreams](https://www.vrt.be/nl/ons-aanbod/streamingslinks-radio) en bewaar favorieten. Kijkradio, tv en YouTube openen bij de aanbieder, die soms vraagt om aan te melden. |
+| Techniek | Maak een paneel voor je 3D-printer, computer, server of andere sensoren. Bekijk je verbinding, controleer op updates of stel een foutmelding op. |
+
+**Voorbeeld voor een 3D-printer** · Voeg eerst de printer toe aan je eigen Home Assistant. Kies **Mijn tools → Techniek → 3D-printer**. Geef het paneel een naam en kies bijvoorbeeld voortgang, temperatuur en resterende tijd. Alleen beschikbare metingen worden getoond. Selecteer de camera eerst bij **Camera’s**. Je kunt meerdere opstellingen bewaren.
+
+**Wat blijft lokaal?** Je keuzes blijven in de app of browser op dit toestel. Je kiest zelf je bronnen. Een paneel voor een printer, server, batterij of zonnepanelen leest de waarden die jouw Home Assistant doorgeeft. Het installeert geen meetsoftware op een ander apparaat.
+
+**Wanneer werken meldingen?** Houd het dashboard zichtbaar voor de lichtschema’s, de afvalherinnering en de sensormeldingen. Voor apparaten is ook verbinding met Home Assistant nodig. Gemiste schakelmomenten worden overgeslagen. Gebruik voor beweging een eigen bewegingssensor en een melding onder **Automatiseringen**. Bij **Beweging** vind je de lokale geschiedenis van gebeurtenissen, maximaal 150 regels over de laatste 7 dagen. Er is geen permanente video-opslag in deze tool. Voor de deurbel op Android gelden de afzonderlijke stappen hieronder.
+
+**Verschillen per toestel** · Windows, Android en Mac hebben 28 keuzes, waaronder de spraakassistent en opdrachten via Google Home. De webapp voor iPhone en iPad heeft er 26 en gebruikt de ingebouwde boodschappenlijst onder **Meer**. Bij **Maandbudget** tonen Windows en Android je dagbedrag en de gemeten kosten van vandaag. Mac en de Apple-webapp gebruiken hun eigen maandoverzicht.
+
+**Een probleem melden** · Vertel wat je deed en welk toestel je gebruikt. Deel alleen een uitsnede van de foutmelding. Maak namen, adressen, camerabeelden, QR-codes en toegangscodes onleesbaar. Een melding op GitHub is openbaar.
 
 ## Zelf een camera toevoegen
 
@@ -196,6 +226,8 @@ De app importeert geen volledig Google Home-account. Voor de Google-functie gebr
 
 ## Je gegevens
 
+Wanneer je een radiozender afspeelt of een externe speler opent, maakt je apparaat contact met de aanbieder. Die ziet het IP-adres van de verbinding. Op ondersteunde toestellen kan de spraakherkenning van je browser of systeem een externe dienst gebruiken. Je kunt ook typen.
+
 De woning, foto, agenda en metingen blijven op je eigen toestel. Voor de optionele weersverwachting worden de ingevoerde coördinaten naar Open-Meteo gestuurd. Bij inspreken kan Android of je browser een online spraakdienst gebruiken.
 
 Het toegangstoken wordt versleuteld bewaard op dit toestel. Het geeft de rechten van de Home Assistant-gebruiker. De selectie in het dashboard bepaalt alleen wat getoond wordt. Maak per toestel een eigen token. Bij **Koppelingen → Verbinding → Loskoppelen** verwijder je de koppeling. Trek het token daarna in via je profiel in Home Assistant.
@@ -217,13 +249,13 @@ Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bi
 
 | Bestand | SHA-256 |
 | --- | --- |
-| Windows-installer | `74c20775681c1c4a5c8442440332d3b2fd031b51de9ad5b7db1847db3b4d260d` |
-| APK | `3844ad0f8efc2bff2f6e549d69fb7b6193b6bdb32bf9171a31ec75e2fb07da57` |
-| Windows-zip | `6381a73f023060970f5d7b46b90ff25743f6f901973259f497e70c58df261b57` |
-| Mac-zip | `6847d3f5c791e04877189f77aec13926683633a906ca894eccd5195903fda65b` |
+| Windows-installer | `6d10d1af6c47fe7a41a294c116214cad7daeef8a256d2dc94a4791f4a648ce9c` |
+| APK | `ef4493749e610d59ef3691462f55fdccd9fcdd2f5482f2374738d13fd7047a9f` |
+| Windows-zip | `f64ff6e047a35d668c77c9574432065179378c0f6256594716e273eb1230dc62` |
+| Mac-zip | `6e6a982929580447ee75cf0aa7bf4fe517b926fe993748618bd779370f6f04ef` |
 
-Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-3.0-macOS-universal.zip`.
+Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-3.1-macOS-universal.zip`.
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-3.0*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-3.1*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
