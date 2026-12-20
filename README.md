@@ -2,18 +2,18 @@
 
 Bekijk je stroomverbruik in een 3D-huis, bedien lampen en stopcontacten en houd je afspraken bij. Via je eigen Home Assistant kun je ook camera’s, een deurbel en verwarming toevoegen en opdrachten naar Google Home sturen. Je begint met een lege woning. Een P1-meter is optioneel.
 
-## Download versie 0.4
+## Download versie 0.5
 
 | Toestel | Installatiebestand | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.4/MijnHuis3D-Eigen-Woning-0.4.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| Windows-pc | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.4/MijnHuis3D-Eigen-Woning-0.4-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.5/MijnHuis3D-Eigen-Woning-0.5.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| Windows-pc | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.5/MijnHuis3D-Eigen-Woning-0.5-Windows-x64.zip)** | Windows x64 met een moderne browser |
 
 Kies het bestand voor je toestel. De APK werkt zelfstandig, ook als je pc uitstaat. De Windows-app werkt op de pc zelf. Als je beide gebruikt, stel je je woning op elk toestel apart in. De twee apps synchroniseren onderling geen gegevens.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v0.4) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v0.5) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
 
-**Nieuw in 0.4** · Bekijk je camera’s met livebeeld en geluid. Op Android kun je [het scherm laten aangaan bij aanbellen](#scherm-wekken-bij-aanbellen-op-android). Dit is een optionele functie per toestel.
+**Nieuw in 0.5** · Vul je eigen [tarieven voor stroom, gas en water](#tarieven-voor-stroom-gas-en-water) in. Je ziet een raming per post en een totaal voor vandaag. De [automatische deurbelweergave op Android](#scherm-wekken-bij-aanbellen-op-android) blijft beschikbaar.
 
 ## Bijwerken vanaf een eerdere versie
 
@@ -46,6 +46,23 @@ Deze versie gebruikt de lokale HomeWizard-API v1. Een USB-kabel, v2-token of P1-
 **Metingen lezen** · Positief vermogen is afname van het net. Negatief vermogen is teruglevering. De grafiek toont de laatste 24 uur met gemiddelden per minuut. Je kunt de metingen ook als CSV bewaren. Gas, water en fasen verschijnen als de meter die gegevens levert.
 
 De app vraagt ongeveer elke vijf seconden een meting op. Laat op Android het dashboard zichtbaar om te blijven meten. Gemiste metingen worden niet aangevuld. De geschiedenis hoort bij het lokale adres van de meter. Exporteer je gegevens voor je van adres wisselt.
+
+## Tarieven voor stroom, gas en water
+
+Open **Tarieven** bovenaan. Je kunt je eigen bedragen al opslaan voordat je de P1-meter koppelt. Gebruik euro's met een komma of een punt, met maximaal zes decimalen.
+
+| Post | Wat vul je in? |
+| --- | --- |
+| Stroom | Prijs per afgenomen kWh |
+| Teruglevering | Vergoeding per teruggeleverde kWh. Deze wordt afgetrokken. |
+| Water | Prijs per m³, oftewel 1.000 liter |
+| Gas | Kies euro per m³ of euro per kWh bij **Gasfactuur**. Bij kWh vul je ook de omrekeningsfactor in kWh per m³ in. |
+
+Je vindt de factor op je gasafrekening. De app vermenigvuldigt de gasprijs per kWh met die factor en toont de uitkomst per m³. Lees de [uitleg van de CREG](https://www.creg.be/nl/a-z-index/omzetting-m3-gas-naar-kwh) over de omzetting.
+
+Kies **Tarieven opslaan**. Een leeg veld blijft buiten de raming. Een nul is een geldig tarief. Wil je een prijs verwijderen? Wis het bedrag en sla opnieuw op. Prijzen worden bij deze woning op het toestel bewaard. Vul ze op elk ander toestel afzonderlijk in.
+
+Onder **Vandaag gemeten → Kosten en tarieven** zie je de kosten per post. De app rekent met de huidige prijzen en de gemeten verschillen tussen de eerste en laatste stand van vandaag. Daarvoor zijn minstens twee actuele metingen op dezelfde dag nodig. Bij ontbrekende tarieven of meetgegevens zie je een gedeeltelijke raming. Voor water en gas moet je meter de bijbehorende tellerstanden doorgeven. Vaste kosten en niet-gemeten uren blijven buiten het totaal.
 
 ## Lampen en stopcontacten toevoegen
 
@@ -124,9 +141,9 @@ De Windows-zip bevat licenties van de gebruikte bibliotheken in de map `Licentie
 
 | Bestand | SHA-256 |
 | --- | --- |
-| APK | `0b2b685041cd691475f31e9514ff50d37aaeddb66bbbb464e67e4c82f3b367c2` |
-| Windows-zip | `be49af8fa7276714762145981709b03b31f235005af6a3f7b5dfe062623019dd` |
+| APK | `b6d5ddb1fdb42147f4c5a9cbe8ab5ae1a10938fd4116fa5b19361dfe9242a06f` |
+| Windows-zip | `422776589bf531d58c1e0cbe420a98b39937905822d9628acd1dc16799f4414e` |
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-0.4*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-0.5*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
