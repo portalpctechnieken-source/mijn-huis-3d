@@ -4,20 +4,32 @@ Bekijk je stroomverbruik in een 3D-huis, bedien lampen en stopcontacten en houd 
 
 **Gebouwd door PortalPC** · Meer informatie via [info@portalpc.be](mailto:info@portalpc.be)
 
-## Download versie 0.6
+## Download versie 3.0
 
 | Toestel | Download of webapp | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.6/MijnHuis3D-Eigen-Woning-0.6.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| Windows-pc | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.6/MijnHuis3D-Eigen-Woning-0.6-Windows-x64.zip)** | Windows x64 met een moderne browser |
-| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.6/MijnHuis3D-Eigen-Woning-0.6-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.0/MijnHuis3D-Eigen-Woning-3.0.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.0/MijnHuis3D-Eigen-Woning-3.0-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
+| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.0/MijnHuis3D-Eigen-Woning-3.0-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.0/MijnHuis3D-Eigen-Woning-3.0-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
 | iPhone en iPad · webapp | **[Open in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/)** | Recente Safari · [Zet op beginscherm](#iphone-en-ipad) |
 
 Je begint op elk toestel met een eigen lege woning. De apps werken zelfstandig en synchroniseren onderling geen gegevens.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v0.6) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.0) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
 
-**Nieuw in 0.6** · [Fout melden](#fout-melden) met een controleerbaar overzicht en een e-mailconcept voor PortalPC. Je bestaande installatie blijft zelfstandig werken.
+**Nieuw in 3.0** · Voeg je eigen camera’s toe via Home Assistant. Windows heeft nu ook een installatieprogramma en een updateknop in het startvenster. Op Android, Windows en Mac vind je op het beginscherm snelknoppen voor camera’s, stroomwaarschuwingen en de assistent.
+
+## Zelf een camera toevoegen
+
+1. Controleer in je eigen Home Assistant of de camera beeld geeft. Ontbreekt de camera, voeg dan eerst de integratie van de fabrikant toe. Je hebt hiervoor geen P1-meter nodig.
+2. Geef je woning een naam en kies **Mijn huis openen**. Kies **Camera’s** en koppel je Home Assistant. Hieronder staat [hoe je die verbinding instelt](#cameras-deurbel-en-verwarming). Op iPhone en iPad gebruik je [aanmelden via Safari](#iphone-en-ipad).
+3. Kies **Camera toevoegen**. Kies je camera, geef ze een herkenbare naam en bevestig. Test het beeld voordat je de deurbel instelt. Verschijnt de camera niet, controleer of dezelfde Home Assistant-gebruiker toegang heeft tot die camera.
+4. Via **Camera’s** beheer je de weergave per toestel. De naam in Home Assistant blijft behouden. Je kunt later opnieuw een camera selecteren.
+
+Op Windows, Mac en Android kun je maximaal vier beelden per pagina combineren. Bij geschikte livevideo kan **Clip opnemen** maximaal 30 seconden zonder geluid terugspelen. Zo’n clip blijft tijdelijk in het geheugen en verdwijnt als je de kijker sluit. De openbare app maakt geen automatisch opnamearchief. De webapp voor iPhone en iPad gebruikt één speler en bewaart je camerakeuze per server in die browser.
+
+**Mijn signalen** kan op Windows, Mac en Android een melding geven als de P1-meting langere tijd wegvalt of de actuele afname je gekozen grens bereikt. Kies zelf of nieuwe waarschuwingen voorgelezen worden. Laat het dashboard open. De actuele afname verschilt van het kwartiergemiddelde.
 
 ## iPhone en iPad
 
@@ -73,7 +85,7 @@ De app houdt alleen foutcodes bij in het geheugen. Sluiten of opnieuw laden wist
 
 - **iPhone en iPad** · Open de webapp met internetverbinding en geef de update even tijd. Sluit de webapp daarna volledig en open ze opnieuw. Onder **Meer** zie je **Fout melden**.
 - **Android** · Open de nieuwe APK op hetzelfde toestel en kies **Bijwerken**. Laat de bestaande app staan.
-- **Windows** · Sluit het programma, pak de nieuwe zip in een aparte map uit en open **MijnHuis.exe**. Gebruik dezelfde Windows-gebruiker en browser. Neem de oude programmamap niet over.
+- **Windows** · Sluit Mijn Huis 3D en open de nieuwe installer. Gebruik dezelfde Windows-gebruiker en browser om je gegevens te behouden. Gebruik je de zip, pak die dan volledig uit in een aparte map. Vanaf 3.0 opent **Controleren op updates** in het startvenster het updatescherm. Kies **Nu controleren** en open zelf de aangeboden download.
 - **Mac** · Stop Mijn Huis 3D, pak de Mac-zip uit en vervang de app in de map Apps. Gebruik dezelfde Mac-gebruiker en hetzelfde browserprofiel.
 
 Vanaf versie 0.3 kun je via **Updates → Nu controleren** de laatste publicatie opvragen. Wil je automatisch een melding? Vink **Dagelijks controleren** aan. De app kijkt bij het openen en tijdens gebruik of de vorige controle minstens 24 uur geleden was. Een nieuw versienummer verschijnt bovenaan. Tik erop om de download te openen. Je beslist zelf of je de update installeert.
@@ -84,7 +96,7 @@ Ook zonder geopende app kun je via GitHub een seintje krijgen. Kies bovenaan dez
 
 **Android** · Open de gedownloade APK op je telefoon of tablet en volg de installatie op het scherm. Start **Mijn Huis 3D Eigen Woning**. Voor deze versie heb je geen koppelcode nodig.
 
-**Windows** · Kies **Alles uitpakken** en open **MijnHuis3D → MijnHuis.exe**. Laat de mappen `_internal` en `Licenties` bij het programma staan. Het dashboard opent in de browser. Houd het programmavenster open om metingen te verzamelen. Via **Dashboard openen** kom je terug als je de browser sluit. De Windows-app is niet digitaal ondertekend.
+**Windows** · Open het installatiebestand en volg de stappen in het Nederlands. Start daarna **Mijn Huis 3D - Eigen Woning** via Start. Kies je voor de zip, gebruik dan **Alles uitpakken** en open **MijnHuis3D → MijnHuis.exe**. Laat de mappen `_internal` en `Licenties` bij het programma staan. Het dashboard opent in de browser. Houd het programmavenster open om metingen te verzamelen. Via **Dashboard openen** kom je terug als je de browser sluit. De Windows-app is niet digitaal ondertekend.
 
 **Mac · testversie** · Pak de zip uit en zet **Mijn Huis 3D.app** in de map **Apps**. De app is op Windows samengesteld voor beide Mac-processors en nog niet getest op een echte Mac. De app heeft geen Apple Developer ID-handtekening of notarisatie. macOS kan het openen blokkeren. Lees [Apps veilig openen op je Mac](https://support.apple.com/nl-be/102445).
 
@@ -205,12 +217,13 @@ Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bi
 
 | Bestand | SHA-256 |
 | --- | --- |
-| APK | `642bb86c2486a202400a237c44cc70f0be470028a8808dc4c10a0684300cfb22` |
-| Windows-zip | `df7c3fa3ee1731d0d7d73f86e59af9ddcd1c271750f2fc8f1a6b706ef3bd8bb9` |
-| Mac-zip | `ce00bc9367d94dde4e9e88b7fd8c10d4c8b8cc24227e101a050d746bf6f88d36` |
+| Windows-installer | `74c20775681c1c4a5c8442440332d3b2fd031b51de9ad5b7db1847db3b4d260d` |
+| APK | `3844ad0f8efc2bff2f6e549d69fb7b6193b6bdb32bf9171a31ec75e2fb07da57` |
+| Windows-zip | `6381a73f023060970f5d7b46b90ff25743f6f901973259f497e70c58df261b57` |
+| Mac-zip | `6847d3f5c791e04877189f77aec13926683633a906ca894eccd5195903fda65b` |
 
-Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-0.6-macOS-universal.zip`.
+Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-3.0-macOS-universal.zip`.
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-0.6*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-3.0*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
