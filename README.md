@@ -4,17 +4,40 @@ Bekijk je stroomverbruik in een 3D-huis, bedien lampen en stopcontacten en houd 
 
 ## Download versie 0.5
 
-| Toestel | Installatiebestand | Vereisten |
+| Toestel | Download of webapp | Vereisten |
 | --- | --- | --- |
 | Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.5/MijnHuis3D-Eigen-Woning-0.5.apk)** | Android 8 of hoger met een actuele Android System WebView |
 | Windows-pc | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.5/MijnHuis3D-Eigen-Woning-0.5-Windows-x64.zip)** | Windows x64 met een moderne browser |
 | Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.5/MijnHuis3D-Eigen-Woning-0.5-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
+| iPhone en iPad · webapp | **[Open in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/)** | Recente Safari · [Zet op beginscherm](#iphone-en-ipad) |
 
-Je begint op elk toestel met een eigen lege woning. De drie apps werken zelfstandig en synchroniseren onderling geen gegevens.
+Je begint op elk toestel met een eigen lege woning. De apps werken zelfstandig en synchroniseren onderling geen gegevens.
 
 Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v0.5) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
 
 **Nieuw in 0.5** · Vul je eigen [tarieven voor stroom, gas en water](#tarieven-voor-stroom-gas-en-water) in. Je ziet een raming per post en een totaal voor vandaag. De [automatische deurbelweergave op Android](#scherm-wekken-bij-aanbellen-op-android) blijft beschikbaar.
+
+## iPhone en iPad
+
+[Open Mijn Huis 3D in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/) of scan de QR-code met de camera van je iPhone of iPad.
+
+<a href="https://portalpctechnieken-source.github.io/mijn-huis-3d/"><img src="https://portalpctechnieken-source.github.io/mijn-huis-3d/install.png" alt="QR-code voor Mijn Huis 3D op iPhone en iPad" width="160" height="160"></a>
+
+1. Tik in Safari op de deelknop. Bij sommige tabbladindelingen staat **Deel** onder **Meer**.
+2. Kies **Zet op beginscherm**, schakel **Open als webapp** in als je die optie ziet en tik op **Voeg toe**.
+3. Start de app via het nieuwe huisicoon. Stel je woning daar in. Safari en het pictogram kunnen afzonderlijke gegevens bewaren.
+
+Meer uitleg van Apple vind je voor [iPhone](https://support.apple.com/nl-nl/guide/iphone/iphea86e5236/ios) en [iPad](https://support.apple.com/nl-be/guide/ipad/ipad8f1f7a29/ipados).
+
+**Zonder koppeling** kun je het 3D-huis draaien, dag en nacht kiezen en je boodschappen en agenda bijhouden. Na de eerste volledige laadbeurt zijn de schermen ook zonder internet te openen. Je voorkeuren en lijsten blijven in de browseropslag op het toestel. Wissen van deze opslag verwijdert die gegevens.
+
+**Voor livegegevens** kies je **Koppelen**. Vul alleen het HTTPS-adres van je eigen Home Assistant met een geldig certificaat in. Je meldt je bij Home Assistant zelf aan. De verbinding loopt rechtstreeks vanuit je browser. Je hebt geen koppelcode van de Windows-pc nodig. De webapp houdt de toegang alleen in het geheugen. Na opnieuw starten kan aanmelden opnieuw nodig zijn. Lukt het terugkeren vanuit de beginschermapp niet, open de webapp dan in Safari en meld je daar opnieuw aan.
+
+- Bij **Apparaten** bedien je gekoppelde lampen en schakelaars en stel je een geschikte thermostaat in.
+- Bij **Energie → Instellen** kies je sensoren die al in Home Assistant staan, bijvoorbeeld van een P1-meter. Vul je eigen tarieven en maandbudget in. De kosten beginnen bij de eerste beschikbare beginstanden. De piekgrens staat standaard op 3 kW. Houd de app open voor piekmeldingen.
+- Bij **Camera’s** werkt livebeeld met een geschikte HLS-stream. Geluid en zwevend beeld hangen af van je camera en Safari. Als terugval kan de app foto’s verversen als je server dit toestaat. Kies voor de deurbel een specifiek druksignaal en de bijbehorende camera. Houd de webapp zichtbaar en het scherm ontgrendeld. De webapp wekt een vergrendeld toestel niet.
+
+Dit is een webapp in testfase. De onderstaande instructies voor de APK, Windows, Mac, rechtstreeks zoeken naar een P1-meter en het gebruik van een langdurig toegangstoken gelden alleen voor de genoemde andere platformen.
 
 ## Bijwerken vanaf een eerdere versie
 
