@@ -4,20 +4,20 @@ Bekijk je stroomverbruik in een 3D-huis, bedien lampen en stopcontacten en houd 
 
 **Gebouwd door PortalPC** · Meer informatie via [info@portalpc.be](mailto:info@portalpc.be)
 
-## Download versie 0.5
+## Download versie 0.6
 
 | Toestel | Download of webapp | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.5/MijnHuis3D-Eigen-Woning-0.5.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| Windows-pc | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.5/MijnHuis3D-Eigen-Woning-0.5-Windows-x64.zip)** | Windows x64 met een moderne browser |
-| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.5/MijnHuis3D-Eigen-Woning-0.5-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.6/MijnHuis3D-Eigen-Woning-0.6.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| Windows-pc | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.6/MijnHuis3D-Eigen-Woning-0.6-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.6/MijnHuis3D-Eigen-Woning-0.6-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
 | iPhone en iPad · webapp | **[Open in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/)** | Recente Safari · [Zet op beginscherm](#iphone-en-ipad) |
 
 Je begint op elk toestel met een eigen lege woning. De apps werken zelfstandig en synchroniseren onderling geen gegevens.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v0.5) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v0.6) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
 
-**Nieuw in 0.5** · Vul je eigen [tarieven voor stroom, gas en water](#tarieven-voor-stroom-gas-en-water) in. Je ziet een raming per post en een totaal voor vandaag. De [automatische deurbelweergave op Android](#scherm-wekken-bij-aanbellen-op-android) blijft beschikbaar.
+**Nieuw in 0.6** · [Fout melden](#fout-melden) met een controleerbaar overzicht en een e-mailconcept voor PortalPC. Je bestaande installatie blijft zelfstandig werken.
 
 ## iPhone en iPad
 
@@ -58,9 +58,20 @@ Dit is een webapp in testfase. De onderstaande instructies voor de APK, Windows,
 
 **Uitzetten** doe je in de webapp met **Bel uitzetten in deze app**. Schakel de aparte melding uit in Home Assistant bij **Automatiseringen**.
 
+## Fout melden
+
+Kies **Mijn huis instellen → Fout melden** in de Windows-, Mac- of Android-app. Op iPhone en iPad staat **Fout melden** onder **Meer** en bij het tandwiel.
+
+1. Kies het onderdeel waar het misgaat. Het voorbeeld toont precies welke tekst de app klaarzet.
+2. Bekijk de laatste acht foutcodes van deze sessie met de tijd op het toestel. Bij de codes zie je in de app een korte uitleg. Woningnamen, netwerkadressen, toegangsgegevens, camerabeelden en verbruikswaarden blijven buiten het bericht.
+3. Kies **E-mail opstellen** om je mailapp te openen. Je beslist zelf of je iets verstuurt. Controleer je handtekening en stuur geen wachtwoorden of privébeelden mee. De ontvanger ziet je afzenderadres.
+4. Werkt je mailapp niet? Kies **Log kopiëren** en plak de tekst zelf in een bericht naar [info@portalpc.be](mailto:info@portalpc.be). Met **Log wissen** maak je de lijst in de app leeg.
+
+De app houdt alleen foutcodes bij in het geheugen. Sluiten of opnieuw laden wist ze. De app verstuurt geen automatische foutrapporten.
+
 ## Bijwerken vanaf een eerdere versie
 
-- **iPhone en iPad** · Open de webapp met internetverbinding en geef de update even tijd. Sluit de webapp daarna volledig en open ze opnieuw. Onder **Camera’s** zie je **Wandstand** en **Vergrendeld scherm**.
+- **iPhone en iPad** · Open de webapp met internetverbinding en geef de update even tijd. Sluit de webapp daarna volledig en open ze opnieuw. Onder **Meer** zie je **Fout melden**.
 - **Android** · Open de nieuwe APK op hetzelfde toestel en kies **Bijwerken**. Laat de bestaande app staan.
 - **Windows** · Sluit het programma, pak de nieuwe zip in een aparte map uit en open **MijnHuis.exe**. Gebruik dezelfde Windows-gebruiker en browser. Neem de oude programmamap niet over.
 - **Mac** · Stop Mijn Huis 3D, pak de Mac-zip uit en vervang de app in de map Apps. Gebruik dezelfde Mac-gebruiker en hetzelfde browserprofiel.
@@ -194,12 +205,12 @@ Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bi
 
 | Bestand | SHA-256 |
 | --- | --- |
-| APK | `b6d5ddb1fdb42147f4c5a9cbe8ab5ae1a10938fd4116fa5b19361dfe9242a06f` |
-| Windows-zip | `422776589bf531d58c1e0cbe420a98b39937905822d9628acd1dc16799f4414e` |
-| Mac-zip | `00b249f3e1e248f6618ffe40dfebd03a78d5fbedb737c7237305b88c577ad5c5` |
+| APK | `642bb86c2486a202400a237c44cc70f0be470028a8808dc4c10a0684300cfb22` |
+| Windows-zip | `df7c3fa3ee1731d0d7d73f86e59af9ddcd1c271750f2fc8f1a6b706ef3bd8bb9` |
+| Mac-zip | `ce00bc9367d94dde4e9e88b7fd8c10d4c8b8cc24227e101a050d746bf6f88d36` |
 
-Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-0.5-macOS-universal.zip`.
+Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-0.6-macOS-universal.zip`.
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-0.5*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-0.6*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
