@@ -2,16 +2,18 @@
 
 Bekijk je stroomverbruik in een 3D-huis, bedien lampen en stopcontacten en houd je afspraken bij. Via je eigen Home Assistant kun je ook camera’s, een deurbel en verwarming toevoegen en opdrachten naar Google Home sturen. Je begint met een lege woning. Een P1-meter is optioneel.
 
-## Download versie 0.3
+## Download versie 0.4
 
 | Toestel | Installatiebestand | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.3/MijnHuis3D-Eigen-Woning-0.3.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| Windows-pc | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.3/MijnHuis3D-Eigen-Woning-0.3-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.4/MijnHuis3D-Eigen-Woning-0.4.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| Windows-pc | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v0.4/MijnHuis3D-Eigen-Woning-0.4-Windows-x64.zip)** | Windows x64 met een moderne browser |
 
 Kies het bestand voor je toestel. De APK werkt zelfstandig, ook als je pc uitstaat. De Windows-app werkt op de pc zelf. Als je beide gebruikt, stel je je woning op elk toestel apart in. De twee apps synchroniseren onderling geen gegevens.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v0.3) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v0.4) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+
+**Nieuw in 0.4** · Bekijk je camera’s met livebeeld en geluid. Op Android kun je [het scherm laten aangaan bij aanbellen](#scherm-wekken-bij-aanbellen-op-android). Dit is een optionele functie per toestel.
 
 ## Bijwerken vanaf een eerdere versie
 
@@ -68,12 +70,30 @@ Hiervoor heb je een eigen, werkende [Home Assistant](https://www.home-assistant.
 
 | Functie | Wat verschijnt in Mijn Huis 3D? |
 | --- | --- |
-| Camera | Kies **Bekijk beeld**. De app vraagt een nieuwe foto op vanaf het moment dat je kijkt. Het tempo hangt af van de camera en Home Assistant. Er is geen videostream of microfoongeluid. |
+| Camera | Kies **Bekijk beeld** om de videostream te starten. **Dempen** schakelt de audio van de camera uit. Met **Geluid aan** kun je geluid hervatten als de browser het blokkeert. |
 | Deurbel | Kies bij voorkeur de gebeurtenis van de drukknop (`event`), of een binaire sensor die bij aanbellen aan gaat. Kies ook **Beeld bij aanbellen**. Alle geselecteerde belsignalen gebruiken deze camera. Kies **Beltoon testen en activeren** om een beltoon toe te staan. |
 | Verwarming | Bekijk de gemeten en ingestelde temperatuur. Bij een geschikte thermostaat kun je de doeltemperatuur aanpassen en **Verwarmen** of **Uit** kiezen. Ondersteuning hangt af van de standen en temperatuurlimieten in Home Assistant. |
 | Lamp of schakelaar | Kies **Aan** of **Uit**. De app vraagt de stand opnieuw op bij Home Assistant. |
 
-De belmelding werkt wanneer het dashboard zichtbaar is. Een uitgeschakeld scherm wordt niet gewekt. Korte signalen kunnen tussen twee controles vallen. Kies de belknop in plaats van bewegingsdetectie en test met een echte druk op de bel. De app bewaart de ontvangen camerafoto’s niet.
+### Livebeeld en geluid op Android en Windows
+
+De speler vraagt de stream op via je eigen Home Assistant. Controleer eerst of je daar livebeeld en geluid hebt. Je camera moet een HLS-stream via de [Stream-integratie van Home Assistant](https://www.home-assistant.io/integrations/stream/) kunnen leveren. Gebruik bij voorkeur **H.264-video met AAC-audio**. Het beeld kan enkele seconden achterlopen. De app kan geluid van de camera afspelen. Terugspreken wordt niet ondersteund.
+
+- **Je ziet alleen een foto.** De videostream ontbreekt, is onderbroken of kan niet worden afgespeeld. In het gewone dashboard zie je dan waar mogelijk regelmatig vernieuwde foto’s met een tijdstip. Kies **Live opnieuw proberen**.
+- **Je hoort de bel maar geen stem.** De beltoon is een apart geluid. Controleer het mediavolume, de knop **Geluid aan** en of de camera een ondersteund audiospoor doorgeeft. Home Assistant ondersteunt bijvoorbeeld geen G.711-audio in deze stream.
+- **Je gebruikt de pc.** Laat het dashboard zichtbaar voor de belmelding en test de beltoon. Een kort sensorsignaal kan tussen controles vallen. Deze functie wekt geen slapende pc.
+
+### Scherm wekken bij aanbellen op Android
+
+1. Open **Koppelingen → Apparaten kiezen**. Selecteer de gebeurtenis of binaire sensor van de **drukknop**. Kies bij **Beeld bij aanbellen** de camera van je deurbel. Sla de keuze op.
+2. Test **Bekijk beeld** met geluid. Ga daarna in **Koppelingen** naar **Deurbel → Scherm wekken bij aanbellen**. Kies voor de achtergrondbewaking één belknop.
+3. Sta meldingen toe. Kies zo nodig **Volledig scherm toestaan** en bevestig dit in de Android-instellingen. Controleer na terugkeer de status. Gebruik je HTTP, bevestig dan eerst dat je op je eigen thuisnetwerk bent.
+4. Vink de toestemming voor de vergrendelde tablet aan en tik op **Bewaking starten**. Iedereen in de buurt van de tablet kan dan bij aanbellen het gekozen camerabeeld zien en het geluid horen. Het afzonderlijke belscherm geeft geen toegang tot de woningbediening.
+5. Wacht tot de bel verbonden is. Tik op **Testbel over 8 seconden** en zet het scherm uit. Deze test controleert de melding en de weergave van de camera. Test vervolgens ook de echte drukknop met iemand die bij de bel spreekt.
+
+Android bepaalt of de melding op volledig scherm verschijnt. Bij een ontgrendeld toestel of beperkte rechten kan een meldingsbalk verschijnen. Tik daarop om de camera te openen. Zie [Android over meldingen op volledig scherm](https://developer.android.com/about/versions/14/behavior-changes-14#secure-fsi). De app omzeilt je schermslot niet.
+
+Zolang bewaking aanstaat zie je een vaste melding. De tablet houdt verbinding met Home Assistant. Gebruik bij voorkeur een lader. Controleer de bewaking na een herstart, als Android de app stopt of nadat je van netwerk wisselt. Bij een lokale HTTP-verbinding stopt de bewaking als de oorspronkelijke wifi wegvalt. Start de bewaking dan zelf opnieuw op je vertrouwde netwerk. Kies **Bewaking stoppen** om de verbinding voor belmeldingen te beëindigen.
 
 ## Google Home via Home Assistant
 
@@ -95,6 +115,8 @@ Deel deze downloadpagina als iemand anders ook wil beginnen. Houd je eigen profi
 
 ## Meegeleverde software
 
+De speler gebruikt [hls.js 1.7.5](https://github.com/video-dev/hls.js). De Android-app bevat ook [Java-WebSocket](https://github.com/TooTallNate/Java-WebSocket) en [SLF4J](https://www.slf4j.org/). De bijbehorende licenties zijn in de APK opgenomen.
+
 De Windows-zip bevat licenties van de gebruikte bibliotheken in de map `Licenties`. Voor het zoeken van een meter gebruikt de Windows-app python-zeroconf 0.148.0. Deze bibliotheek is vervangbaar. Zie `Licenties/zeroconf/LEESMIJ.txt` voor de instructies.
 
 <details>
@@ -102,9 +124,9 @@ De Windows-zip bevat licenties van de gebruikte bibliotheken in de map `Licentie
 
 | Bestand | SHA-256 |
 | --- | --- |
-| APK | `c2344701a7ea280425a78024941f89c1b08db8dd1dba54fa7998e8dff49c3c59` |
-| Windows-zip | `2b0fa78c86b61c6a64aa0890c443fbeebb430ede356e065bc521987ea8fbae60` |
+| APK | `0b2b685041cd691475f31e9514ff50d37aaeddb66bbbb464e67e4c82f3b367c2` |
+| Windows-zip | `be49af8fa7276714762145981709b03b31f235005af6a3f7b5dfe062623019dd` |
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-0.3*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-0.4*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
