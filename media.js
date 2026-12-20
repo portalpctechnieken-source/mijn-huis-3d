@@ -54,6 +54,8 @@
     n.addEventListener('click',action);
     return n;
   }
+  // Compact radio 32
+  let held, hold, fold, miniHold;
   function setup() {
     try {
       const saved = JSON.parse(localStorage.getItem(storage));
@@ -73,6 +75,9 @@
     status = node('div',bar,'','ew-status');
     status.setAttribute('role','status');
     now = node('div',bar,'','ew-options');
+    fold = button(now,'Verkleinen',()=>dialog.close(),'ew-fold');
+    fold.title='Verder luisteren terwijl je je huis bedient';
+    hold = button(now,'Pauze',pauseOrResume);
     star = button(now,'Bewaar favoriet',toggleFavorite);
     mute = button(now,'Dempen',()=>{
       active.audio.muted = !active.audio.muted;
@@ -83,31 +88,60 @@
     mini = node('div',document.body,'','ew-mini');
     mini.id = 'ewMediaMini';
     mini.hidden = true;
-    button(mini,'Radio',()=>open('radio'));
+    mini.setAttribute('role','group');
+    mini.setAttribute('aria-label','Radio');
+    button(mini,'Radio',()=>open('radio'),'ew-expand');
+    miniHold = button(mini,'Pauze',pauseOrResume);
+    const move=button(mini,'↑',()=>{
+      const high=mini.classList.toggle('ew-high');
+      move.textContent=high?'↓':'↑';
+      move.setAttribute('aria-label',high?'Radio onderaan zetten':'Radio bovenaan zetten');
+    },'ew-move');
+    move.setAttribute('aria-label','Radio bovenaan zetten');
     button(mini,'Stop',()=>{ stop(); mini.hidden = true; },'ew-stop');
     dialog.addEventListener('close',refresh);
     window.addEventListener('pagehide',()=>stop());
   }
   function toggleFavorite() {
-    const id = active.id;
+    const id = (active||held).id;
     if (favorites.has(id)) favorites.delete(id);
     else favorites.add(id);
     try { localStorage.setItem(storage, JSON.stringify([...favorites])); } catch {}
     refresh();
     if (current === 'radio') renderStations();
   }
-  function refresh() {
-    now.hidden = !active;
-    mini.hidden = !active || dialog.open;
-    if (!active) return;
-    star.textContent = favorites.has(active.id) ? 'Verwijder favoriet' : 'Bewaar favoriet';
-    mute.textContent = active.audio.muted ? 'Geluid aan' : 'Dempen';
-    mini.firstElementChild.textContent = (active.audio.muted ? 'Gedempt · ' : '♫ ') + name(active.id);
-    status.replaceChildren();
-    node('b',status,name(active.id));
-    node('span',status,active.state);
+  function pauseOrResume(){
+    if (active) {
+      const {id,audio}=active;
+      // End the live connection instead of buffering an indefinitely growing feed.
+      stop('',{id,muted:audio.muted,state:'Pauze'});
+    } else if (held) play(held.id,held.muted);
   }
-  function stop(message='') {
+  function refresh() {
+    const item=active||held;
+    now.hidden = !item;
+    mini.hidden = !item || dialog.open;
+    if (!item) return;
+    star.textContent = favorites.has(item.id) ? 'Verwijder favoriet' : 'Bewaar favoriet';
+    mute.hidden = !active;
+    mute.textContent = active?.audio.muted ? 'Geluid aan' : 'Dempen';
+    hold.textContent=miniHold.textContent=active?'Pauze':held.failed?'Opnieuw':'Hervat';
+    mini.dataset.live=String(item.state==='Live');
+    const expand=mini.firstElementChild;
+    const label=name(item.id);
+    const state=active?.audio.muted?'Gedempt':item.state;
+    expand.replaceChildren();
+    node('b',expand,label);
+    node('small',expand,state+' · Open');
+    expand.setAttribute('aria-label','Open radio · '+label+' · '+state);
+    if (!held?.failed) {
+      status.replaceChildren();
+      node('b',status,label);
+      node('span',status,item.state);
+    }
+  }
+  function stop(message='',saved=null) {
+    held=saved;
     clearTimeout(timeout);
     if (active) {
       const {audio} = active;
@@ -120,22 +154,19 @@
     status.textContent = message;
     refresh();
   }
-  function play(id) {
+  function play(id,muted=false) {
     if (!stations.has(id)) return;
     stop();
     const audio = node('audio',dialog);
     audio.hidden = true;
+    audio.muted=muted;
     audio.preload = 'none';
     active = {audio, id, state:'Verbinden…'};
     refresh();
     const fail = () => {
       if (active?.audio !== audio) return;
       const message = 'Geen verbinding met ' + name(id) + '. Probeer het opnieuw of kies een andere zender.';
-      stop(message);
-      if (!dialog.open) {
-        mini.firstElementChild.textContent = 'Radio onderbroken';
-        mini.hidden = false;
-      }
+      stop(message,{id,muted:audio.muted,state:'Onderbroken',failed:true});
     };
     function wait() {
       if (active?.audio !== audio) return;
@@ -152,7 +183,9 @@
     });
     audio.addEventListener('waiting',wait);
     audio.addEventListener('pause',()=>{
-      if (active?.audio === audio) stop('Radio gepauzeerd. Kies de zender om opnieuw te luisteren.');
+      if (active?.audio !== audio) return;
+      if (audio.error || audio.ended) fail();
+      else pauseOrResume();
     });
     audio.addEventListener('error',fail);
     audio.addEventListener('ended',fail);
@@ -164,7 +197,7 @@
   function renderStations() {
     const scroll = list.scrollTop;
     list.replaceChildren();
-    node('p',list,'Tik op een zender om rechtstreeks via VRT te luisteren. De radio speelt verder als je dit venster sluit.');
+    node('p',list,'Tik op een zender om rechtstreeks via VRT te luisteren. Kies Verkleinen om je huis te bedienen. Tik op de zendernaam in de balk om terug te keren. Na een pauze luister je weer live.');
     const ordered = [['Favorieten op dit toestel',[...favorites].map(id=>[id,name(id)])],...groups];
     for (const [title,items] of ordered) {
       const visible = title.startsWith('Favorieten') ? items : items.filter(([id])=>!favorites.has(id));

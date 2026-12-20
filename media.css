@@ -84,3 +84,16 @@
   #ewMedia .ew-menu, #ewMedia .ew-list {margin-block: 10px}
   #ewMedia .ew-list {overflow: visible}
 }
+/* Compact radio 32 */
+#ewMedia .ew-fold{background:var(--ew-accent);color:#082e2a;border-color:transparent}
+#ewMediaMini{box-sizing:border-box;align-items:center;width:min(410px,calc(100vw - 22px));gap:4px;padding:6px;box-shadow:0 10px 36px #0006}
+#ewMediaMini.ew-high{top:calc(10px + env(safe-area-inset-top));bottom:auto}
+#ewMediaMini button{flex:none;padding:7px 10px}
+#ewMediaMini .ew-expand:first-child{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;text-align:left;gap:2px;flex:1;max-width:none;padding:5px 9px}
+#ewMediaMini .ew-expand b,#ewMediaMini .ew-expand small{display:block;max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;line-height:1.3}
+#ewMediaMini .ew-expand b{font-size:14px;color:#f5fbff}
+#ewMediaMini .ew-expand small{color:#c3d8e6;font-size:12px}
+#ewMediaMini[data-live=true] small:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#87edcb;margin-right:5px}
+#ewMediaMini .ew-move{width:44px;font-size:20px}
+@media(max-width:425px){#ewMediaMini button{padding:7px;font-size:13px}#ewMediaMini .ew-expand:first-child{padding-inline:6px}}
+@media(max-height:540px){#ewMediaMini:not(.ew-high){bottom:calc(6px + env(safe-area-inset-bottom))}}

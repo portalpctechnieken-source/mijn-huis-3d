@@ -1,3 +1,6 @@
+// PortalPC scoped controller setup 3.2
+// PortalPC selected media players 3.2
+// PortalPC camera recovery 3.2
 import {createHA} from './ha.js';
 import {createPlayer} from './player.js';
 import {installBell} from './bell.js';
@@ -53,7 +56,7 @@ function toolActive(){
 }
 function toolRead(row){
   const id=row?.entity_id,state=row?.state;
-  if(typeof id!=='string'||!/^(sensor|binary_sensor|event|camera|climate|light|switch)\.[a-z0-9_]{1,240}$/.test(id))return;
+  if(typeof id!=='string'||!/^(sensor|binary_sensor|event|camera|climate|light|switch|media_player)\.[a-z0-9_]{1,240}$/.test(id))return;
   toolRows.delete(id);
   const kind=id.split('.')[0];
   const label=row.attributes?.friendly_name,measure=row.attributes?.unit_of_measurement;
@@ -63,6 +66,8 @@ function toolRead(row){
   if(kind==='event'){
     if(!['unknown','unavailable'].includes(state)&&!(
       /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(state)&&Number.isFinite(Date.parse(state))))return;
+  }else if(kind==='media_player'){
+    if(!['playing','paused','idle','on','off','buffering','standby','unknown','unavailable'].includes(state))return;
   }else if(kind==='sensor'){
     if(!toolValue.test(state))return;
   }else if(!/^(on|off|unavailable|unknown|idle|streaming|recording|heat|auto|cool|heat_cool|fan_only|dry)$/.test(state))return;
@@ -88,6 +93,24 @@ function toolTarget(id,scope,camera){
   if(camera?['unknown','unavailable'].includes(item.state):!['on','off'].includes(item.state))
     throw Error('Dit apparaat is momenteel niet beschikbaar.');
 }
+window.huisToolAudio=async(id,service,scope=window.huisToolScope())=>{
+  if(!toolActive()||window.huisToolScope()!==scope)throw Error('Controleer eerst de verbinding met je woning.');
+  const player=toolRows.get(id);
+  if(player?.kind!=='media_player'||!['media_play','media_pause'].includes(service))
+    throw Error('Kies een mediaspeler en een geldige opdracht.');
+  if(!toolChosen(id))throw Error('Sta de mediaspeler eerst toe bij Koppelingen.');
+  if(['unknown','unavailable'].includes(player.state))throw Error('Deze mediaspeler is niet beschikbaar.');
+  await toolAudio(id,service,scope);
+  if(!toolActive()||window.huisToolScope()!==scope||!toolChosen(id))
+    throw Error('Verbinding gewijzigd. Controleer de stand in Home Assistant.');
+};
+window.huisPairIP32=async(kind,ip,expectedScope)=>{
+  try{
+    if(!toolActive()||!expectedScope||expectedScope!==toolScope)return 'failed';
+    const result=await ha.pairIP32(kind,ip,expectedScope);
+    return toolActive()&&expectedScope===toolScope?result:'failed';
+  }catch{return 'failed'}
+};
 window.huisToolCamera=async(id,scope=window.huisToolScope())=>{
   toolTarget(id,scope,true);
   await watch(id);
@@ -101,10 +124,46 @@ window.huisToolSwitch=async(id,on,scope=window.huisToolScope())=>{
 let toolScope='';
 window.huisToolScope=()=>toolScope;
 function toolChosen(id){
+  if(id.startsWith('media_player.'))return audioSelection().includes(id);
   // The Apple app exposes every accessible lamp and switch in Apparaten. Cameras require a pin.
   return /^(light|switch)\./.test(id)||Object.prototype.hasOwnProperty.call(pins,id);
 }
 function toolPower(id,on){return ha.setPower(id,on)}
+function toolAudio(id,service){return ha.setAudio(id,service)}
+function audioSelection(){
+  const ids=toolScope&&read('audioSelection.'+toolScope,[]);
+  return Array.isArray(ids)?ids.filter(k=>typeof k==='string'&&/^media_player\.[a-z0-9_]{1,240}$/.test(k)):[];
+}
+const audioOptions=el('section','','panel');
+audioOptions.hidden=true;
+$('logout').before(audioOptions);
+function audioChoices(){
+  const rows=window.huisToolSources().filter(x=>x.kind==='media_player');
+  const selected=audioSelection(),scope=toolScope;
+  const sig=JSON.stringify([scope,rows.map(x=>[x.id,x.name]),selected]);
+  if(audioOptions.audioSig===sig)return;
+  audioOptions.audioSig=sig;
+  audioOptions.hidden=!rows.length;
+  audioOptions.replaceChildren();
+  if(!rows.length)return;
+  audioOptions.append(el('h3','Koppelingen · Mediaspelers'),
+    el('p','Sta afspelen en pauzeren per speler toe op dit toestel.'));
+  for(const item of rows){
+    const button=el('button','','secondary');
+    button.type='button';
+    const enabled=selected.includes(item.id);
+    button.setAttribute('aria-pressed',String(enabled));
+    button.textContent=(enabled?'Toegestaan · ':'Toestaan · ')+item.name;
+    button.onclick=()=>{
+      if(!toolActive()||scope!==toolScope||!toolRows.has(item.id))return;
+      const current=new Set(audioSelection());
+      if(enabled)current.delete(item.id);else current.add(item.id);
+      save('audioSelection.'+scope,[...current]);toolNotify();
+    };
+    audioOptions.append(button,el('small',item.id));
+  }
+}
+window.addEventListener('huis-sources',audioChoices);
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)toolClear();
   else if(status==='online')ha.refreshTools();
@@ -187,7 +246,7 @@ function connection(s){
     cameraKey='';pins={};onlyMine=false;
     if(status==='error'||status==='offline')forgetCameraRequest();
   }
-  if(!online){if($('viewer').open)$('viewer').close();if(status!=='connecting')bell.reset();update([])}
+  if(!online){if(status!=='connecting'&&$('viewer').open)$('viewer').close();if(status!=='connecting')bell.reset();update([])}
   if(status==='error'&&!$('connect').open)openDialog('connect');
 }
 $('loginForm').onsubmit=async e=>{

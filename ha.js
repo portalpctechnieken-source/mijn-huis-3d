@@ -1,8 +1,10 @@
+// PortalPC scoped controller setup 3.2
+// PortalPC selected media players 3.2
 // Public browser client: no proxy, bundled credentials or persistent HA tokens.
 const CLIENT=new URL('./',import.meta.url).href;
 const FLOW='mijn-huis-3d:ha-flow';
 const AGE=10*60*1000;
-const ENTITY=/^(?:light|switch|climate|camera|sensor|binary_sensor|event)\.[a-z0-9_]+$/;
+const ENTITY=/^(?:light|switch|climate|camera|sensor|binary_sensor|event|media_player)\.[a-z0-9_]+$/;
 const ATTRS=['friendly_name','unit_of_measurement','device_class','state_class','current_temperature','temperature','min_temp','max_temp','target_temp_step','hvac_action','event_type','supported_features'];
 const offline='Geen verbinding met Home Assistant.';
 const invalid='Aanmelding ongeldig of verlopen. Meld je opnieuw aan in hetzelfde venster.';
@@ -84,6 +86,7 @@ export function createHA({onStatus,onStates}){
     cancelPopup?.();
     const old=session;
     session=null;
+    old?.pairing32?.abort();
     clearTimeout(old?.retry);
     old?.close?.();
     onStates([]);
@@ -213,6 +216,7 @@ export function createHA({onStatus,onStates}){
       for(const task of pending.values()){clearTimeout(task.timer);task.reject(new Error(offline))}
       pending.clear();ws.close();
       if(session!==s)return;
+      s.pairing32?.abort();
       s.api=null;onStates([]);
       status('connecting','Verbinding verbroken. Opnieuw verbinden…');
       s.retry=setTimeout(()=>connect(s),s.backoff);
@@ -284,6 +288,81 @@ export function createHA({onStatus,onStates}){
     if(!item||!domains.includes(id.split('.')[0])||item.state==='unavailable')fail('Dit apparaat is niet beschikbaar.');
     return {s,item,send:api.command};
   }
+  // The host entered by the user is a JSON field for Home Assistant only.
+  // Never send a web request directly to the controller, or follow a redirect.
+  async function pairIP32(kind,ip,expectedScope){
+    const handler=kind==='niko'?'niko_home_control':kind==='ipb'?'ipbuilding':null;
+    if(!handler)return 'manual';
+    if(typeof ip!=='string'||ip.length>15||!/^[0-9]{1,3}(?:\.[0-9]{1,3}){3}$/.test(ip))return 'failed';
+    const parts=ip.split('.').map(Number),[a,b,,d]=parts;
+    if(parts.join('.')!==ip||parts.some(n=>n>255)||d===0||d===255||
+       !(a===10||a===172&&b>=16&&b<=31||a===192&&b===168))return 'failed';
+    const s=session,api=s?.api;
+    if(!api||s.pairing32||!expectedScope||s.cameraScope!==expectedScope||document.hidden)return 'failed';
+    const abort=s.pairing32=new AbortController();
+    const leave=()=>abort.abort();
+    const hide=()=>{if(document.hidden)leave()};
+    const timer=setTimeout(leave,35000);
+    window.addEventListener('pagehide',leave);
+    document.addEventListener('visibilitychange',hide);
+    const valid=()=>!abort.signal.aborted&&!document.hidden&&s===session&&s.api===api&&s.cameraScope===expectedScope;
+    const matches=(value)=>value?.handler===handler&&
+      (value.domain===undefined||value.domain===handler)&&
+      typeof value.flow_id==='string'&&/^[a-f0-9]{32}$/.test(value.flow_id);
+    async function post(suffix,data){
+      if(!valid()||!s.access||s.host!==server(s.host)||s.expires<=Date.now())return null;
+      const url=s.host+'/api/config/config_entries/flow'+suffix;
+      const reply=await fetch(url,{method:'POST',credentials:'omit',cache:'no-store',
+        redirect:'error',referrerPolicy:'no-referrer',signal:abort.signal,
+        headers:{Authorization:'Bearer '+s.access,'Content-Type':'application/json'},
+        body:JSON.stringify(data)});
+      if(!valid()||reply.redirected||reply.url!==url)return null;
+      if([401,403,404].includes(reply.status))return 'manual';
+      if(!reply.ok||!/^application\/json(?:\s*;|$)/i.test(reply.headers.get('content-type')||'')||
+         Number(reply.headers.get('content-length'))>65536)return null;
+      const body=await reply.text();
+      if(body.length>65536||!valid())return null;
+      const obj=JSON.parse(body);
+      return obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:null;
+    }
+    try{
+      const user=await api.command('auth/current_user');
+      if(!valid())return 'failed';
+      if(user?.is_admin!==true)return 'manual';
+      if(s.expires<Date.now()+45000){
+        if(!await exchange(s,{grant_type:'refresh_token',refresh_token:s.refresh})||!valid())return 'failed';
+      }
+      const form=await post('',{handler});
+      if(!valid())return 'failed';
+      if(form==='manual')return 'manual';
+      if(!matches(form))return 'failed';
+      if(form.type==='abort')return form.reason==='already_configured'?'exists':'manual';
+      if(form.type!=='form'||form.step_id!=='user'||(form.context&&form.context.source!=='user')||
+         !Array.isArray(form.data_schema)||Object.keys(form.errors||{}).length)return 'manual';
+      const fields=form.data_schema.map(field=>field?.name);
+      const data=kind==='ipb'?{host:ip,port:30200}:{host:ip};
+      if(fields.length!==Object.keys(data).length||!Object.keys(data).every(key=>fields.includes(key)))return 'manual';
+      const done=await post('/'+form.flow_id,data);
+      if(!valid())return 'failed';
+      if(done==='manual')return 'manual';
+      if(!matches(done)||done.flow_id!==form.flow_id)return 'failed';
+      if(done.type==='abort')return done.reason==='already_configured'?'exists':'failed';
+      if(done.type==='create_entry')return done.result?.domain===handler?'created':'failed';
+      return done.type==='form'&&Object.keys(done.errors||{}).length?'failed':'manual';
+    }catch{return 'failed'}
+    finally{
+      clearTimeout(timer);
+      window.removeEventListener('pagehide',leave);
+      document.removeEventListener('visibilitychange',hide);
+      if(s.pairing32===abort)s.pairing32=null;
+    }
+  }
+  async function setAudio(id,service){
+    const {item,send}=entity(id,['media_player']);
+    if(!['media_play','media_pause'].includes(service)||!item.state||item.state==='unknown')
+      fail('Ongeldige opdracht of speler niet beschikbaar.');
+    await send('call_service',{domain:'media_player',service,target:{entity_id:id}});
+  }
   async function setPower(id,on){
     const {send}=entity(id,['light','switch']);
     if(typeof on!=='boolean')fail('Kies aan of uit.');
@@ -323,5 +402,5 @@ export function createHA({onStatus,onStates}){
     if(s!==session)fail(offline);
     return picture(data);
   }
-  return {login,resume,logout,setPower,setTemperature,stream,thumbnail,refreshTools:()=>session?.api?.refreshTools()};
+  return {login,resume,logout,pairIP32,setPower,setAudio,setTemperature,stream,thumbnail,refreshTools:()=>session?.api?.refreshTools()};
 }
