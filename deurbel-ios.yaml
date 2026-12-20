@@ -1,0 +1,127 @@
+blueprint:
+  name: Mijn Huis 3D · Deurbel op iPhone of iPad
+  description: |
+    Ontvang bij aanbellen een gewone melding van Home Assistant Companion.
+    Maak voor elk toestel één automatisering. Open de app op dat toestel en
+    geef meldingen, geluid en toegang tot het toegangsscherm toestemming.
+
+    De voorvertoning staat standaard uit. Zet die alleen aan als anderen het
+    camerabeeld op het vergrendelde scherm mogen zien. Houd de melding ingedrukt
+    om het beeld te vergroten. Livebeeld vereist een bereikbare camera met
+    MJPEG-ondersteuning. De instellingen van iOS, waaronder Focus, blijven gelden.
+    Test met een echte druk op de bel. Handmatig uitvoeren verstuurt niets.
+  domain: automation
+  source_url: https://github.com/portalpctechnieken-source/mijn-huis-3d/blob/gh-pages/deurbel-ios.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    bell:
+      name: Drukknop van de deurbel
+      description: >
+        Kies de binaire sensor die bij aanbellen van uit naar aan gaat, of
+        de gebeurtenis van de drukknop. Kies geen bewegingssensor.
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+            - domain: event
+    ring_type:
+      name: Gebeurtenistype van de bel (optioneel)
+      description: >
+        Alleen voor een event-entiteit. Gebruik bij meerdere soorten meldingen
+        de exacte waarde van event_type voor aanbellen, bijvoorbeeld ring.
+        Laat leeg als elke gebeurtenis van deze entiteit een druk op de bel is.
+      default: ""
+      selector:
+        text: {}
+    camera:
+      name: Deurbelcamera
+      description: Kies de camera die je in Home Assistant kunt bekijken.
+      selector:
+        entity:
+          filter:
+            - domain: camera
+    recipient:
+      name: Ontvangende iPhone of iPad
+      description: Kies één toestel waarop de Companion-app is gekoppeld.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+              manufacturer: Apple
+    preview:
+      name: Camerabeeld op het toegangsscherm tonen
+      description: >
+        Uit geeft alleen een tekstmelding met geluid. Tik op de melding om de
+        camera in de Companion-app te openen als je appversie dat ondersteunt.
+      default: false
+      selector:
+        boolean: {}
+
+mode: single
+max_exceeded: silent
+variables:
+  bell_id: !input bell
+  expected_type: !input ring_type
+  camera_id: !input camera
+  show_preview: !input preview
+
+triggers:
+  - trigger: state
+    entity_id: !input bell
+    to: null
+
+actions:
+  # Bewust als eerste actie, zodat ook 'Acties uitvoeren' een echte druk vereist.
+  - condition: template
+    value_template: >-
+      {% if trigger is not defined or trigger.platform | default('') != 'state'
+            or trigger.entity_id | default('') != bell_id
+            or trigger.from_state | default(none) is none
+            or trigger.to_state | default(none) is none %}
+        {{ false }}
+      {% else %}
+        {% set old = trigger.from_state %}
+        {% set new = trigger.to_state %}
+        {% set t = as_timestamp(now()) %}
+        {% set changed = as_timestamp(new.last_changed, 0) %}
+        {% if old.state == 'unavailable' or new.state in ['unknown', 'unavailable']
+              or old.attributes.get('restored', false) or new.attributes.get('restored', false)
+              or not (0 <= t - changed <= 30) %}
+          {{ false }}
+        {% elif bell_id.startswith('binary_sensor.') %}
+          {{ old.state == 'off' and new.state == 'on' }}
+        {% elif bell_id.startswith('event.') %}
+          {% set stamp = as_timestamp(new.state, 0) %}
+          {% set kind = expected_type | string | trim %}
+          {{ 0 <= t - stamp <= 30
+             and stamp > as_timestamp(old.state, 0)
+             and stamp >= as_timestamp(old.last_changed, 0)
+             and (kind == '' or new.attributes.get('event_type') == kind) }}
+        {% else %}
+          {{ false }}
+        {% endif %}
+      {% endif %}
+  - if:
+      - condition: template
+        value_template: "{{ show_preview and has_value(camera_id) }}"
+    then:
+      - device_id: !input recipient
+        domain: mobile_app
+        type: notify
+        title: Deurbel
+        message: Er wordt aangebeld.
+        data:
+          push:
+            sound: default
+          entity_id: !input camera
+    else:
+      - device_id: !input recipient
+        domain: mobile_app
+        type: notify
+        title: Deurbel
+        message: Er wordt aangebeld.
+        data:
+          push:
+            sound: default
+          url: "entityId:{{ camera_id }}"

@@ -88,3 +88,49 @@ ul li input{width:22px;min-height:22px;accent-color:var(--mint)}
 @media(max-width:390px){.brand{font-size:17px;gap:6px}.brand img{width:36px;height:36px}.top-actions{gap:6px}.pill{font-size:13px;padding:0 9px}.tiles button{padding:12px}.tiles span{font-size:13px;gap:5px}.hero-tools{gap:5px;left:8px;right:8px}.hero-tools .seg button{padding-inline:7px}.connect-card{gap:9px;padding-inline:12px}.icon-pad{width:34px;height:38px}}
 @media(max-width:355px){.brand em,.pill i{display:none}.headline h1{font-size:24px}#tabs button{font-size:10px}.tiles span svg{display:none}}
 @media(orientation:landscape) and (max-height:500px){#tabs{height:61px;bottom:0}#tabs button{flex-direction:row}.top{height:60px}.hero{height:68vh}}
+/* Doorbell settings and a large live view. */
+#bellGrid,.bell-side{display:grid;align-items:start;gap:14px;min-width:0}
+#bellGrid .panel{min-width:0}
+#bellGrid p,#bellGrid small{display:block;font-size:15px;line-height:1.5}
+#bellGrid small{font-size:14px}
+#bellGrid p:empty{display:none}
+#bellGrid .bell-help{margin:0 0 15px}
+#kindHelp{margin-top:5px}
+#bellGrid #wallToggle,#bellGrid #bellTest{margin-top:14px}
+#wallToggle[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+#bellGrid #wallStatus:not(:empty),#bellGrid #bellStatus:not(:empty){border-radius:11px;background:#0b1c28;margin:14px 0 0;padding:11px 13px;font-size:14px;color:#c7e4f6}
+#bellGrid [data-warn=true]{color:var(--warm)!important}
+#bellOff{display:flex;width:100%;margin-top:6px;color:#ffbbab;font-size:14px}
+#bellGuide {border-block:1px solid var(--line);margin:14px 0}
+#bellGuide summary{font-weight:600;min-height:44px}
+#bellGuide ol{padding:0 0 0 22px;margin:6px 0 12px}
+#bellGuide li{margin-bottom:9px}
+#bellGuide li::marker{color:var(--mint);font-weight:bold}
+#bellGuide a.primary,#bellGuide .view-blueprint{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;font-weight:600}
+#bellGuide a.primary{text-decoration:none}
+#bellGuide .view-blueprint{font-size:14px}
+#viewer #media video,#viewer #media img{grid-area:1/1}
+#viewer #snapshot{position:relative;z-index:1;pointer-events:none}
+#viewer.ringing{width:min(97vw,1150px);max-height:96dvh;padding:clamp(12px,2.4vw,22px);border-color:#5b978a;overscroll-behavior:contain}
+#viewer.ringing #media{margin-top:10px;position:relative}
+#viewer.ringing #media>*{max-height:calc(94dvh - 238px);object-fit:contain}
+#viewer.ringing #cameraState{margin:10px 0;font-size:15px}
+#viewer.ringing #unmute{font-weight:700;min-height:50px}
+#viewer.ringing .head h2{flex:1}
+#viewer.ringing #unmute:not([hidden]){flex:1 0 100%}
+#viewer.ringing .inline{gap:7px}
+@media(min-width:800px){
+ #bellGrid:has(#bellOptions:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ #bellOptions[hidden]+.bell-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #viewer.ringing #unmute:not([hidden]){flex:2 0 auto}
+}
+@media (orientation:landscape) and (max-height:520px){
+ #viewer.ringing{width:98vw;padding:9px 14px}
+ #viewer.ringing[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,31%);grid-template-rows:auto auto 1fr;gap:5px 12px;align-items:start}
+ #viewer.ringing #media{grid-area:1/1/4/2;align-self:center;margin:0}
+ #viewer.ringing #media>*{max-height:88dvh}
+ #viewer.ringing .head,#viewer.ringing #cameraState,#viewer.ringing .inline{grid-column:2}
+ #viewer.ringing .head h2{font-size:16px}
+ #viewer.ringing #cameraState{font-size:14px;margin:1px 0}
+ #viewer.ringing .inline button{font-size:14px;padding:8px;min-height:44px}
+}

@@ -54,11 +54,48 @@
   <div class="empty"></div><div id="deviceList" class="cards"></div>
 </section>
 <section class="view" id="cameras" hidden>
-  <h1>Camera’s</h1><p class="intro">Kies een camera voor livebeeld. Tik op het beeld om het geluid aan te zetten.</p>
+  <h1>Camera’s en deurbel</h1><p class="intro">Kies een camera voor livebeeld of stel je bel in.</p>
   <div class="empty"></div><div class="cards" id="cameraList"></div>
-  <div class="panel" id="bellOptions" hidden><h2>Bij aanbellen</h2><p>Kies de drukknop van je bel en de bijbehorende camera. Houd de app zichtbaar en je scherm ontgrendeld.</p>
-    <label>Belsignaal<select id="bellSensor"></select></label><label>Camera<select id="bellCam"></select></label>
-    <button id="bellSave" class="primary">Bewaren en beltoon testen</button><p id="bellStatus" role="status"></p>
+  <p class="intro" id="bellMissing">Voor automatisch beeld heb je in Home Assistant een camera en het druksignaal van je deurbel nodig. Zodra beide beschikbaar zijn, kun je ze hier kiezen.</p>
+  <div id="bellGrid">
+    <div class="panel" id="bellOptions" hidden>
+      <h2 data-icon="bell">Bij aanbellen</h2>
+      <p>Kies de drukknop van je bel en de camera bij de deur. Gebruik geen bewegingsmelder.</p>
+      <label>Belsignaal<select id="bellSensor"></select></label>
+      <label id="bellFilter" hidden>Soort gebeurtenis<input id="bellKind" type="text" maxlength="96" placeholder="Optioneel, bijvoorbeeld ring" autocapitalize="none" autocomplete="off" spellcheck="false"><small id="kindHelp">Alle gebeurtenissen van dit signaal openen het beeld als je dit leeg laat.</small></label>
+      <label>Camera<select id="bellCam"></select></label>
+      <p class="bell-help">Als de app zichtbaar is, opent de camera bij aanbellen. Tik hieronder om de beltoon te testen en het geluid voor deze sessie aan te zetten. Safari kan nog een tik vragen.</p>
+      <button id="bellSave" class="primary" data-icon="bell">Bewaren en geluid activeren</button>
+      <div id="bellTestRow" hidden>
+        <button id="bellTest" class="secondary" data-icon="cam">Test beeld en geluid</button>
+        <button id="bellOff" type="button">Bel uitzetten in deze app</button>
+      </div>
+      <p id="bellStatus" role="status"></p>
+    </div>
+    <div class="bell-side">
+      <div class="panel" id="wallPanel">
+        <h2 data-icon="sun">Wandstand</h2>
+        <p>Houd het scherm wakker zolang Mijn Huis 3D vooraan staat. Gebruik bij voorkeur een lader. Het scherm blijft ontgrendeld.</p>
+        <button class="secondary" id="wallToggle" aria-pressed="false">Wandstand aanzetten</button>
+        <p id="wallStatus" role="status"></p>
+      </div>
+      <div class="panel" id="lockedPanel">
+        <h2 data-icon="lock">Vergrendeld scherm</h2>
+        <p>Laat de Home Assistant-app een melding met beltoon sturen. Je kunt ook een cameravoorbeeld kiezen. Tik op de melding om de camera te openen.</p>
+        <details id="bellGuide">
+          <summary>Belmelding instellen</summary>
+          <ol>
+            <li>Koppel de <a href="https://apps.apple.com/app/home-assistant/id1099568401" rel="noopener noreferrer" target="_blank">Home Assistant-app</a> op je iPhone of iPad. Sta meldingen op het toegangsscherm en geluiden toe.</li>
+            <li>Importeer de automatisering hieronder in je eigen Home Assistant. Maak één automatisering per toestel.</li>
+            <li>Kies de drukknop, de camera en het ontvangende toestel. Zet het voorbeeld alleen aan als anderen het beeld op je vergrendelscherm mogen zien.</li>
+            <li>Sla op en test met een echte druk op de bel. Houd de melding ingedrukt voor een groter beeld als je camera dit ondersteunt.</li>
+          </ol>
+          <a class="primary" id="importBell" href="https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fportalpctechnieken-source%2Fmijn-huis-3d%2Fblob%2Fgh-pages%2Fdeurbel-ios.yaml" target="_blank" rel="noopener noreferrer">Importeer in Home Assistant</a>
+          <a class="view-blueprint" href="https://github.com/portalpctechnieken-source/mijn-huis-3d/blob/gh-pages/deurbel-ios.yaml" target="_blank" rel="noopener noreferrer">Bekijk de automatisering op GitHub</a>
+        </details>
+        <small>iOS bepaalt of het scherm oplicht. De webapp kan je telefoon of tablet niet ontgrendelen. Voor de stem van je bezoeker open je de video met geluid.</small>
+      </div>
+    </div>
   </div>
 </section>
 <section class="view" id="energy" hidden>

@@ -1,7 +1,10 @@
 import {createHA} from './ha.js';
+import {createPlayer} from './player.js';
+import {installBell} from './bell.js';
 import {installEnergy} from './energy.js';
 const $=id=>document.getElementById(id);
 const paths={
+ bell:'M5 10A7 7 0 0 1 19 10V14L21 17H3L5 14ZM10 21H14M12 2V3',lock:'M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10M12 14V17',
  house:'M3 10 12 3 21 10V21H15V14H9V21H3Z',plug:'M8 3V8M16 3V8M5 8H19V12A7 7 0 0 1 5 12ZM12 19V22',
  settings:'M4 7H9M13 7H20M4 17H13M17 17H20M13 7A2 2 0 1 1 9 7 2 2 0 1 1 13 7M17 17A2 2 0 1 1 13 17 2 2 0 1 1 17 17',
  cam:'M3 6H14V18H3ZM14 10 21 6V18L14 14',bolt:'M14 2 4 14H11L10 22 20 9H13Z',
@@ -33,7 +36,7 @@ const prefix='mh.ios.home.v1.';
 function read(key,def){try{return JSON.parse(localStorage.getItem(prefix+key))??def}catch{return def}}
 function save(key,v){try{localStorage.setItem(prefix+key,JSON.stringify(v))}catch{tell('Opslaan lukt niet. Controleer je browseropslag.')}}
 let mode=read('mode','day'),page='home',model,photo=read('photo',false),power=null,night=false;
-let status='offline',states=[],sensorConfig=read('bell',{}),lastEvent='',doorTone;
+let status='offline',states=[];
 const ha=createHA({onStatus:connection,onStates:update});
 function sizing(){
   $('photo').hidden=!photo;$('scene').hidden=photo;
@@ -102,7 +105,7 @@ function connection(s){
   $('invitation').hidden=online;$('loginForm').hidden=online||busy;$('logout').hidden=!online&&!busy;
   put('authText',s.message||'Kies je Home Assistant.');
   if(online&&$('connect').open)$('connect').close();
-  if(!online){if($('viewer').open)$('viewer').close();lastEvent='';update([])}
+  if(!online){if($('viewer').open)$('viewer').close();if(status!=='connecting')bell.reset();update([])}
   if(status==='error'&&!$('connect').open)openDialog('connect');
 }
 $('loginForm').onsubmit=async e=>{
@@ -167,108 +170,16 @@ function update(next){
   noItems('cameras',cams.length,'Geen camera’s gevonden.');
   noItems('energy',1,'');
   rows('deviceList',devices);rows('cameraList',cams);
-  door(cams);
+  player.sync();
+  bell.update(states);
 }
-let ticket=0,currentCam='',timer;
-const video=$('video'),viewer=$('viewer'),shot=$('snapshot');
-function stop(){
-  ticket++;clearTimeout(timer);video.onplaying=video.onerror=video.onended=null;video.pause();video.removeAttribute('src');video.load();
-  video.hidden=shot.hidden=$('pip').hidden=$('unmute').hidden=true;shot.removeAttribute('src');
+const player=createPlayer({ha,openDialog,put,label,good,states:()=>states,isArmed:()=>bell.isArmed()});
+function watch(id,ring=false,test=false){
+  $('viewer').classList.toggle('ringing',ring);
+  $('viewer').classList.toggle('testing',test);
+  return player.watch(id,ring);
 }
-viewer.addEventListener('close',()=>{if(!viewer.open)stop()});
-async function watch(id){
-  const cam=states.find(x=>x.entity_id===id&&x.entity_id.startsWith('camera.'));
-  if(!good(cam)||document.hidden)return;
-  stop();currentCam=id;const key=ticket;
-  const valid=()=>key===ticket&&viewer.open&&!document.hidden;
-  openDialog('viewer');put('cameraTitle',label(cam));put('cameraState','Beeld ophalen…');
-  let fallback=false;
-  async function snapshot(){
-    if(!valid())return;
-    if(!fallback){
-      fallback=true;clearTimeout(timer);video.onerror=video.onplaying=video.onended=null;video.pause();video.removeAttribute('src');video.load();
-      video.hidden=$('unmute').hidden=$('pip').hidden=true;
-      put('cameraState','Video niet beschikbaar. Camerafoto ophalen…');
-    }
-    try{
-      const data=await ha.thumbnail(id);
-      if(!valid())return;
-      shot.src=data;shot.hidden=false;put('cameraState','Verversende foto · '+new Date().toLocaleTimeString('nl-BE')+' · zonder geluid');
-      timer=setTimeout(snapshot,5000);
-    }catch{if(valid()){shot.hidden=true;put('cameraState','Geen beeld ontvangen. Controleer de stream en de toegang in Home Assistant.')}}
-  }
-  if(!video.canPlayType('application/vnd.apple.mpegurl'))return snapshot();
-  try{
-    const url=await ha.stream(id);if(!valid())return;
-    video.hidden=false;video.muted=true;
-    video.onplaying=()=>{
-      if(!valid()||fallback)return;
-      clearTimeout(timer);put('cameraState','Live · '+label(cam));$('unmute').hidden=false;
-      $('pip').hidden=!(document.pictureInPictureEnabled&&video.requestPictureInPicture||video.webkitSupportsPresentationMode?.('picture-in-picture'));
-    };
-    video.onerror=video.onended=snapshot;
-    video.src=url;
-    timer=setTimeout(snapshot,26000);
-    try{await video.play()}catch(e){
-      if(!valid()||fallback)return;
-      if(e.name==='NotAllowedError'){clearTimeout(timer);put('cameraState','Tik op afspelen om de video te starten.')}
-      else snapshot();
-    }
-  }catch{if(!fallback)snapshot()}
-}
-$('retry').onclick=()=>watch(currentCam);
-$('unmute').onclick=async()=>{video.muted=!video.muted;try{await video.play()}catch{put('cameraState','Tik op afspelen in de video.')}};
-video.onvolumechange=()=>put('unmute',video.muted?'Geluid aan':'Dempen');
-$('pip').onclick=async()=>{
-  try{
-    if(document.pictureInPictureElement)await document.exitPictureInPicture();
-    else if(document.pictureInPictureEnabled&&video.requestPictureInPicture)await video.requestPictureInPicture();
-    else video.webkitSetPresentationMode(video.webkitPresentationMode==='picture-in-picture'?'inline':'picture-in-picture');
-  }catch{put('cameraState','Zwevend beeld is hier niet beschikbaar.')}
-};
-function tone(test=false){
-  try{
-    if(test&&!doorTone)doorTone=new (window.AudioContext||window.webkitAudioContext)();
-    if(!doorTone)return;
-    if(test)doorTone.resume().catch(()=>{});
-    for(const [f,d] of [[740,0],[554,.25]]){
-      const o=doorTone.createOscillator(),v=doorTone.createGain(),t=doorTone.currentTime+d;
-      o.frequency.value=f;v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(.12,t+.03);v.gain.exponentialRampToValueAtTime(.001,t+.6);
-      o.connect(v);v.connect(doorTone.destination);o.start(t);o.stop(t+.62);
-    }
-  }catch{}
-}
-function door(cams){
-  const sensors=states.filter(x=>/^(event|binary_sensor)\./.test(x.entity_id));
-  $('bellOptions').hidden=!cams.length||!sensors.length;
-  for(const [id,items,k] of [['bellSensor',sensors,'sensor'],['bellCam',cams,'cam']]){
-    const select=$(id),sig=JSON.stringify(items.map(s=>[s.entity_id,label(s)]));
-    if(select.dataset.sig===sig)continue;
-    const was=select.dataset.sig&&select.options.length>1?select.value:sensorConfig[k];
-    select.dataset.sig=sig;
-    select.replaceChildren(new Option('Geen', ''),...items.map(s=>new Option(label(s),s.entity_id)));
-    select.value=items.some(x=>x.entity_id===was)?was:'';
-  }
-  const sensor=sensors.find(s=>s.entity_id===sensorConfig.sensor);
-  if(!good(sensor)){lastEvent='';return}
-  const signal=sensor.state;
-  const now=Date.now(),stamp=Date.parse(sensor.last_changed);
-  const recent=Number.isFinite(stamp)&&now-stamp<15000&&stamp<=now+3000;
-  if(lastEvent&&lastEvent!==signal&&recent&&!document.hidden&&
-    (sensor.entity_id.startsWith('event.')||signal==='on'&&lastEvent==='off')){
-    tone();watch(sensorConfig.cam);
-  }
-  lastEvent=signal;
-}
-$('bellSave').onclick=()=>{
-  const sensor=$('bellSensor').value,cam=$('bellCam').value;
-  if(sensor&&!cam||!sensor&&cam){put('bellStatus','Kies een signaal én een camera of zet beide op Geen.');return}
-  sensorConfig={sensor,cam};save('bell',sensorConfig);
-  const baseline=states.find(x=>x.entity_id===sensor);
-  lastEvent=good(baseline)?baseline.state:'';
-  if(sensor)tone(true);
-  put('bellStatus',sensor?'Elke nieuwe gebeurtenis van dit signaal opent het beeld. Test de toon na opnieuw openen.':'Automatisch openen uit.');
-};
+const bell=installBell({read,save,good,label,watch,tell});
 function personal(k,formId){
   let items=read(k,[]);
   function draw(){
@@ -308,10 +219,8 @@ $('clear').onclick=async()=>{
   location.replace(new URL('./',import.meta.url));
 };
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){lastEvent='';if(viewer.open)viewer.close()}
   appearance();sizing();
 });
-window.addEventListener('pagehide',stop);
 appearance();setInterval(appearance,60000);
 personal('shopping','shopForm');personal('agenda','planForm');
 update([]);loadModel();
