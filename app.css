@@ -89,6 +89,26 @@ ul li input{width:22px;min-height:22px;accent-color:var(--mint)}
 @media(max-width:355px){.brand em,.pill i{display:none}.headline h1{font-size:24px}#tabs button{font-size:10px}.tiles span svg{display:none}}
 @media(orientation:landscape) and (max-height:500px){#tabs{height:61px;bottom:0}#tabs button{flex-direction:row}.top{height:60px}.hero{height:68vh}}
 /* Doorbell settings and a large live view. */
+#cameraTools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+#cameraAdd{width:auto}
+#cameraFilters{max-width:100%}
+#cameraFilters button{flex:1 1 auto;padding:0 12px}
+#cameraForm{margin-bottom:0;gap:16px}
+#cameraForm small{margin:0;line-height:1.55}
+#cameraForm label{min-width:0}
+#cameraChoice:disabled{opacity:1;color:var(--muted)}
+#cameraWaiting,#cameraProblem{margin-bottom:0;color:var(--warm)}
+#cameraList .device{display:grid;grid-template-columns:1fr auto;gap:12px}
+#cameraList .name{grid-column:1/-1}
+#cameraList .name b{font-size:18px}
+#cameraList .name small{font-size:14px;margin-top:3px}
+#cameraList .pinned{background:linear-gradient(112deg,#183d40,var(--card));border-color:#326161}
+#cameraList .pinned small,#cameraList .manage{color:var(--mint)}
+#cameraList .manage{padding-inline:6px;font-size:15px}
+@media(max-width:540px){
+ #cameraAdd,#cameraFilters{width:100%}
+ #cameraFilters button{flex:1 1 50%;padding-inline:4px}
+}
 #bellGrid,.bell-side{display:grid;align-items:start;gap:14px;min-width:0}
 #bellGrid .panel{min-width:0}
 #bellGrid p,#bellGrid small{display:block;font-size:15px;line-height:1.5}

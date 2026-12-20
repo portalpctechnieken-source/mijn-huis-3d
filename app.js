@@ -105,16 +105,124 @@ function connection(s){
   $('linkStatus').classList.toggle('online',online);$('linkStatus').lastElementChild.textContent=label[status];
   $('invitation').hidden=online;$('loginForm').hidden=online||busy;$('logout').hidden=!online&&!busy;
   put('authText',s.message||'Kies je Home Assistant.');
-  if(online&&$('connect').open)$('connect').close();
+  if(online){
+    loadCameras(s.cameraScope);
+    if($('connect').open)$('connect').close();
+  }else{
+    if($('cameraSetup').open)$('cameraSetup').close();
+    cameraKey='';pins={};onlyMine=false;
+    if(status==='error'||status==='offline')forgetCameraRequest();
+  }
   if(!online){if($('viewer').open)$('viewer').close();if(status!=='connecting')bell.reset();update([])}
   if(status==='error'&&!$('connect').open)openDialog('connect');
 }
 $('loginForm').onsubmit=async e=>{
-  e.preventDefault();try{await ha.login($('address').value.trim())}catch(err){window.PortalLog?.mark('HA-01');put('authText',err.message)}
+  e.preventDefault();
+  if(cameraRequest)try{sessionStorage.setItem(cameraContinue,String(Date.now()))}catch{}
+  try{await ha.login($('address').value.trim())}catch(err){window.PortalLog?.mark('HA-01');put('authText',err.message)}
 };
 $('logout').onclick=async()=>{await ha.logout();window.PortalLog?.reset();$('address').value=''};
-const label=s=>s.attributes.friendly_name||s.entity_id;
+const original=s=>s.attributes.friendly_name||s.entity_id;
+const label=s=>pins[s.entity_id]||original(s);
 const good=s=>!!s&&!['unavailable','unknown'].includes(s.state);
+const cameraContinue=prefix+'cameraContinue';
+const setup=$('cameraSetup'),choice=$('cameraChoice'),alias=$('cameraAlias');
+let pins={},onlyMine=false,cameraKey='',cameraRequest=false,editing='';
+function forgetCameraRequest(){
+  cameraRequest=false;
+  try{sessionStorage.removeItem(cameraContinue)}catch{}
+}
+function loadCameras(scope){
+  cameraKey='cameraSelection.'+scope;
+  const saved=read(cameraKey,{});
+  pins=Object.fromEntries(Object.entries(saved?.pins||{}).filter(([id,name])=>
+    /^camera\.[a-z0-9_]+$/.test(id)&&typeof name==='string'&&name.length<=60));
+  onlyMine=saved?.onlyMine===true&&Object.keys(pins).length>0;
+  try{
+    const age=Date.now()-Number(sessionStorage.getItem(cameraContinue));
+    if(age>=0&&age<600000)cameraRequest=true;
+    sessionStorage.removeItem(cameraContinue);
+  }catch{}
+}
+const cameras=()=>states.filter(s=>s.entity_id.startsWith('camera.'));
+const pinned=id=>Object.hasOwn(pins,id);
+function showCameras(cams){
+  const selected=cams.filter(s=>pinned(s.entity_id));
+  const filtered=onlyMine&&selected.length>0;
+  $('cameraFilters').hidden=!selected.length;
+  $('cameraAll').setAttribute('aria-pressed',String(!filtered));
+  $('cameraMine').setAttribute('aria-pressed',String(filtered));
+  put('cameraMine','Mijn camera’s ('+selected.length+')');
+  rows('cameraList',filtered?selected:cams);
+}
+function storeCameras(next,filter){
+  if(!cameraKey||status!=='online')return;
+  try{localStorage.setItem(prefix+cameraKey,JSON.stringify({pins:next,onlyMine:filter}))}
+  catch{
+    const msg='De keuze kon niet worden bewaard. Controleer je browseropslag.';
+    if(setup.open){put('cameraProblem',msg);$('cameraProblem').hidden=false}else tell(msg);
+    return;
+  }
+  pins=next;onlyMine=filter;
+  if(setup.open)setup.close();
+  showCameras(cameras());
+  bell.update(states);
+}
+function cameraOptions(cams){
+  const online=status==='online';
+  const items=cams.filter(s=>editing?s.entity_id===editing:!pinned(s.entity_id));
+  const canChoose=online&&items.length>0;
+  $('cameraForm').hidden=!canChoose;
+  $('cameraGuide').hidden=online&&!!cams.length;
+  $('cameraConnect').hidden=online;
+  $('cameraWaiting').hidden=!online||canChoose;
+  if(online&&!canChoose)put('cameraWaiting',editing?'Deze camera is niet meer beschikbaar.':
+    cams.length?'Alle camera’s staan al in Mijn camera’s. Kies Beheren om een naam te wijzigen of een camera uit je selectie te halen.':
+    'Nog geen camera gevonden. Zodra Home Assistant een camera doorgeeft, verschijnt die hier.');
+  const sig=JSON.stringify(items.map(s=>[s.entity_id,original(s)]));
+  if(choice.dataset.sig===sig)return;
+  choice.dataset.sig=sig;
+  const selected=editing||choice.value;
+  choice.replaceChildren(new Option('Selecteer een camera…',''));
+  items.sort((a,b)=>String(original(a)).localeCompare(String(original(b)),'nl'));
+  for(const s of items)choice.add(new Option(original(s)+' · '+s.entity_id,s.entity_id));
+  choice.value=items.some(s=>s.entity_id===selected)?selected:'';
+  choice.disabled=!!editing;
+  choice.onchange();
+}
+function openCameraSetup(id=''){
+  editing=id;
+  put('cameraSetupTitle',id?'Camera beheren':'Camera toevoegen');
+  put('cameraSave',id?'Naam opslaan':'Toevoegen aan Mijn camera’s');
+  $('cameraRemove').hidden=!id;
+  $('cameraProblem').hidden=true;
+  choice.replaceChildren();delete choice.dataset.sig;
+  cameraOptions(cameras());
+  alias.value=id?pins[id]:'';
+  openDialog('cameraSetup');
+}
+choice.onchange=()=>{
+  const item=cameras().find(s=>s.entity_id===choice.value);
+  alias.placeholder=item?original(item):'Bijvoorbeeld Voortuin';
+  $('cameraSave').disabled=!item;
+};
+$('cameraAdd').onclick=()=>openCameraSetup();
+$('cameraAll').onclick=()=>storeCameras(pins,false);
+$('cameraMine').onclick=()=>storeCameras(pins,true);
+$('cameraConnect').onclick=()=>{cameraRequest=true;openDialog('connect')};
+$('connect').addEventListener('close',()=>{if(status!=='online')forgetCameraRequest()});
+setup.addEventListener('close',()=>{if(!setup.open){alias.value='';choice.replaceChildren();editing=''}});
+$('cameraForm').onsubmit=e=>{
+  e.preventDefault();
+  const id=editing||choice.value;
+  if(!setup.open||!cameras().some(s=>s.entity_id===id))return;
+  storeCameras({...pins,[id]:alias.value.trim()},editing?onlyMine:true);
+};
+$('cameraRemove').onclick=()=>{
+  if(!editing||!pinned(editing))return;
+  const next={...pins};delete next[editing];
+  storeCameras(next,onlyMine&&Object.keys(next).length>0);
+};
 function noItems(id,n,empty){
   const v=$(id).querySelector('.empty');
   const text=status==='online'?(n?'':empty):'Verbind je eigen Home Assistant voor actuele gegevens.';
@@ -144,6 +252,19 @@ function card(item){
     desc.textContent=!good(item)?'Niet beschikbaar':cam?'Camera':item.state==='on'?'Aan':'Uit';
     b.disabled=!good(item)||!cam&&!['on','off'].includes(item.state);
     b.onclick=()=>cam?watch(id):command(b,()=>ha.setPower(id,item.state!=='on'));c.append(b);
+    if(cam){
+      const selected=pinned(id);
+      c.classList.toggle('pinned',selected);
+      desc.textContent=(selected?'Mijn camera’s':'Home Assistant')+(good(item)?'':' · Niet beschikbaar');
+      const edit=el('button',selected?'Beheren':'Toevoegen','manage');
+      edit.setAttribute('aria-haspopup','dialog');
+      edit.setAttribute('aria-label',edit.textContent+' · '+label(item));
+      edit.onclick=()=>{
+        openCameraSetup(selected?id:'');
+        if(!selected){choice.value=id;choice.onchange()}
+      };
+      c.append(edit);
+    }
   }
   return c;
 }
@@ -155,7 +276,7 @@ async function command(b,run){
 }
 function rows(id,items){
   const list=$(id);
-  const sig=JSON.stringify(items.map(s=>[s.entity_id,s.state,s.attributes]));
+  const sig=JSON.stringify(items.map(s=>[s.entity_id,s.state,s.attributes,pins[s.entity_id]]));
   if(list.dataset.sig===sig||items.length&&list.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
   list.dataset.sig=sig;list.replaceChildren(...items.map(card));
 }
@@ -170,7 +291,10 @@ function update(next){
   noItems('devices',devices.length,'Geen lampen, schakelaars of thermostaten gevonden.');
   noItems('cameras',cams.length,'Geen camera’s gevonden.');
   noItems('energy',1,'');
-  rows('deviceList',devices);rows('cameraList',cams);
+  rows('deviceList',devices);showCameras(cams);
+  if(cameraRequest&&status==='online'){
+    forgetCameraRequest();go('cameras');openCameraSetup();
+  }else if(setup.open)cameraOptions(cams);
   player.sync();
   bell.update(states);
 }

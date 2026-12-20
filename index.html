@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="./app.css">
 <link rel="stylesheet" href="./energy.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-<link rel="stylesheet" href="support.css"><script src="support.js" data-product="Webapp" data-version="0.6"></script>
+<link rel="stylesheet" href="support.css"><script src="support.js" data-product="Webapp" data-version="3.0"></script>
 <script type="module" src="./app.js"></script>
 </head>
 <body>
@@ -56,6 +56,30 @@
 </section>
 <section class="view" id="cameras" hidden>
   <h1>Camera’s en deurbel</h1><p class="intro">Kies een camera voor livebeeld of stel je bel in.</p>
+  <div id="cameraTools">
+    <button id="cameraAdd" class="primary" data-icon="plus" aria-haspopup="dialog">Camera toevoegen</button>
+    <div id="cameraFilters" class="seg" role="group" aria-label="Camera’s weergeven" hidden>
+      <button id="cameraAll" aria-pressed="true">Alle camera’s</button>
+      <button id="cameraMine" aria-pressed="false">Mijn camera’s</button>
+    </div>
+  </div>
+  <dialog id="cameraSetup" aria-labelledby="cameraSetupTitle">
+    <div class="head"><h2 data-icon="cam"><span id="cameraSetupTitle">Camera toevoegen</span></h2><button class="round" data-icon="close" data-close aria-label="Sluiten"></button></div>
+    <div id="cameraGuide">
+      <p>Voeg je camera eerst toe in je eigen Home Assistant. Open <strong>Instellingen → Apparaten en diensten → Integratie toevoegen</strong> en kies het merk of een ondersteunde koppeling zoals ONVIF.</p>
+      <p>Controleer daar of je beeld hebt. Daarna kun je de camera hier kiezen en een eigen naam geven.</p>
+    </div>
+    <button id="cameraConnect" class="primary" data-icon="link">Home Assistant koppelen</button>
+    <p id="cameraWaiting" role="status" hidden></p>
+    <form id="cameraForm" autocomplete="off" hidden>
+      <label>1. Kies een camera uit Home Assistant<select id="cameraChoice" required></select></label>
+      <label>2. Geef een eigen naam (optioneel)<input id="cameraAlias" maxlength="60" placeholder="Bijvoorbeeld Voortuin" autocomplete="off"></label>
+      <small id="cameraHint">Je keuze en de naam blijven op dit toestel. Je deurbel en de instellingen in Home Assistant blijven ongewijzigd.</small>
+      <button type="submit" class="primary" id="cameraSave">Toevoegen aan Mijn camera’s</button>
+      <button type="button" class="danger" id="cameraRemove" hidden>Uit Mijn camera’s verwijderen</button>
+    </form>
+    <p id="cameraProblem" role="alert" hidden></p>
+  </dialog>
   <div class="empty"></div><div class="cards" id="cameraList"></div>
   <p class="intro" id="bellMissing">Voor automatisch beeld heb je in Home Assistant een camera en het druksignaal van je deurbel nodig. Zodra beide beschikbaar zijn, kun je ze hier kiezen.</p>
   <div id="bellGrid">
@@ -119,7 +143,7 @@
     <button type="button" aria-haspopup="dialog" data-portal-support>Fout melden</button>
     <button data-open="install" class="rowlink" data-icon="share">Op beginscherm zetten<span data-icon="right"></span></button>
   </div>
-  <p class="footnote">Mijn Huis 3D · Eigen Woning · Webapp 0.6<br><strong>Gebouwd door PortalPC</strong><br>Meer informatie via <a href="mailto:info@portalpc.be">info@portalpc.be</a><br><a href="https://github.com/portalpctechnieken-source/mijn-huis-3d#readme" target="_blank" rel="noopener noreferrer">Handleiding op GitHub</a></p>
+  <p class="footnote">Mijn Huis 3D · Eigen Woning · Webapp 3.0<br><strong>Gebouwd door PortalPC</strong><br>Meer informatie via <a href="mailto:info@portalpc.be">info@portalpc.be</a><br><a href="https://github.com/portalpctechnieken-source/mijn-huis-3d#readme" target="_blank" rel="noopener noreferrer">Handleiding op GitHub</a></p>
 </section>
 </main>
 <nav id="tabs" aria-label="Onderdeel"><button data-go="home" data-icon="house" aria-current="page">Huis</button><button data-go="devices" data-icon="plug">Apparaten</button><button data-go="cameras" data-icon="cam">Camera’s</button><button data-go="energy" data-icon="bolt">Energie</button><button data-go="more" data-icon="dots">Meer</button></nav>

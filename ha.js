@@ -75,7 +75,7 @@ function picture(url){
 
 export function createHA({onStatus,onStates}){
   let session=null,cancelPopup=null,run=0;
-  const status=(state,message)=>onStatus({state,message});
+  const status=(state,message)=>onStatus({state,message,cameraScope:state==='online'?session?.cameraScope:''});
   function stop(){
     ++run;
     cancelPopup?.();
@@ -111,6 +111,10 @@ export function createHA({onStatus,onStates}){
     status('connecting','Aanmelden bij Home Assistant…');
     try{
       if(!await exchange(s,{grant_type:'authorization_code',code:auth.code,code_verifier:flow.verifier}))return false;
+      // Keep local camera preferences separate per home, without saving its URL.
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.host));
+      s.cameraScope=base64url(new Uint8Array(digest));
+      if(session!==s)return false;
       connect(s);return true;
     }catch{
       if(session===s){stop();status('error','Aanmelden mislukt. '+failed)}
