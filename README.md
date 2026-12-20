@@ -6,21 +6,53 @@
 
 **Gebouwd door PortalPC** · Meer informatie via [info@portalpc.be](mailto:info@portalpc.be)
 
-## Download versie 3.2
+[Server toevoegen](#je-eigen-server-of-nas-toevoegen) · [Wat is nieuw?](#wat-veranderde-er) · [Bijwerken](#bijwerken-vanaf-een-eerdere-versie) · [Fout melden](#fout-melden)
+
+## Download versie 3.3
 
 | Toestel | Download of webapp | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.2/MijnHuis3D-Eigen-Woning-3.2.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.2/MijnHuis3D-Eigen-Woning-3.2-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
-| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.2/MijnHuis3D-Eigen-Woning-3.2-Windows-x64.zip)** | Windows x64 met een moderne browser |
-| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.2/MijnHuis3D-Eigen-Woning-3.2-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.3/MijnHuis3D-Eigen-Woning-3.3.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.3/MijnHuis3D-Eigen-Woning-3.3-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
+| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.3/MijnHuis3D-Eigen-Woning-3.3-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.3/MijnHuis3D-Eigen-Woning-3.3-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
 | iPhone en iPad · webapp | **[Open in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/)** | Recente Safari · [Zet op beginscherm](#iphone-en-ipad) |
 
 Je begint op elk toestel met een eigen lege woning. De apps werken zelfstandig en synchroniseren onderling geen gegevens.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.2) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.3) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
 
-## Nieuw in 3.2
+## Je eigen server of NAS toevoegen
+
+1. Verbind je toestel met je thuisnetwerk. Zoek het lokale IPv4-adres op in de app van je server of in de apparatenlijst van je router.
+2. Open **Mijn tools → IP & domotica → + Server of NAS**. Geef de koppeling een naam, bijvoorbeeld *Opslag boven*.
+3. Vul alleen het IP-adres in. Kies **Eigen server**, **NAS** of **Synology NAS**. Andere merken werken ook als ze een webpagina voor beheer hebben.
+4. Kies het protocol van die pagina. Gebruik bij voorkeur **HTTPS**. Heeft de pagina een afwijkende poort, vul dan het poortnummer in het aparte vak in. Anders laat je dat vak leeg.
+5. Bij **Bron uit je woning** kun je een bestaande Home Assistant-sensor selecteren. Kies **Geen statusbron** als je alleen een snelkoppeling wilt. Scrol zo nodig naar beneden en kies **Bewaren**.
+6. Kies **Open beheer** in een ondersteunde browser. Op Android gebruik je **Adres kopiëren** en open je het adres in je browser. Meld je alleen aan op de vertrouwde beheerpagina van je server.
+
+**Voorbeeld**  
+Stel dat je eigen server op `https://192.168.1.50:8443` staat. Vul dan `192.168.1.50` in bij IP-adres, `8443` bij Poort en kies **HTTPS**. Neem voor je eigen woning het werkelijke adres over. Voer hier geen wachtwoord in.
+
+| Wat je ziet | Wat je kunt doen |
+| --- | --- |
+| Adres bewaard · geen statusbron | De snelkoppeling is klaar. Voor een meting zoals vrije ruimte kies je **Wijzigen** en koppel je een beschikbare sensor uit Home Assistant. |
+| Geen actuele bron | Controleer de meting eerst in Home Assistant. Vernieuw daarna je koppeling en selecteer de bron opnieuw. |
+| Het adres wordt geweigerd | Gebruik een privé-IPv4-adres uit de reeksen `10.x.x.x`, `172.16.x.x` tot en met `172.31.x.x` of `192.168.x.x`. Laat de protocolnaam, schuine streep en eventuele poort weg uit het adresveld. |
+| De beheerpagina opent niet | Controleer wifi, adres, protocol en poort. Controleer bij een certificaatwaarschuwing eerst de instellingen met de beheerder. |
+
+**Later aanpassen**  
+Open **Mijn tools → IP & domotica**, kies **Wijzigen** bij je server en daarna **Bewaren** of **Verwijderen**. Bij verwijderen verdwijnt alleen de koppeling op dit toestel. Je bestanden blijven op de server. Herhaal de stappen op elk toestel waarop je de server wilt zien.
+
+## Wat veranderde er?
+
+- **[3.3](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.3)** voegt de lokale servers en NAS-apparaten toe. Je kunt meerdere adressen bewaren, wijzigen en verwijderen en per server een statusbron kiezen.
+- **[3.2](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.2)** bracht IP & domotica, de radiominispeler en extra mogelijkheden voor camera’s, tv en audio.
+- **[3.1](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.1)** introduceerde Mijn tools en snelkoppelingen naar je favorieten.
+
+[Alle versies en wijzigingen bekijken](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases)
+
+## Andere mogelijkheden
 
 Tijdens het luisteren houdt de **minispeler** de zender in beeld. Je kunt je huis bedienen, pauzeren en de speler verplaatsen. Je hebt internet nodig. De tablet met Eigen Woning ontvangt de radiostream rechtstreeks. De studio opent in de speler van de omroep.
 
@@ -120,6 +152,19 @@ Dit is een webapp in testfase. De onderstaande instructies voor de APK, Windows,
 **Uitzetten** doe je in de webapp met **Bel uitzetten in deze app**. Schakel de aparte melding uit in Home Assistant bij **Automatiseringen**.
 
 ## Fout melden
+
+### Een fout of idee delen op GitHub
+
+Bekijk [de bestaande meldingen](https://github.com/portalpctechnieken-source/mijn-huis-3d/issues?q=is%3Aissue) en voeg je ervaring toe als iemand hetzelfde probleem heeft. Anders kun je [een nieuwe melding openen](https://github.com/portalpctechnieken-source/mijn-huis-3d/issues/new). Vermeld bij voorkeur de volgende gegevens.
+
+- De appversie en het soort toestel, bijvoorbeeld Android-tablet of Windows-pc
+- De knop of het onderdeel dat je gebruikte
+- Wat je verwachtte en wat er gebeurde
+- De foutcode of een bijgesneden schermafbeelding zonder privégegevens
+
+**GitHub is openbaar.** Deel geen wachtwoorden, codes, IP-adressen, camerabeelden, serienummers of volledige logbestanden. Stuur voor privéondersteuning een gecontroleerd foutbericht via de app.
+
+### Een gecontroleerd foutbericht per e-mail versturen
 
 Kies **Mijn huis instellen → Fout melden** in de Windows-, Mac- of Android-app. Op iPhone en iPad staat **Fout melden** onder **Meer** en bij het tandwiel.
 
@@ -268,13 +313,13 @@ Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bi
 
 | Bestand | SHA-256 |
 | --- | --- |
-| Windows-installer | `0e24c36224f0fca95a3c29b6c0389645ca71b321bf5d191f42c54a03f960971b` |
-| APK | `84b6c153a3692adcf7f9ba5b40263a4eb1c20ce33f686c4ef6d5d0673914acb2` |
-| Windows-zip | `73f00a6eace579838f6476d6b2172a44ae38a455f54e6a64ddaeeff8923f2378` |
-| Mac-zip | `66b096b928d38eb41718ceafd6508a948d6faf298532881a5fe495876b45d221` |
+| Windows-installer | `9a8acdca0464164aee54dbb5530e56efacdf7677f8f4e25fb73b24b112bb0fba` |
+| APK | `d85bdcfcb4de765214fd6128b29cd3c128270af57eeb9409c4c750b6b37a5bb1` |
+| Windows-zip | `b2584f2d0df91bb79575a89150dcfc6689a8330d856f8522490c04010d1c7cf0` |
+| Mac-zip | `094ae8923c4ab9dc430eee838d7b00186f54f5a844c1fe9b5f6c9fe9a60854f7` |
 
-Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-3.2-macOS-universal.zip`.
+Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-3.3-macOS-universal.zip`.
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-3.2*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-3.3*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
