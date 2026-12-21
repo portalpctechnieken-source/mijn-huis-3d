@@ -8,19 +8,73 @@
 
 [Zonder Google beginnen](#toestellen-toevoegen-zonder-google) · [Server toevoegen](#je-eigen-server-of-nas-toevoegen) · [Wat is nieuw?](#wat-veranderde-er) · [Bijwerken](#bijwerken-vanaf-een-eerdere-versie) · [Fout melden](#fout-melden)
 
-## Download versie 3.4
+## Download versie 3.5
 
 | Toestel | Download of webapp | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.4/MijnHuis3D-Eigen-Woning-3.4.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.4/MijnHuis3D-Eigen-Woning-3.4-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
-| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.4/MijnHuis3D-Eigen-Woning-3.4-Windows-x64.zip)** | Windows x64 met een moderne browser |
-| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.4/MijnHuis3D-Eigen-Woning-3.4-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.5/MijnHuis3D-Eigen-Woning-3.5.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.5/MijnHuis3D-Eigen-Woning-3.5-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
+| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.5/MijnHuis3D-Eigen-Woning-3.5-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.5/MijnHuis3D-Eigen-Woning-3.5-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
 | iPhone en iPad · webapp | **[Open in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/)** | Recente Safari · [Zet op beginscherm](#iphone-en-ipad) |
 
-Je begint op elk toestel met een eigen lege woning. De apps werken zelfstandig en synchroniseren onderling geen gegevens.
+Je begint met een lege woning. Kies je eigen apparaten via **Mijn tools**. Gebruik voor gedeelde bediening op meerdere toestellen je eigen Home Assistant.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.4) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.5) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+
+## Nieuw in 3.5
+
+| Ik wil… | Waar begin ik? | Wat heb ik nodig? |
+| --- | --- | --- |
+| [Radio bedienen vanaf mijn gsm](#radio-op-de-tablet-bedienen) | Radio → Tablet bedienen | Twee Android-toestellen met 3.5 en dezelfde Home Assistant |
+| [Buitenshuis mijn huis bedienen](#buitenshuis-verbinden) | Koppelingen → Verbinding | Een eigen, bereikbaar Home Assistant-adres met HTTPS |
+| [Een nachtschema maken](#cameraschemas-instellen) | Mijn tools → Cameraschema’s | Een camera en geschikte sensoren in Home Assistant |
+
+Je kiest op elk toestel je eigen woning. De indeling en opgeslagen voorstellen blijven op dat toestel. Wil je dezelfde apparaten zien op je gsm en tablet? Koppel beide aan dezelfde Home Assistant en kies op elk toestel de apparaten. Gebruik een eigen account per gebruiker. De app bevat geen gedeelde woning of vooraf ingestelde inloggegevens.
+
+## Radio op de tablet bedienen
+
+Je gsm kiest de zender. De tablet speelt de radiostream zelf af. De app stuurt hiervoor de zenderkeuze of pauze en een tijdstip naar je eigen Home Assistant. Die kan de geschiedenis van de helper bewaren. Geluid van andere apps op je gsm valt hierbuiten.
+
+1. Installeer op je **Android-tablet én Android-gsm** versie 3.5. Verbind elk toestel via **Koppelingen** met dezelfde Home Assistant. Geef elk toestel een eigen toegangstoken. Gebruik automatische tijd op beide apparaten.
+2. Open in Home Assistant **Instellingen → Apparaten en diensten → Helpers → Helper aanmaken → Tekst**. Geef de helper de naam **Mijn Huis 3D Radio**, kies minstens **64** als maximumlengte en controleer de entiteits-ID `input_text.mijn_huis_3d_radio`. De app gebruikt precies deze naam. [Uitleg van Home Assistant](https://www.home-assistant.io/integrations/input_text/).
+3. Open op de tablet **Radio → Tablet bedienen → Op dit toestel ontvangen**. Wacht op **Ontvangst aan**. Zet het mediavolume zacht voor de eerste test. Je kunt terug naar het huis zolang de app zichtbaar blijft.
+4. Open op de gsm **Radio → Tablet bedienen**, kies bijvoorbeeld **MNM** in de keuzelijst en tik op **Speel op tablet**. Kies een andere zender om te wisselen. Tik op **Pauze** om te stoppen. De gewone zenderknoppen spelen op de gsm zelf.
+5. Richt de eerste test op één tablet. Alle toestellen met ontvangst aan in dezelfde woning volgen deze helper. Met **Ontvangst uitzetten** stop je de bediening op afstand. Na het herstarten van de app zet je de ontvangst opnieuw aan.
+
+**Geen geluid?** Controleer of de tablet zelf een zender kan spelen en controleer de helper, verbinding en klok op beide toestellen. De gsm bevestigt het versturen, de tablet toont of de stream speelt. Opdrachten van voor het inschakelen worden overgeslagen. Voor gewoon lokaal luisteren heb je geen Home Assistant nodig.
+
+## Buitenshuis verbinden
+
+De eenvoudigste optie is één eigen HTTPS-adres van Home Assistant dat zowel op wifi als op mobiele data werkt. Je kunt daarvoor bijvoorbeeld [externe toegang van Home Assistant](https://www.home-assistant.io/docs/configuration/remote/) gebruiken. Een clouddienst kan geld kosten. Controleer eerst of je dat adres zelf in de browser kunt openen.
+
+1. Ga in Home Assistant naar je **profiel → Beveiliging → Langdurige toegangstokens**. Maak voor dit toestel een eigen token met de nodige rechten. Deel het nooit in een screenshot of een melding.
+2. Open **Koppelingen** in Eigen Woning. Vul bij de eerste koppeling je eigen HTTPS-adres en het token in. Kies **Verbinden → Apparaten kiezen**. Eén overal bereikbaar adres volstaat.
+3. **Optioneel op Android met twee adressen**. Koppel eerst thuis via HTTPS. Stop zo nodig even de deurbelbewaking. Ga naar **Koppelingen → Verbinding → Buitenshuis**. Geef het tweede HTTPS-adres van dezelfde Home Assistant en een tweede, nieuw token van dezelfde gebruiker op. Kies **Buitenshuis verbinden**. Beide adressen moeten bij het instellen bereikbaar zijn met geldige certificaten. Zet de deurbelbewaking daarna weer aan als je die gebruikte.
+4. Controleer eerst op wifi of je huis klopt. Zet op je gsm wifi uit en open de app op mobiele data. Controleer een bekende meting. Zet wifi weer aan en herhaal. Bij het wisselen van netwerk kan het nodig zijn een geopend camerabeeld te heropenen.
+
+De Android-app met twee adressen probeert de tweede route bij een onbereikbare thuisverbinding. Bij een geweigerde aanmelding of ongeldig certificaat stopt de opdracht. Controleer de stand van een apparaat voordat je een mislukte opdracht herhaalt. Alleen lokaal HTTP geeft geen automatische omschakeling. Rechtstreeks via IP gekoppelde apparaten blijven afhankelijk van het lokale netwerk. Voeg ze via Home Assistant toe als je ze via die verbinding wilt bereiken. Je eigen Home Assistant moet aanstaan en bereikbaar zijn. Een Google-account bij de maker is niet nodig.
+
+## Cameraschema’s instellen
+
+Voorbeeld voor een tuincamera, elke nacht van **23.00 tot 06.00 uur**. Vervang de voorbeeldnamen door de ID’s uit je eigen Home Assistant. Daar moeten de camera, de sensoren en voor meldingen ook de mobiele meldactie al functioneren.
+
+| Functie | Voorbeeldsensor | Actie |
+| --- | --- | --- |
+| Beweging | `binary_sensor.tuin_beweging` | Melding naar `notify.mobile_app_telefoon` |
+| Persoonsalarm | `binary_sensor.tuin_persoon` | Melding naar je telefoon bij persoonsdetectie |
+| Opnames | `binary_sensor.tuin_beweging` | Clip via `camera.record` voor `camera.tuin` |
+
+1. Open **Mijn tools → Cameraschema’s** of ga via **IP & domotica**. Selecteer de camera of vul bijvoorbeeld `camera.tuin` in.
+2. Kies één functie. Vul de sensor in en voor meldingen ook de [meldactie van je mobiele app](https://companion.home-assistant.io/docs/notifications/notifications-basic/). Persoonsalarm vereist een echte persoonsensor van de camera of een herkenningsdienst.
+3. Kies **Elke dag** en vul bij **Van** 23.00 en bij **Tot** 06.00 in. De dagen gelden voor het begin van het tijdvak. Maandagavond loopt dus door tot dinsdagochtend. Met **+ Tijdvak** kun je maximaal acht tijdvakken per functie maken.
+4. Kies **Bewaar voorstel** en zo nodig **Bevestigen**. Kies **Maak automatisering → Kopieer YAML**. Dit is de tekst waarmee je de regel in Home Assistant instelt.
+5. Open **Home Assistant → Instellingen → Automatiseringen en scènes**. Maak een lege automatisering, kies in het menu **Bewerken in YAML**, plak de tekst en controleer de namen. Bewaar en activeer de regel. Herhaal voor elke gewenste functie, met een afzonderlijke automatisering per camera en functie.
+6. Test met een kort tijdvak dat nu actief is. Laat de sensor van uit naar aan gaan en bekijk in Home Assistant de uitvoeringsgeschiedenis onder **Traces**. De knop om acties handmatig uit te voeren simuleert deze overgang niet. Controleer je melding of het opgenomen bestand. Zet het gewenste schema terug en vervang de testregel.
+
+**Aanpassen of stoppen** · Vervang bij een wijziging ook de oude automatisering in Home Assistant. Een voorstel lokaal wissen schakelt de actieve regel niet uit. Schakel die in Home Assistant uit. Eenmaal ingesteld werkt de automatisering daar ook als de app gesloten is.
+
+**Opnames en privacy** · Voor [camera.record](https://www.home-assistant.io/actions/camera.record/) heb je een geschikte stream en een beschrijfbare map `/media` in je eigen Home Assistant nodig. Het voorstel controleert of er nog 30 seconden in het schema passen. De werkelijke duur en audio hangen van de bron af. Kies zelf een stream zonder geluid als je dat wilt. Controleer de toegang tot de map, de vrije ruimte en je eigen bewaartermijn. Deze versie verwijdert geen beelden op een vast tijdstip. Activeer alleen regels die bij je woning passen.
 
 ## Toestellen toevoegen zonder Google
 
@@ -71,6 +125,8 @@ Stel dat je eigen server op `https://192.168.1.50:8443` staat. Vul dan `192.168.
 Open **Mijn tools → IP & domotica**, kies **Wijzigen** bij je server en daarna **Bewaren** of **Verwijderen**. Bij verwijderen verdwijnt alleen de koppeling op dit toestel. Je bestanden blijven op de server. Herhaal de stappen op elk toestel waarop je de server wilt zien.
 
 ## Wat veranderde er?
+
+- **[3.5](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.5)** voegt **Cameraschema’s** toe voor beweging, persoonsmeldingen en opnamevoorstellen in Home Assistant. Op Android kun je via je eigen Home Assistant een zender op de tablet starten of pauzeren en een tweede HTTPS-adres voor buitenshuis instellen. De bediening op afstand staat standaard uit.
 
 - **[3.4](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.4)** brengt **Toestel toevoegen** naar Mijn tools. Je ziet meteen welke merken je lokaal kunt koppelen en wanneer je Home Assistant nodig hebt. Een al gekoppelde camera kun je kiezen zonder het adres opnieuw in te vullen. De app toont een opgeslagen Hue Bridge meteen, respecteert een gewiste statusbron en laat je opnieuw bewaren na een opslagfout.
 - **[3.3](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.3)** voegt de lokale servers en NAS-apparaten toe. Je kunt meerdere adressen bewaren, wijzigen en verwijderen en per server een statusbron kiezen.
@@ -340,13 +396,13 @@ Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bi
 
 | Bestand | SHA-256 |
 | --- | --- |
-| Windows-installer | `883bb08b3ff5690bbedb9f00e9e0e6cae0eb64e5610a604d62753403948565df` |
-| APK | `ad24138b61f67668c34e0fce9478b4c3617847f03e9e518532db2d31ef8091ea` |
-| Windows-zip | `dd766aac482fe3cbf1ad685e199d281b7cbf5e8bf184bd2fc327197442bcb735` |
-| Mac-zip | `ce699336895a36865ad3467bbb8a6122438dcd3685ad81f87c45fb592b220f2d` |
+| Windows-installer | `177c16ee5ae585402a7445fed32ea3af7e6cbb972743924673c7d6a039da0b0e` |
+| APK | `46cb03ee6e35477886d08e033658a76dc8fb0d7c4b8a7c2ef4e8dea28f1af6c7` |
+| Windows-zip | `3320c5d410e0cd4bfb5ae5e0d7a9d4b0b5b5c6efbfa917d278021cbf36951464` |
+| Mac-zip | `27f837c5404c721a0873a0d11305cbd1c46892064c8f6d1920aebb45695c6f85` |
 
-Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-3.4-macOS-universal.zip`.
+Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-3.5-macOS-universal.zip`.
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-3.4*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-3.5*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
