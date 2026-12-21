@@ -70,7 +70,7 @@ const data=[
 const lookup=k=>data.find(x=>x[0]===k);
 let pins=read('pins',[]);pins=Array.isArray(pins)?[...new Set(pins.filter(k=>lookup(k)))]:[];
 const box=document.createElement('dialog');box.id='tool31';box.setAttribute('aria-labelledby','toolTitle31');
-box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 3.3</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
+box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 3.4</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
 document.body.append(box);
 const bar=document.createElement('div');bar.id='port31';if(apple)start.after(bar);else{
  start.append(bar);
@@ -235,7 +235,7 @@ function open(k){
  if(k==='check')return check();
  if(k==='budget'&&!apple)return budget();
  if(apple&&k==='updates'){
-  detail(k);area.append(line('p','Webapp 3.3 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
+  detail(k);area.append(line('p','Webapp 3.4 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
  }
  const appleViews={p1:'energy',tariffs:'energy',budget:'energy',alert:'energy',lights:'devices',heat:'devices',agenda:'more',shop:'more',cam:'cameras',bell:'cameras'};
  if(apple&&appleViews[k]){
@@ -679,7 +679,7 @@ function base(type,label){
   box=make('dialog');box.id='connect32';box.setAttribute('aria-labelledby','c32title');
   const top=make('div',null,'c32top'),h=make('div');
   title=make('h2');title.id='c32title';
-  h.append(make('small','MIJN HUIS 3D   /   3.3'),title);
+  h.append(make('small','MIJN HUIS 3D   /   3.4'),title);
   const close=button('Sluiten',()=>box.close());close.id='c32close';top.append(h,close);
   body=make('div',null,'c32body');msg=make('p',null,'c32status');msg.setAttribute('role','status');
   box.append(top,body,msg);document.body.append(box);
@@ -701,8 +701,46 @@ function away(){
  base('away','Alleen bij personen');body.append(button('Mijn apparaten',list));
  window.renderAway32?.(body)
 }
+
+function directButton37(){
+ const b=button('',direct37,'direct37');
+ b.append(make('strong','＋ Toestel toevoegen'),make('span','Zonder Google'));
+ return b
+}
+function direct37(){
+ base('direct','Toestel toevoegen');
+ body.append(make('p','Je hebt geen Google-account of Google Home nodig. Kies een verbinding voor je eigen woning.'));
+ function option(label,hint,fn){
+  const b=button('',fn,'route37');
+  b.append(make('strong',label),make('span',hint));
+  body.append(b)
+ }
+ if(!apple()){
+  body.append(make('h3','Rechtstreeks op je thuisnetwerk'));
+  const device=driver=>{
+   if(!window.openOwnDevice37||!window.openOwnSetup37){msg.textContent='Woning nog niet geladen. Probeer opnieuw.';return}
+   navigate(()=>window.openOwnDevice37(driver))
+  };
+  option('Philips Hue','Stel je Hue Bridge in of haal je lampen en stekkers op.',()=>device('hue'));
+  option('Shelly Gen2+','Voeg een lamp of relais toe met het lokale IP-adres en kanaal.',()=>device('shelly'));
+  if(!window.Woning)option('Tuya / Smart Life','Voor een ondersteund toestel met apparaat-ID en lokale sleutel.',()=>device('tuya'));
+  option('HomeWizard P1','Schakel de lokale API in, zoek je meter en test de meting.',()=>{
+   if(!window.openOwnSetup37){msg.textContent='Woning nog niet geladen. Probeer opnieuw.';return}
+   navigate(()=>window.openOwnSetup37('meterIp'))
+  });
+ }
+ body.append(make('h3',apple()?'Via je eigen Home Assistant':'Andere toestellen'));
+ option('Home Assistant',apple()?'Koppel eerst je apparaten in Home Assistant. Verbind de webapp via je eigen HTTPS-adres.':'Koppel daar eerst je camera’s, thermostaten of andere apparaten. Kies ze daarna bij Koppelingen.',ha);
+ if(apple()){
+  const show=target=>navigate(()=>document.querySelector('#tabs [data-go="'+target+'"]').click());
+  option('Lampen en verwarming','Bekijk en bedien je gekoppelde apparaten.',()=>show('devices'));
+  option('P1-meter','Kies de meetgegevens uit Home Assistant.',()=>show('energy'));
+ }
+ option('IP & domotica','Bewaar een serveradres of verbind een apparaat met een beschikbare bron.',list)
+}
 function list(){
  base('list','Mijn apparaten');
+ if(!local())body.append(directButton37());
  const choices=make('div',null,'c32row');
  choices.append(button('+ Server of NAS',()=>edit(-1,'server'),'c32primary'));
  choices.append(button('+ Camera met IP',()=>edit(-1,'camera'),'c32primary'),button('+ Domotica',()=>edit(-1,'niko')),button('+ Tv of audio',()=>edit(-1,'tv')),button('Bluetooth',audio),button('Persoonsmelding',away));
@@ -817,20 +855,27 @@ function edit(index,type){
   install.hidden=true;
   outcome.replaceChildren(make('span',kinds[k][0]+' op '+addr+':'+n+' als nieuwe integratie toevoegen? '),confirmPair,button('Annuleren',()=>{install.hidden=false;outcome.replaceChildren()}))
  }
+ let sourceRevision=0,sourcePending=false;
  const refresh=async()=>{
   if(session!==scope()){msg.textContent='Je woning is veranderd. Open Mijn apparaten opnieuw.';return}
-  const choice=src.value||prev.id||'';
-  const k=kind.value;
-  src.replaceChildren(new Option(k==='server'?'Geen statusbron':'Later koppelen',''));
-  let rows=signals().filter(r=>compatible(k,r)&&allowed(r.id));
-  if(local()&&k==='tv'){
+  const k=kind.value,revision=++sourceRevision;
+  const choice=src.options.length?src.value:(prev.kind===k?prev.id||'':'');
+  sourcePending=src.disabled=!!local()&&k==='tv';
+  msg.textContent='';
+  if(sourcePending){
    msg.textContent='Cast-apparaten ophalen…';
-   try{await local().find();if(!body.contains(src)||kind.value!==k)return;rows=signals().filter(r=>compatible(k,r));msg.textContent=''}
-   catch{msg.textContent='Geen Cast-verbinding. Probeer opnieuw.'}
+   let failed=false;
+   try{await local().find()}catch{failed=true}
+   if(revision!==sourceRevision||!body.contains(src)||!box.open||kind.value!==k)return;
+   sourcePending=src.disabled=false;
+   if(session!==scope()){msg.textContent='Je woning is veranderd. Open Mijn apparaten opnieuw.';return}
+   msg.textContent=failed?'Geen Cast-verbinding. Probeer opnieuw.':'';
   }
+  const rows=signals().filter(r=>compatible(k,r)&&allowed(r.id));
+  src.replaceChildren(new Option(k==='server'?'Geen statusbron':'Later koppelen',''));
   for(const r of rows)src.add(new Option(r.name+(r.state?' · '+(tr[r.state]||r.state):''),r.id));
-  if(choice&&prev.kind===k&&!rows.some(r=>r.id===choice)&&choice===prev.id)src.add(new Option('Eerder gekozen bron · geen verbinding',prev.id));
-  if([...src.options].some(o=>o.value===choice))src.value=choice;
+  if(choice&&!rows.some(r=>r.id===choice))src.add(new Option('Gekozen bron · geen verbinding',choice));
+  src.value=choice;
   instruction.textContent=k==='server'?(rows.length?'Optioneel. Kies een bestaande Home Assistant-sensor voor bijvoorbeeld opslag of temperatuur. De meting wordt alleen getoond.':'Geen geschikte sensor beschikbaar. Je kunt het adres ook zonder meting bewaren.'):local()?(k==='tv'?'Kies een Cast-apparaat dat op je thuisnetwerk is gevonden.':'Gebruik een gekoppelde camera of een licht of schakelaar dat je pc via Home Assistant heeft ingelezen.'):'Kies eerst je apparaat in Koppelingen. Voor een camera kies je Camera’s → Camera toevoegen. Sensoren worden alleen uitgelezen.';
  };
  function details(){
@@ -843,6 +888,11 @@ function edit(index,type){
    prep.append(make('p',url?'Beheeradres · '+url:'Vul een lokaal IPv4-adres in. Laat de poort leeg of gebruik een getal van 1 tot 65535.'));
    if(protocol.value==='http')prep.append(make('p','Bij HTTP is de verbinding niet versleuteld.'));
    return !!url
+  }
+  if(!address&&cam&&!p&&(!rtsp||!part)){
+   prep.hidden=false;
+   prep.append(make('p','Camera al gekoppeld? Kies de camera bij Bron uit je woning en laat het adres, de poort en het streampad leeg. Het videoprotocol geldt alleen voor een IP-adres.'));
+   return true
   }
   if(!address&&!cam){prep.hidden=true;return true}
   prep.hidden=false;
@@ -869,23 +919,28 @@ function edit(index,type){
  protocol.onchange=details;
  const save=button('Bewaren',()=>{
   if(busy)return;
+  if(sourcePending){msg.textContent='Wacht tot de bronnen opgehaald zijn.';return}
   if(scope()!==session||JSON.stringify(all)!==JSON.stringify(read())){msg.textContent='De koppeling is veranderd. Open dit formulier opnieuw.';return}
   if(!details()||port.value.trim()&&!ip.value.trim()){msg.textContent=kind.value==='server'?'Controleer het lokale IPv4-adres en de poort.':'Controleer adres, poort en eventueel streampad.';ip.focus();return}
   const id=src.value,k=kind.value,alias=name.value.trim()||(id&&id!==prev.id?src.selectedOptions[0].textContent.split(' · ')[0]:'');
   if(!alias||/(@|:\/\/|[\u0000-\u001f])/.test(alias)){msg.textContent='Geef een korte naam zonder login of webadres.';name.focus();return}
   if(!ip.value.trim()&&!id){msg.textContent='Vul een lokaal adres in of kies een bron uit je woning.';return}
-  if(id&&id!==prev.id&&!signals().some(r=>r.id===id&&compatible(k,r)&&allowed(id))){msg.textContent=fb;return}
+  const sourceOnlyCamera=k==='camera'&&!ip.value.trim();
+  if(id&&(sourceOnlyCamera||id!==prev.id||k!==prev.kind)&&!signals().some(r=>r.id===id&&compatible(k,r)&&allowed(id))){
+   msg.textContent=sourceOnlyCamera?'De camerabron is niet beschikbaar. Vernieuw de bronnen of kies een andere camera.':fb;return
+  }
   const row={kind:k,name:alias.slice(0,52),ip:ip.value.trim(),port:port.value.trim(),id,mode:mode.value,path:k==='camera'&&mode.value==='rtsp'?path.value.trim():''};
   if(k==='server'){
    row.profile=profile.value;row.protocol=protocol.value;
    if(!validServer(row)){msg.textContent='Controleer je servergegevens.';return}
   }
-  if(index<0)all.push(row);else all[index]=row;
-  if(all.length>60||!persist(all)){msg.textContent='Opslaan lukt niet. Controleer de lokale opslag en het maximum van 60 apparaten.';return}
+  const next=all.slice();
+  if(index<0)next.push(row);else next[index]=row;
+  if(next.length>60||!persist(next)){msg.textContent='Opslaan lukt niet. Controleer de lokale opslag en het maximum van 60 apparaten.';return}
   list();msg.textContent=k==='server'?'Server op dit toestel bewaard. Open de beheerpagina op je thuisnetwerk.':id?'Bewaard op dit toestel. Gebruik de gekozen bron voor bediening.':'Adres op dit toestel bewaard. Kies na het koppelen een bron via Wijzigen.'
  },'c32primary');save.id='c32save';
  const actions=make('div',null,'c32row');actions.append(save,button('Terug',list));
- if(index>=0)actions.append(button('Verwijderen',()=>{if(scope()!==session||JSON.stringify(all)!==JSON.stringify(read()))return list();if(!confirm('Alleen deze vermelding van dit toestel verwijderen?'))return;all.splice(index,1);if(persist(all))list();else msg.textContent='Verwijderen mislukt.'}));
+ if(index>=0)actions.append(button('Verwijderen',()=>{if(scope()!==session||JSON.stringify(all)!==JSON.stringify(read()))return list();if(!confirm('Alleen deze vermelding van dit toestel verwijderen?'))return;const next=all.slice();next.splice(index,1);if(persist(next))list();else msg.textContent='Verwijderen mislukt.'}));
  hand.append(button('Bronnen vernieuwen',refresh));if(!local()||type!=='tv')hand.append(button(local()?'Koppelingen openen':'Naar Home Assistant',ha));
  body.append(field('Type',kind),field('Naam',name),pair,installer,modeLine,pathLine,serverOptions,prep,hint,srcLabel,instruction,hand,actions);
  change()
@@ -894,6 +949,7 @@ window.addEventListener('huis:servers33',()=>{if(!box?.open)list()});
 window.addEventListener('huis:server-add33',()=>{if(!box?.open)edit(-1,'server')});
 window.renderConnections32=area=>{
  const line=make('div',null,'c32launch');
+ if(!local())line.append(directButton37());
  line.append(button('IP & domotica',list),button('Tv & audio',()=>edit(-1,'tv')),button('Muziek & Bluetooth',audio),button('Persoonsmelding',away));
  area.querySelector('.tSearch').after(line)
 };

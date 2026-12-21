@@ -229,3 +229,16 @@ section.ppAudio32 .ppAFav{padding:0;font-size:1.4em;font-weight:400;background:t
 section.ppAudio32 .ppAFav[aria-pressed=true]{color:#ffdc81}
 section.ppAudio32 :is(button,a,summary):focus-visible{outline:3px solid #99e4ff;outline-offset:1px}
 @media (hover:hover){section.ppAudio32 :is(a,button):hover{filter:brightness(1.16);text-decoration:underline}}
+
+/* Directe koppelingen */
+#tool31 .c32launch button.direct37,#connect32 button.direct37{
+ grid-column:1/-1;width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;
+ background:#85edc9;color:#092e29;border-color:#85edc9;text-align:left;padding:11px 15px}
+#connect32 button.direct37{margin:0 0 14px}
+#tool31 .direct37 span,#connect32 .direct37 span{font-size:13px;font-weight:600;color:#16483f}
+#connect32 button.route37{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 15px}
+#connect32 button.route37:hover{background:#1d4864;border-color:#79ebca}
+#connect32 button.route37 strong,#connect32 button.route37 span{display:block}
+#connect32 button.route37 strong{color:#92f6d2;font-size:16px}
+#connect32 button.route37 span{margin-top:4px;line-height:1.45;color:#d4e4ee;font-size:14px;font-weight:400}
+#connect32 button.route37+h3{margin-top:19px}
