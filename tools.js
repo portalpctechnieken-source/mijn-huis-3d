@@ -70,7 +70,7 @@ const data=[
 const lookup=k=>data.find(x=>x[0]===k);
 let pins=read('pins',[]);pins=Array.isArray(pins)?[...new Set(pins.filter(k=>lookup(k)))]:[];
 const box=document.createElement('dialog');box.id='tool31';box.setAttribute('aria-labelledby','toolTitle31');
-box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 3.4</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
+box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 3.5</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
 document.body.append(box);
 const bar=document.createElement('div');bar.id='port31';if(apple)start.after(bar);else{
  start.append(bar);
@@ -235,7 +235,7 @@ function open(k){
  if(k==='check')return check();
  if(k==='budget'&&!apple)return budget();
  if(apple&&k==='updates'){
-  detail(k);area.append(line('p','Webapp 3.4 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
+  detail(k);area.append(line('p','Webapp 3.5 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
  }
  const appleViews={p1:'energy',tariffs:'energy',budget:'energy',alert:'energy',lights:'devices',heat:'devices',agenda:'more',shop:'more',cam:'cameras',bell:'cameras'};
  if(apple&&appleViews[k]){
@@ -679,7 +679,7 @@ function base(type,label){
   box=make('dialog');box.id='connect32';box.setAttribute('aria-labelledby','c32title');
   const top=make('div',null,'c32top'),h=make('div');
   title=make('h2');title.id='c32title';
-  h.append(make('small','MIJN HUIS 3D   /   3.4'),title);
+  h.append(make('small','MIJN HUIS 3D   /   3.5'),title);
   const close=button('Sluiten',()=>box.close());close.id='c32close';top.append(h,close);
   body=make('div',null,'c32body');msg=make('p',null,'c32status');msg.setAttribute('role','status');
   box.append(top,body,msg);document.body.append(box);
@@ -697,6 +697,208 @@ function audio(){
  body.append(button('Tv of luidspreker toevoegen',()=>edit(-1,'tv'),'c32primary'),button('Mijn apparaten',list));
  window.renderAudio32?.(body)
 }
+// Camera schedules are local drafts. No API credentials, uploads or unattended writes.
+const cameraTypes41={motion:'Beweging',person:'Persoonsalarm',record:'Opnames'};
+const dayNames41=['Ma','Di','Wo','Do','Vr','Za','Zo'];
+const entity41=(v,prefix)=>typeof v==='string'&&v.length<=150&&v.startsWith(prefix)&&/^[a-z_]+\.[a-z0-9]+(?:_[a-z0-9]+)*$/.test(v)&&!/\s/.test(v);
+function issue41(plan){
+ if(!plan||!entity41(plan.camera,'camera.'))return 'Vul de camera-ID uit Home Assistant in, bijvoorbeeld camera.tuin.';
+ if(typeof plan.kind!=='string'||!Object.hasOwn(cameraTypes41,plan.kind))return 'Kies een functie.';
+ if(!entity41(plan.sensor,'binary_sensor.'))return 'Gebruik een binaire sensor van deze camera.';
+ if(plan.kind!=='record'&&!entity41(plan.mobile,'notify.mobile_app_'))return 'Controleer de meldactie van je telefoon.';
+ if(!Array.isArray(plan.slots)||!plan.slots.length||plan.slots.length>8)return 'Kies één tot acht tijdvakken.';
+ for(const s of plan.slots){
+  if(!s||!Array.isArray(s.days)||!s.days.length||s.days.length>7||!s.days.every(d=>Number.isInteger(d)&&d>=0&&d<=6))return 'Kies minstens één begindag per tijdvak.';
+  if(![s.start,s.end].every(v=>typeof v==='string'&&v.length===5&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v)))return 'Vul een geldige begin- en eindtijd in.';
+  if(s.start===s.end)return 'Kies twee verschillende tijden.';
+ }
+ return ''
+}
+function automation41(p){
+ const issue=issue41(p);
+ if(issue)throw Error(issue);
+ const record=p.kind==='record', title=cameraTypes41[p.kind]+' · '+p.camera;
+ const minute=s=>60*Number(s.slice(0,2))+Number(s.slice(3));
+ // 0 is Monday. For overnight schedules the early hours belong to the previous day.
+ function during(t){
+  return '('+p.slots.map(({days,start,end})=>{
+   const d=t+'.weekday()',m='('+t+'.hour * 60 + '+t+'.minute)',ids=JSON.stringify(days),a=minute(start),b=minute(end);
+   return a<b?'('+d+' in '+ids+' and '+a+' <= '+m+' < '+b+')':
+    '(('+d+' in '+ids+' and '+m+' >= '+a+') or (('+d+' + 6) % 7 in '+ids+' and '+m+' < '+b+'))'
+  }).join(' or ')+')'
+ }
+ const guard=[
+  '  - condition: template',
+  '    value_template: >-',
+  '      {% set t = now() %}',
+  ...(record?['      {% set finish = as_local(as_datetime(as_timestamp(t) + 30)) %}']:[]),
+  "      {{ trigger is defined and trigger.platform | default('') == 'state'",
+  "         and trigger.entity_id == '"+p.sensor+"'",
+  '         and '+during('t'),
+  ...(record?['         and '+during('finish')]:[]),
+  '      }}'
+ ];
+ return [
+  'alias: '+JSON.stringify('Mijn Huis 3D · '+title),
+  'mode: single',
+  'max_exceeded: silent',
+  'triggers:',
+  '  - trigger: state',
+  '    entity_id: '+p.sensor,
+  '    from: "off"',
+  '    to: "on"',
+  'conditions:',...guard,
+  'actions:',...guard,
+  ...(record?[
+   '  - action: camera.record',
+   '    target:',
+   '      entity_id: '+p.camera,
+   '    data:',
+   '      duration: 30',
+   '      lookback: 0',
+   '      filename: "/media/huis_'+p.camera.slice(7)+'_{{ now().strftime(\'%Y%m%d-%H%M%S-%z\') }}.mp4"'
+  ]:[
+   '  - action: '+p.mobile,
+   '    data:',
+   '      title: "Mijn Huis 3D"',
+   '      message: '+JSON.stringify(title+'. Controleer het camerabeeld.')
+  ]),
+  '  - delay: "00:00:30"',
+  ''
+ ].join('\n')
+}
+// End of standalone automation generator.
+function schedule41(selected){
+ base('camera41','Cameraschema’s');
+ const store=key()+'.camera41',valid=()=>view==='camera41'&&box.open&&scope()===session&&key()+'.camera41'===store;
+ const safe=()=>{
+  if(valid())return true;
+  if(view==='camera41')msg.textContent='Woning gewijzigd. Open Cameraschema’s opnieuw.';
+  return false
+ };
+ const load=()=>{
+  const data=JSON.parse(localStorage.getItem(store)||'[]');
+  if(!Array.isArray(data)||data.length>120||data.some(x=>issue41(x)))throw Error();
+  return data
+ };
+ let plans,blocked=false;
+ try{plans=load()}catch{plans=[];blocked=true}
+ const initial=typeof selected==='string'?plans.find(p=>p.camera+'|'+p.kind===selected):null;
+ const line=(...children)=>{const div=make('div',null,'c32row');div.append(...children);return div};
+ const explain=make('p','Maak een voorstel voor je eigen Home Assistant. Eén regel per camera en functie. Alleen in Home Assistant kun je de bewaking inschakelen of stoppen.');
+ body.append(explain);
+ if(blocked)body.append(make('p','Lokale opslag niet beschikbaar. Je kunt nog wel een automatisering maken.'));
+ if(!session)body.append(make('p','Zonder gekoppelde woning bewaar je voorstellen apart op dit toestel. Koppel eerst je woning om ze bij die woning te bewaren.'));
+ function unique(p){return p.camera+'|'+p.kind}
+ if(plans.length){
+  const list=select([['','Nieuw voorstel'],...plans.map(p=>[unique(p),p.camera+' · '+cameraTypes41[p.kind]])],initial?unique(initial):'');
+  list.onchange=()=>{if(safe())schedule41(list.value)};
+  body.append(field('Lokale voorstellen',list))
+ }
+ const camera=input(initial?.camera,'camera.tuin',150), sensor=input(initial?.sensor,'binary_sensor.tuin_beweging',150);
+ const mobile=input(initial?.mobile,'notify.mobile_app_telefoon',150);
+ for(const el of [camera,sensor,mobile])el.autocapitalize='none';
+ const kinds=select(Object.entries(cameraTypes41),initial?.kind||'motion');
+ const example=make('p'),section=make('section',null,'c32card');
+ function known(el,domain,label){
+  const options=signals().filter(r=>entity41(r.id,domain)).map(r=>[r.id,r.id]);
+  if(!options.length)return;
+  const source=select([['','Kies een bron…'],...options],'');
+  section.append(field(label,source));
+  source.onchange=()=>{if(safe()&&source.value){el.value=source.value;source.value='';reset()}}
+ }
+ known(camera,'camera.','Camera uit Home Assistant');
+ section.append(field('Camera-ID',camera),field('Functie',kinds),example);
+ known(sensor,'binary_sensor.','Sensor uit Home Assistant');
+ const phone=field('Meldactie van je telefoon',mobile);
+ section.append(field('Sensor-ID',sensor),phone);
+ body.append(section,make('h3','Wanneer?'),make('p','Kies de dagen waarop het tijdvak begint. Van 23.00 tot 06.00 loopt door tot de volgende ochtend. Home Assistant gebruikt zijn lokale tijd.'));
+ const slots=make('div'),fields=[];
+ const result=make('div',null,'c32card'),output=make('textarea');
+ output.readOnly=true;output.rows=9;output.spellcheck=false;result.hidden=true;
+ function reset(){result.hidden=true;output.value='';msg.textContent=''}
+ function update(){
+  const kind=kinds.value;
+  phone.hidden=kind==='record';
+  sensor.placeholder=kind==='person'?'binary_sensor.tuin_persoon':'binary_sensor.tuin_beweging';
+  example.textContent=kind==='record'?'Gebruik de bewegingssensor en een camera met camera.record. Doelduur 30 seconden. Duur en geluid hangen van de bron af. Controleer de map /media, toegang en bewaartermijn. Verwijder zelf oude clips.':
+   (kind==='person'?'Gebruik een aparte persoonsdetector. Een gewone bewegingssensor herkent geen personen. Meldingen werken ook als iemand thuis is.':'Gebruik de bewegingssensor van deze camera. De telefoon heeft de Home Assistant-app nodig.');
+  reset()
+ }
+ kinds.onchange=()=>{sensor.value='';update()};update();
+ function add(slot={days:[0,1,2,3,4,5,6],start:'23:00',end:'06:00'}){
+  reset();
+  if(fields.length>=8){msg.textContent='Maximaal acht tijdvakken per functie.';return}
+  const card=make('section',null,'c32card'),start=make('input'),end=make('input');
+  for(const k of [start,end])k.type='time';
+  start.value=slot.start;end.value=slot.end;
+  const days=dayNames41.map((d,i)=>{
+   const b=button(d,()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));reset()});
+   b.setAttribute('aria-pressed',String(slot.days.includes(i)));return b
+  });
+  const row=()=>({days:days.flatMap((b,i)=>b.getAttribute('aria-pressed')==='true'?[i]:[]),start:start.value,end:end.value});
+  fields.push(row);
+  card.append(line(...days,button('Elke dag',()=>{days.forEach(b=>b.setAttribute('aria-pressed','true'));reset()})),line(field('Van',start),field('Tot',end)),button('Tijdvak wissen',()=>{
+   reset();
+   if(fields.length===1){msg.textContent='Behoud minstens één tijdvak.';return}
+   fields.splice(fields.indexOf(row),1);card.remove()
+  }));
+  slots.append(card)
+ }
+ if(initial)initial.slots.forEach(add);else add();
+ for(const part of [section,slots]){
+  part.addEventListener('input',reset);part.addEventListener('change',reset)
+ }
+ function readPlan(){
+  reset();if(!safe())return;
+  const p={camera:camera.value.trim(),sensor:sensor.value.trim(),kind:kinds.value,mobile:phone.hidden?'':mobile.value.trim(),slots:fields.map(fn=>fn())};
+  const err=issue41(p);
+  if(err){msg.textContent=err;return}
+  return p
+ }
+ function change(p,remove=false,confirmed=false){
+  if(!p||!safe())return;
+  try{
+   const fresh=load(),key=unique(p),old=fresh.find(v=>unique(v)===key);
+   if(JSON.stringify(old)!==JSON.stringify(plans.find(v=>unique(v)===key))){
+    msg.textContent='Voorstel gewijzigd op dit toestel. Open het opnieuw.';return
+   }
+   if((remove||old)&&!confirmed){
+    msg.replaceChildren(make('span',remove?'Alleen dit voorstel wissen? De regel in Home Assistant blijft bestaan.':'Het lokale voorstel voor '+p.camera+' · '+cameraTypes41[p.kind]+' vervangen?'),
+     line(button('Bevestigen',()=>change(p,remove,true)),button('Annuleren',reset)));
+    return
+   }
+   const next=fresh.filter(v=>unique(v)!==key);
+   if(!remove)next.push(p);
+   if(next.length>120){msg.textContent='Wis eerst een oud voorstel.';return}
+   localStorage.setItem(store,JSON.stringify(next));
+   schedule41(remove?'':key);
+   msg.textContent=remove?'Lokaal gewist. De regel in Home Assistant blijft bestaan.':'Lokaal bewaard. Maak en plaats de automatisering ook in Home Assistant.'
+  }catch{msg.textContent='Bewaren mislukt. Controleer de lokale opslag.'}
+ }
+ const save=button('Bewaar voorstel',()=>change(readPlan()));save.disabled=blocked;
+ const build=button('Maak automatisering',()=>{
+  const plan=readPlan();if(!plan)return;
+  output.value=automation41(plan);result.hidden=false;result.scrollIntoView({block:'nearest'});
+  msg.textContent='Controleer de tekst. De regel is nog niet ingeschakeld.'
+ },'c32primary');
+ body.append(slots,line(button('+ Tijdvak',()=>add())),line(save,build));
+ if(initial)body.append(button('Opgeslagen voorstel wissen',()=>change(initial,true)));
+ const copy=button('Kopieer YAML',async()=>{
+  if(!safe()||!output.value)return;
+  const text=output.value;
+  try{
+   await navigator.clipboard.writeText(text);
+   if(output.value===text&&valid())msg.textContent='Gekopieerd. Plak de tekst in Home Assistant.'
+  }catch{
+   if(output.value!==text||!valid())return;
+   output.focus();output.select();msg.textContent='De tekst is geselecteerd. Kies Kopiëren.'
+  }
+ });
+ result.append(field('YAML voor Home Assistant',output),copy,make('p','Open in Home Assistant Instellingen → Automatiseringen en scènes. Maak een lege automatisering of vervang de vorige regel voor dezelfde camera en functie. Kies Bewerken in YAML en plak de tekst. Controleer en bewaar. Test met een echte sensor en controleer de uitvoering in Traces.'));
+ body.append(result)
+}
+
 function away(){
  base('away','Alleen bij personen');body.append(button('Mijn apparaten',list));
  window.renderAway32?.(body)
@@ -743,7 +945,7 @@ function list(){
  if(!local())body.append(directButton37());
  const choices=make('div',null,'c32row');
  choices.append(button('+ Server of NAS',()=>edit(-1,'server'),'c32primary'));
- choices.append(button('+ Camera met IP',()=>edit(-1,'camera'),'c32primary'),button('+ Domotica',()=>edit(-1,'niko')),button('+ Tv of audio',()=>edit(-1,'tv')),button('Bluetooth',audio),button('Persoonsmelding',away));
+ choices.append(button('+ Camera met IP',()=>edit(-1,'camera'),'c32primary'),button('+ Domotica',()=>edit(-1,'niko')),button('+ Tv of audio',()=>edit(-1,'tv')),button('Bluetooth',audio),button('Persoonsmelding',away),button('Cameraschema’s',schedule41));
  body.append(choices);
  if(local())body.append(button('Zoek tv’s en speakers via Cast',()=>navigate(()=>local().cast())));
  else body.append(button('Home Assistant openen',ha));
@@ -950,7 +1152,7 @@ window.addEventListener('huis:server-add33',()=>{if(!box?.open)edit(-1,'server')
 window.renderConnections32=area=>{
  const line=make('div',null,'c32launch');
  if(!local())line.append(directButton37());
- line.append(button('IP & domotica',list),button('Tv & audio',()=>edit(-1,'tv')),button('Muziek & Bluetooth',audio),button('Persoonsmelding',away));
+ line.append(button('IP & domotica',list),button('Tv & audio',()=>edit(-1,'tv')),button('Muziek & Bluetooth',audio),button('Persoonsmelding',away),button('Cameraschema’s',schedule41));
  area.querySelector('.tSearch').after(line)
 };
 window.cameraAddress32=anchor=>{
