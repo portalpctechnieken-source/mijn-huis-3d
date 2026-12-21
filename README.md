@@ -2,25 +2,51 @@
 
 # Mijn Huis 3D · Eigen Woning
 
-**Eén plek voor je huis.** Zet je camera, verbruik, radio en boodschappen naast elkaar. Kies zelf wat je wilt zien via [Mijn tools](#je-eigen-beginscherm-in-drie-stappen). Via je eigen Home Assistant kun je ook camera’s, een deurbel en verwarming toevoegen en opdrachten naar Google Home sturen. Je begint met een lege woning. Een P1-meter is optioneel.
+**Eén plek voor je huis.** Zet je camera, verbruik, radio en boodschappen naast elkaar. Kies zelf wat je wilt zien via [Mijn tools](#je-eigen-beginscherm-in-drie-stappen). Via je eigen Home Assistant kun je ook camera’s, een deurbel en verwarming toevoegen en opdrachten naar Google Home sturen. Je begint met een lege woning. Google Home en een P1-meter zijn optioneel.
 
 **Gebouwd door PortalPC** · Meer informatie via [info@portalpc.be](mailto:info@portalpc.be)
 
-[Server toevoegen](#je-eigen-server-of-nas-toevoegen) · [Wat is nieuw?](#wat-veranderde-er) · [Bijwerken](#bijwerken-vanaf-een-eerdere-versie) · [Fout melden](#fout-melden)
+[Zonder Google beginnen](#toestellen-toevoegen-zonder-google) · [Server toevoegen](#je-eigen-server-of-nas-toevoegen) · [Wat is nieuw?](#wat-veranderde-er) · [Bijwerken](#bijwerken-vanaf-een-eerdere-versie) · [Fout melden](#fout-melden)
 
-## Download versie 3.3
+## Download versie 3.4
 
 | Toestel | Download of webapp | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.3/MijnHuis3D-Eigen-Woning-3.3.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.3/MijnHuis3D-Eigen-Woning-3.3-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
-| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.3/MijnHuis3D-Eigen-Woning-3.3-Windows-x64.zip)** | Windows x64 met een moderne browser |
-| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.3/MijnHuis3D-Eigen-Woning-3.3-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.4/MijnHuis3D-Eigen-Woning-3.4.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.4/MijnHuis3D-Eigen-Woning-3.4-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
+| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.4/MijnHuis3D-Eigen-Woning-3.4-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.4/MijnHuis3D-Eigen-Woning-3.4-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
 | iPhone en iPad · webapp | **[Open in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/)** | Recente Safari · [Zet op beginscherm](#iphone-en-ipad) |
 
 Je begint op elk toestel met een eigen lege woning. De apps werken zelfstandig en synchroniseren onderling geen gegevens.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.3) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.4) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+
+## Toestellen toevoegen zonder Google
+
+Kies **Mijn tools → ＋ Toestel toevoegen**. Dit kan ook via **IP & domotica**. Je hebt hiervoor geen Google-account nodig. Sommige apparaten gebruiken wel een eigen bridge, app of account.
+
+| Toestel | Android | Windows en Mac | iPhone en iPad |
+| --- | --- | --- | --- |
+| Philips Hue, Shelly Gen2+ en HomeWizard P1 | Rechtstreeks op je thuisnetwerk | Rechtstreeks op je thuisnetwerk | Via je eigen Home Assistant |
+| Tuya / Smart Life | Via Home Assistant | Lokaal voor ondersteunde modellen of via Home Assistant | Via Home Assistant |
+| Camera, deurbel en thermostaat | Via Home Assistant | Via Home Assistant | Via Home Assistant met HTTPS |
+
+### Je eerste apparaat
+
+Geef je woning een naam en kies **Mijn huis openen** op Android, Windows of Mac. Verbind je telefoon, tablet of computer met het thuisnetwerk van je apparaten. Kies bij **Toestel toevoegen** het merk.
+
+- **Shelly Gen2+** · Vul een naam in, bijvoorbeeld *Leeslamp*, en het lokale IPv4-adres, bijvoorbeeld `192.168.1.40`. Neem het echte adres uit de Shelly-app of je router. Kies het type en het kanaal, meestal `0`. Laat de app de verbinding testen. De directe koppeling ondersteunt lokale bediening zonder aanmelding.
+- **Philips Hue** · Kies **Bridge-adres instellen** als het adres nog ontbreekt. Vul het adres van je Hue Bridge in en bewaar de woning. Druk kort op de ronde knop van de bridge en kies binnen 30 seconden **Hue koppelen**. Al verbonden? Kies **Hue-apparaten ophalen** om nieuwe lampen te zien.
+- **HomeWizard P1** · Zet de lokale API aan in HomeWizard Energy. Kies **Zoek meter** of vul het lokale adres in. Kies **Test meter** en bewaar de woning.
+- **Tuya / Smart Life** · Op Windows en Mac heb je voor een geschikt toestel ook het apparaat-ID, de lokale sleutel, de protocolversie en het aan/uit-datapunt nodig. Bewaar de sleutel privé.
+- **Home Assistant** · Voeg je toestel eerst toe in je eigen Home Assistant. Open **Koppelingen**, verbind je woning en kies de apparaten die je wilt zien. Op iPhone en iPad kies je in de webapp je eigen HTTPS-verbinding. [Lees de uitleg over koppelingen](#cameras-deurbel-en-verwarming).
+
+### Je camera staat al in de app
+
+Open **Mijn tools → IP & domotica → + Camera met IP**. Vul een naam in. Kies de gekoppelde camera bij **Bron uit je woning** en laat adres, poort en streampad leeg. Kies **Bewaren**. Alleen een IP-adres bewaren maakt nog geen videoverbinding. Controleer het beeld eerst in Home Assistant.
+
+**Geen verbinding?** Controleer het thuisnetwerk en het adres bij het apparaat. Vul alleen het IPv4-adres in het adresveld in. Kijk bij **Bronnen vernieuwen** of je toestel beschikbaar is. Elk toestel met Eigen Woning bewaart zijn eigen instellingen. Herhaal de koppeling op een tweede toestel.
 
 ## Je eigen server of NAS toevoegen
 
@@ -46,6 +72,7 @@ Open **Mijn tools → IP & domotica**, kies **Wijzigen** bij je server en daarna
 
 ## Wat veranderde er?
 
+- **[3.4](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.4)** brengt **Toestel toevoegen** naar Mijn tools. Je ziet meteen welke merken je lokaal kunt koppelen en wanneer je Home Assistant nodig hebt. Een al gekoppelde camera kun je kiezen zonder het adres opnieuw in te vullen. De app toont een opgeslagen Hue Bridge meteen, respecteert een gewiste statusbron en laat je opnieuw bewaren na een opslagfout.
 - **[3.3](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.3)** voegt de lokale servers en NAS-apparaten toe. Je kunt meerdere adressen bewaren, wijzigen en verwijderen en per server een statusbron kiezen.
 - **[3.2](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.2)** bracht IP & domotica, de radiominispeler en extra mogelijkheden voor camera’s, tv en audio.
 - **[3.1](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.1)** introduceerde Mijn tools en snelkoppelingen naar je favorieten.
@@ -234,7 +261,7 @@ Onder **Vandaag gemeten → Kosten en tarieven** zie je de kosten per post. De a
 
 ## Lampen en stopcontacten toevoegen
 
-Open **Apparaten** op Android of **Apparaten & verlichting** op Windows of Mac.
+Kies **Mijn tools → ＋ Toestel toevoegen**. De bestaande route via **Apparaten** op Android of **Apparaten & verlichting** op Windows en Mac blijft beschikbaar.
 
 | Systeem | Zo koppel je het |
 | --- | --- |
@@ -246,7 +273,7 @@ Ondersteuning verschilt per model en firmware. Dit is een testversie. Een rechts
 
 ## Camera’s, deurbel en verwarming
 
-Hiervoor heb je een eigen, werkende [Home Assistant](https://www.home-assistant.io/getting-started/) nodig. Voeg daar eerst de apparaten van je merk toe. De P1-meter en de rechtstreekse apparaatkoppelingen hierboven blijven ook zonder Home Assistant werken.
+Voor een liveverbinding met deze apparaten heb je een eigen, werkende [Home Assistant](https://www.home-assistant.io/getting-started/) nodig. Voeg daar eerst de apparaten van je merk toe. De P1-meter en de rechtstreekse apparaatkoppelingen hierboven blijven ook zonder Home Assistant werken.
 
 1. Open je profiel in Home Assistant. Maak bij **Beveiliging → Langdurige toegangstokens** een token voor dit toestel. Gebruik bij voorkeur een aparte gebruiker zonder beheerrechten. [Uitleg over toegangstokens](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token).
 2. Open **Koppelingen** in Mijn Huis 3D. Vul het adres van je eigen Home Assistant in, zonder dashboardpad. Controleer het adres voordat je het token invoert. Gebruik bij voorkeur HTTPS met een geldig certificaat.
@@ -313,13 +340,13 @@ Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bi
 
 | Bestand | SHA-256 |
 | --- | --- |
-| Windows-installer | `9a8acdca0464164aee54dbb5530e56efacdf7677f8f4e25fb73b24b112bb0fba` |
-| APK | `d85bdcfcb4de765214fd6128b29cd3c128270af57eeb9409c4c750b6b37a5bb1` |
-| Windows-zip | `b2584f2d0df91bb79575a89150dcfc6689a8330d856f8522490c04010d1c7cf0` |
-| Mac-zip | `094ae8923c4ab9dc430eee838d7b00186f54f5a844c1fe9b5f6c9fe9a60854f7` |
+| Windows-installer | `883bb08b3ff5690bbedb9f00e9e0e6cae0eb64e5610a604d62753403948565df` |
+| APK | `ad24138b61f67668c34e0fce9478b4c3617847f03e9e518532db2d31ef8091ea` |
+| Windows-zip | `dd766aac482fe3cbf1ad685e199d281b7cbf5e8bf184bd2fc327197442bcb735` |
+| Mac-zip | `ce699336895a36865ad3467bbb8a6122438dcd3685ad81f87c45fb592b220f2d` |
 
-Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-3.3-macOS-universal.zip`.
+Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-3.4-macOS-universal.zip`.
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-3.3*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-3.4*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
