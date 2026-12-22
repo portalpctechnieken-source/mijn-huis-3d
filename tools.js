@@ -65,12 +65,13 @@ const data=[
  ['connect','Koppelingen','Verbind je eigen Home Assistant','device',4],
  ['check','Huiscontrole','Controleer de verbindingen','sensor',4],
  ['updates','Updates','Controleer de beschikbare versie','menu',4],
+ ['privacy48','Privacy en voorwaarden','Mijn keuzes en vrijwillig verbeteren','list',4],
  ['help','Fout melden','Controleer het voorbeeld voor verzending','list',4]
 ].filter(([k])=>!apple||!['google','voice'].includes(k));
 const lookup=k=>data.find(x=>x[0]===k);
 let pins=read('pins',[]);pins=Array.isArray(pins)?[...new Set(pins.filter(k=>lookup(k)))]:[];
 const box=document.createElement('dialog');box.id='tool31';box.setAttribute('aria-labelledby','toolTitle31');
-box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 4.0</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
+box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 4.1</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
 document.body.append(box);
 const bar=document.createElement('div');bar.id='port31';if(apple)start.after(bar);else{
  start.append(bar);
@@ -117,6 +118,187 @@ function drawCards(){
  }
  if(!cards.children.length)cards.textContent=group===-2&&!pins.length?'Kies bij Alle tools een plusje om een favoriet toe te voegen.':'Geen resultaten. Kies een andere categorie of zoekterm.';
 }
+// Optional on-device ranking. Only tool identifiers drawn from the catalog are kept.
+const choiceKey48=prefix+'local-ranking-v1';
+const isTool48=k=>typeof k==='string' && !['privacy48','help','updates'].includes(k) && !!lookup(k);
+const help48={"P1-01": "Open je meterapp. Controleer of de metingen daar binnenkomen en of de lokale API aanstaat.", "NET-01": "Kijk of je eigen server bereikbaar is en controleer de wifi. Probeer daarna opnieuw.", "HA-01": "Controleer of je installatie bereikbaar is in Home Assistant en of je koppeling nog geldig is.", "APP-01": "Sluit de app volledig en open opnieuw. Controleer of er een update is.", "APP-02": "Vernieuw de gegevens en controleer de stand op het toestel voordat je opnieuw bedient.", "CAM-01": "Test het beeld in de camera-app. Controleer daarna of de videobron nog beschikbaar is.", "CAM-02": "Wacht op een nieuwe foto. Controleer bij een batterijcamera of de camera wakker is.", "BEL-01": "Controleer meldingen en mediavolume. Test daarna de bel met de app geopend.", "UPD-01": "Controleer internet en probeer de updatecontrole later opnieuw.", "SET-01": "Controleer de gemarkeerde instellingen en lees de gegevens opnieuw in.", "DATA-01": "Controleer of er vrije ruimte is en of de app lokaal mag opslaan.", "WEER-01": "Controleer de internetverbinding en wacht tot de weergegevens vernieuwen."};
+const community48=[];
+const texts48={
+ "Privacy": [
+  [
+   "Wie beheert de gegevens?",
+   "Portal Pc (PortalPC Technieken), België · btw BE 0742.839.559 · info@portalpc.be. Bedrijfsgegevens en vestiging vind je in KBO Public Search via ondernemingsnummer 0742839559. Editie 4.1 · 22 december 2026."
+  ],
+  [
+   "Jouw woning",
+   "Instellingen, koppelingen en metingen staan op je toestel, je eigen server of bij de diensten die je kiest. Wie toegang heeft tot hetzelfde gebruikersprofiel kan ook de lokale suggesties zien. Beveilig je toestellen. Je blijft zelf verantwoordelijk voor gepast gebruik van beelden en opnames."
+  ],
+  [
+   "Persoonlijke suggesties",
+   "Alleen als je dit aanzet, bewaart de app op dit toestel een afnemende score per tool die je via Mijn tools opent. Geen tijdstippen, inhoud of bedieningsopdrachten. De scores verdwijnen bij uitschakelen, wissen of verwijderen van de appgegevens. De app stuurt de scores nergens naartoe."
+  ],
+  [
+   "Fout melden of helpen verbeteren",
+   "De laatste acht foutcodes en hun tijdstip blijven in het geheugen tot je de pagina herlaadt, de log wist of de app afsluit. Via Fout melden kun je een voorbeeld met tijd, onderwerp, platform en versie sturen voor ondersteuning. Om te helpen verbeteren stuur je apart, per keer met je toestemming, alleen de getoonde codes met een vaste aanduiding. Er is geen automatische verzending."
+  ],
+  [
+   "Wat PortalPC ontvangt",
+   "Je maildienst en die van PortalPC verwerken e-mail. PortalPC ziet ook de afzender en eventuele handtekening. Een mail is dus niet anoniem. Controleer je concept en verwijder extra tekst. Deel geen beelden, adressen, sleutels of wachtwoorden. PortalPC behandelt een hulpvraag om je te antwoorden en gebruikt alleen apart aangeboden verbetercodes om hulp te rangschikken."
+  ],
+  [
+   "Bewaren en intrekken",
+   "PortalPC verwijdert verbetermails na verwerking en supportmails na afhandeling, behoudens wettelijke bewaarplichten. De verbeterlijst bevat enkel totalen per vaste code zonder koppeling aan afzenders. Deze totalen blijven bruikbaar voor volgende versies. Je kunt toestemming op elk moment intrekken via info@portalpc.be. Dit verandert eerdere rechtmatige verwerking niet. Uit samengevoegde totalen kan PortalPC jouw bijdrage niet afzonderen."
+  ],
+  [
+   "Je rechten",
+   "Vraag via info@portalpc.be om inzage, correctie, verwijdering, beperking, bezwaar of overdracht waar van toepassing. Je kunt een klacht indienen bij de Belgische Gegevensbeschermingsautoriteit via gegevensbeschermingsautoriteit.be. Je kunt alle gewone functies blijven gebruiken zonder aan verbetering mee te doen."
+  ],
+  [
+   "Externe diensten",
+   "De webapp en updatecontrole maken verbinding met GitHub. Je gekozen radio, weer, spraak, clouddiensten en apparaatkoppelingen kunnen eigen gegevens verwerken, zoals je netwerkadres. Raadpleeg de uitleg van de betreffende dienst voor ontvangers, eventuele doorgifte buiten de EER en bewaartermijnen. Plaats geen privégegevens in openbare GitHub-meldingen."
+  ]
+ ],
+ "Algemene voorwaarden": [
+  [
+   "Aanbieder en gebruik",
+   "Portal Pc (PortalPC Technieken) · btw BE 0742.839.559 · België · info@portalpc.be. Editie 4.1 van 22 december 2026. Je mag Mijn Huis 3D voor eigen gebruik installeren en gebruiken op toestellen en installaties waarvoor je toestemming hebt. Delen van foutcodes en persoonlijke suggesties zijn vrijwillig."
+  ],
+  [
+   "Veilig bedienen",
+   "Test elke koppeling en elk schema eerst onder toezicht. Controleer de werkelijke stand op het toestel. Verouderde metingen, onderbroken verbindingen en wijzigingen bij leveranciers kunnen de werking beïnvloeden. Zorg dat je installatie ook handmatig en veilig te bedienen blijft."
+  ],
+  [
+   "Camera’s en veiligheid",
+   "Respecteer privacy, informeer betrokkenen waar nodig en beperk opnames en toegang. Gebruik de app alleen als extra hulpmiddel naast de vereiste rookmelders, beveiliging en veiligheidsvoorzieningen. Beeldanalyse en meldingen kunnen iets missen of een vals alarm geven."
+  ],
+  [
+   "Updates en rechten",
+   "Bewaar een eigen back-up voor een update. Download officiële versies bij PortalPC op GitHub. De makers behouden hun rechten. Licenties van meegeleverde onderdelen en wettelijke rechten blijven gelden. Je mag een aangepaste uitgave niet als een officiële versie van PortalPC presenteren."
+  ],
+  [
+   "Problemen en aansprakelijkheid",
+   "Meld fouten via info@portalpc.be en geef alleen noodzakelijke informatie. Voor zover wettelijk toegestaan is PortalPC niet verantwoordelijk voor schade die uitsluitend voortkomt uit onbevoegd gebruik, externe storingen of een foutieve installatie door de gebruiker. Dwingende aansprakelijkheid, garanties en consumentenrechten blijven onverkort gelden."
+  ],
+  [
+   "Wijzigingen",
+   "Bij een nieuwe versie beschrijft PortalPC belangrijke wijzigingen in de handleiding. Een nieuw gebruik van vrijwillig gedeelde gegevens vereist een aparte keuze. Deze tekst verleent op zichzelf geen toestemming om gegevens te delen."
+  ]
+ ]
+}
+;
+function scores48(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(choiceKey48));
+  if(!saved||saved.optIn!==true||!Array.isArray(saved.weights))return null;
+  return new Map(saved.weights.filter(v=>Array.isArray(v)&&isTool48(v[0])&&Number.isFinite(v[1])&&v[1]>0&&v[1]<=30))
+ }catch{return null}
+}
+function save48(scores){
+ try{
+  if(scores===null)localStorage.removeItem(choiceKey48);
+  else localStorage.setItem(choiceKey48,JSON.stringify({optIn:true,weights:Array.from(scores)}));
+  return true
+ }catch{return false}
+}
+function observe48(k){
+ if(!isTool48(k))return;
+ const m=scores48();if(!m)return;
+ for(const [id,n] of m){if(n<.08)m.delete(id);else m.set(id,Math.round(n*940)/1000)}
+ m.set(k,(m.get(k)||0)+1);save48(m)
+}
+function top48(m){
+ return Array.from(m||[]).filter(pair=>pair[1]>=1.4).sort((a,b)=>b[1]-a[1]).slice(0,3).map(pair=>pair[0])
+}
+function strip48(){
+ const previous=area.querySelector('.ppStrip');if(previous)previous.remove();
+ const strip=document.createElement('div');strip.className='ppStrip';
+ const edit=btn('Privacy en voorwaarden',settings48);edit.className='ppGo';strip.append(edit);
+ const ranked=top48(scores48());
+ if(ranked.length){
+  const n=document.createElement('strong');n.textContent='Vaak gebruikt';strip.append(n);
+  for(const k of ranked)strip.append(btn(lookup(k)[1],()=>open(k)))
+ }
+ area.querySelector('.tTags').after(strip)
+}
+function settings48(){
+ page='privacy48';area.replaceChildren();report('');
+ txt($('toolTitle31'),'Privacy en voorwaarden');txt($('toolDone31'),'Mijn tools');
+ const node=(el,tag,s='',cl='')=>{const x=document.createElement(tag);x.textContent=s;x.className=cl;el.append(x);return x};
+ const panel=node(area,'section','','ppPanel'),nav=node(panel,'nav','','ppNav'),content=node(panel,'div','','ppContents');
+ nav.setAttribute('aria-label','Informatie en keuzes');
+ const block=title=>{const el=node(content,'article');node(el,'h3',title);return el};
+ const button=(el,s,fn)=>{const b=btn(s,fn);el.append(b);return b};
+ function check(el,text){
+  const label=node(el,'label'),cb=node(label,'input');cb.type='checkbox';node(label,'span',text);return cb
+ }
+ function show(title){
+  for(const b of nav.children)b.setAttribute('aria-pressed',String(b.textContent===title));
+  content.replaceChildren();area.scrollTop=0;
+  if(title!=='Mijn keuzes'){
+   for(const [head,s] of texts48[title])node(block(head),'p',s);
+   return
+  }
+  const main=block('Mijn snelkoppelingen');
+  node(main,'p','Zet je meest gebruikte tools bovenaan in Mijn tools. Alleen dit toestel onthoudt welke tools je hier opent. De app verandert geen instellingen of apparaten.');
+  const on=check(main,'Leer op dit toestel'),note=node(main,'p','','ppNote');
+  note.setAttribute('role','status');
+  const clear=button(main,'Voorkeuren wissen',()=>update(true));
+  function status(){
+   const scores=scores48();on.checked=scores!==null;clear.disabled=!scores?.size;
+   const best=top48(scores).map(k=>lookup(k)[1]);
+   note.textContent=!on.checked?'Uit · Geen scores opgeslagen.':best.length?'Vaak gebruikt · '+best.join(' · '):'Aan · Open een tool een paar keer om hem hier te zien.'
+  }
+  function update(reset){
+   const ok=save48(on.checked?new Map():null);
+   status();if(!ok)note.textContent='Opslag geblokkeerd. Controleer de instellingen van dit toestel.';
+   else if(reset)note.textContent='Scores gewist. De app kan opnieuw leren.';
+  }
+  on.onchange=()=>update(false);status();
+  const codes=()=>Array.from(new Set(window.PortalLog?.codes48?.()||[])).filter(c=>Object.prototype.hasOwnProperty.call(help48,c)).slice(0,8).sort();
+  const list=codes();
+  if(list.length){
+   const hints=block('Hulp bij deze melding');
+   for(const code of list)node(hints,'p',code+' · '+help48[code]);
+  }
+  const share=block('Help Mijn Huis 3D verbeteren');
+  node(share,'p','Geen automatische verzending. Na jouw keuze telt PortalPC foutcodes samen om hulp in volgende versies beter te rangschikken. Je gebruiksscores blijven op dit toestel.');
+  if(!list.length)node(share,'p','Geen foutcodes om te delen.','ppNote');
+  else{
+   const body='MH3D-VERBETEREN-1 '+list.join(' ');
+   node(share,'p','De volledige inhoud van je bijdrage');
+   node(share,'pre',body);
+   node(share,'p','Je mailapp voegt je afzender en mogelijk een handtekening toe. Controleer dit voor je verzendt. PortalPC verwijdert je mail na verwerking. Intrekken kan via info@portalpc.be. Lees ook Privacy.');
+   const yes=check(share,'PortalPC mag deze codes één keer meetellen voor verbetering.');
+   const msg=node(share,'p','','ppNote');msg.setAttribute('role','status');
+   const send=button(share,'E-mail opstellen',async e=>{
+    if(!e.isTrusted||!yes.checked||send.disabled)return;
+    const valid=list.every(c=>codes().includes(c));
+    yes.checked=false;send.disabled=true;
+    if(!valid){msg.textContent='De log is gewijzigd. Open Mijn keuzes opnieuw.';return}
+    msg.textContent='Verstuur zelf vanuit je mailapp. Geen mailapp? Kopieer de regel hierboven naar info@portalpc.be.';
+    try{
+     if(document.querySelector('script[data-product="Android"]')){
+      const r=await window.Woning.request('/api/support/email',{method:'POST',body:JSON.stringify({body})});
+      if(!r.ok||!(await r.json()).ok)throw Error()
+     }else{
+      const a=document.createElement('a');a.href='mailto:info@portalpc.be?subject=Mijn%20Huis%203D%20verbeteren&body='+encodeURIComponent(body);a.click()
+     }
+    }catch{msg.textContent='Geen mailapp geopend. Kopieer de getoonde regel naar info@portalpc.be.'}
+   });
+   send.disabled=true;yes.onchange=()=>send.disabled=!yes.checked;
+   button(share,'Foutcodes wissen',()=>{window.PortalLog?.reset();show(title);nav.firstChild.focus()})
+  }
+  if(community48.length){
+   const common=block('Veel gemelde problemen');
+   node(common,'p','Samengevoegde meldingen uit vorige versies. Dit zijn geen meldingen van je eigen woning.');
+   for(const id of community48)node(common,'p',help48[id])
+  }
+  node(content,'p','Gebouwd door PortalPC · info@portalpc.be · BE 0742.839.559','ppBy')
+ }
+ for(const name of ['Mijn keuzes','Privacy','Algemene voorwaarden'])button(nav,name,()=>show(name));
+ show('Mijn keuzes');if(!box.open)box.showModal();nav.firstChild.focus({preventScroll:true});area.scrollTop=0
+}
+
 function library(){
  page='list';txt($('toolTitle31'),'Mijn tools · '+data.length);txt($('toolDone31'),'Gereed');report('Tik op + om een tool vast te zetten. Tik op de naam om hem te openen.');
  area.innerHTML='<label class="tSearch"><input type="search" placeholder="Zoek een tool" aria-label="Zoek een tool" autocomplete="off"></label><div class="tTags"></div><div id="toolCards31"></div>';
@@ -124,7 +306,7 @@ function library(){
  ['Mijn keuze','Alle tools',...groups].forEach((n,i)=>{
   const b=btn(n,()=>{group=i-2;for(const c of b.parentNode.children)c.setAttribute('aria-pressed',String(c===b));drawCards()});b.setAttribute('aria-pressed',String(group===i-2));area.querySelector('.tTags').append(b)
  });
- window.renderConnections32(area);drawCards();if(!box.open)box.showModal();area.scrollTop=0
+ window.renderConnections32(area);strip48();drawCards();if(!box.open)box.showModal();area.scrollTop=0
 }
 function detail(k){
  page=k;txt($('toolTitle31'),lookup(k)[1]);txt($('toolDone31'),'Mijn tools');report('');area.replaceChildren();if(!box.open)box.showModal();area.scrollTop=0
@@ -231,11 +413,13 @@ function check(){
 }
 function open(k){
  if(!lookup(k))return;
+ if(k==='privacy48')return settings48();
+ observe48(k);
  if(Object.prototype.hasOwnProperty.call(panelTypes,k))return srcPanel(k);
  if(k==='check')return check();
  if(k==='budget'&&!apple)return budget();
  if(apple&&k==='updates'){
-  detail(k);area.append(line('p','Webapp 4.0 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
+  detail(k);area.append(line('p','Webapp 4.1 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
  }
  const appleViews={p1:'energy',tariffs:'energy',budget:'energy',alert:'energy',lights:'devices',heat:'devices',agenda:'more',shop:'more',cam:'cameras',bell:'cameras'};
  if(apple&&appleViews[k]){
@@ -679,7 +863,7 @@ function base(type,label){
   box=make('dialog');box.id='connect32';box.setAttribute('aria-labelledby','c32title');
   const top=make('div',null,'c32top'),h=make('div');
   title=make('h2');title.id='c32title';
-  h.append(make('small','MIJN HUIS 3D   /   4.0'),title);
+  h.append(make('small','MIJN HUIS 3D   /   4.1'),title);
   const close=button('Sluiten',()=>box.close());close.id='c32close';top.append(h,close);
   body=make('div',null,'c32body');msg=make('p',null,'c32status');msg.setAttribute('role','status');
   box.append(top,body,msg);document.body.append(box);

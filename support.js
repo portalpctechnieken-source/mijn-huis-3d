@@ -11,7 +11,7 @@
   };
   const platforms=['Android','Windows','macOS','Webapp','Eigen pc','Eigen tablet'];
   const topics=['Algemeen','Verbinding','P1-meter','Energie','Camera','Deurbel','Verwarming','Verlichting','Weer','Updates','Weergave','Overig'];
-  if(!platforms.includes(product)||!['4.0','Eigen versie'].includes(version))return;
+  if(!platforms.includes(product)||!['4.1','Eigen versie'].includes(version))return;
   const rows=[];
   let dialog,topic,preview,explain,status,send,chosen=[];
   function mark(code){
@@ -47,7 +47,7 @@
     dialog.scrollTop=0;
     dialog.querySelector('[data-dismiss]').focus({preventScroll:true});
   }
-  Object.defineProperty(window,'PortalLog',{value:Object.freeze({mark,reset,open})});
+  Object.defineProperty(window,'PortalLog',{value:Object.freeze({mark,reset,open,codes48:()=>rows.map(r=>r.code)})});
   window.addEventListener('error',()=>mark('APP-01'));
   window.addEventListener('unhandledrejection',()=>mark('APP-02'));
   window.addEventListener('huis-data',e=>{

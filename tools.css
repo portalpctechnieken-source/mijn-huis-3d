@@ -244,3 +244,24 @@ section.ppAudio32 :is(button,a,summary):focus-visible{outline:3px solid #99e4ff;
 #connect32 button.route37+h3{margin-top:19px}
 
 .c32launch button.l40launch,#tool31 .c32launch button.l40launch{color:#d7fffa;background:linear-gradient(115deg,#124448,#143c53);border-color:#53b6a7}
+
+/* Privacy and on-device suggestions */
+#tool31 .ppStrip,#tool31 .ppNav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0 12px}
+#tool31 .ppStrip strong{font-size:13px;color:#b8d2ea;margin:0 4px}
+#tool31 .ppPanel{color:#eaf5fe;margin:auto;max-width:760px;text-align:left;padding-block-end:12px}
+#tool31 .ppPanel button,#tool31 .ppStrip button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#18384e;border:1px solid #41627a;padding:9px 13px;border-radius:12px;color:#f5fbff;font:600 14px/1.35 system-ui;cursor:pointer;width:auto;height:auto;white-space:normal;max-width:100%}
+#tool31 .ppStrip .ppGo{color:#9ffbdd;border-color:#337b77;background:#103139}
+#tool31 .ppPanel .ppNav button[aria-pressed=true],#tool31 .ppContents article button:first-of-type:enabled{color:#092635;background:#83eccf;border-color:#83eccf}
+#tool31 .ppPanel button:disabled{opacity:.57;cursor:default}
+#tool31 .ppPanel article{border:1px solid #325066;border-radius:16px;padding:clamp(14px,3vw,22px);margin:10px 0;background:linear-gradient(125deg,#142f44,#102336)}
+#tool31 .ppPanel h3{margin:0 0 7px;font:650 18px/1.32 system-ui;color:#fff}
+#tool31 .ppPanel p,#tool31 .ppPanel pre{font:400 15px/1.53 system-ui;color:#d4e5f3;margin:7px 0;white-space:normal;overflow-wrap:anywhere}
+#tool31 .ppPanel pre{user-select:text;-webkit-user-select:text;background:#0a1a2a;border:1px solid #3e6172;color:#86f6d2;font-family:monospace;border-radius:10px;padding:12px}
+#tool31 .ppPanel label{display:flex;gap:12px;align-items:center;min-height:48px;color:white;font:600 15px/1.4 system-ui;cursor:pointer}
+#tool31 .ppPanel input[type=checkbox]{flex:0 0 23px;width:23px;height:23px;min-height:23px;accent-color:#83eccf;margin:0;appearance:auto}
+#tool31 .ppPanel p.ppNote{color:#9af7df}
+#tool31 .ppPanel .ppBy{color:#bdd1e4;font-size:13px;text-align:center}
+#tool31 .ppContents button{margin:4px 8px 0 0}
+#tool31 .ppPanel :focus-visible,#tool31 .ppStrip button:focus-visible{outline:3px solid #ffdc7f;outline-offset:3px}
+@media(max-width:500px){#tool31 .ppPanel .ppNav button{flex:auto;font-size:13px;padding:6px 8px}#tool31 .ppStrip strong{width:100%}}
+
