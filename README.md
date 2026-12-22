@@ -4,32 +4,34 @@
 
 **Eén plek voor je huis.** Zet je camera, verbruik, radio en boodschappen naast elkaar. Kies zelf wat je wilt zien via [Mijn tools](#je-eigen-beginscherm-in-drie-stappen). Via je eigen Home Assistant kun je ook camera’s, een deurbel en verwarming toevoegen en opdrachten naar Google Home sturen. Je begint met een lege woning. Google Home en een P1-meter zijn optioneel.
 
-Met **[Lokale domotica](#lokale-domotica)** bedien je in versie 4.0 ondersteunde lampen, dimmers en schakelaars van Qbus, Niko Home Control en IPBuilding. Op Windows, Mac en Android koppel je de installatie rechtstreeks via je thuisnetwerk. Op iPhone en iPad gebruik je je eigen Home Assistant.
+Met **[Lokale domotica](#lokale-domotica)** bedien je in versie 4.1 ondersteunde lampen, dimmers en schakelaars van Qbus, Niko Home Control en IPBuilding. Op Windows, Mac en Android koppel je de installatie rechtstreeks via je thuisnetwerk. Op iPhone en iPad gebruik je je eigen Home Assistant.
 
 **Gebouwd door PortalPC** · Meer informatie via [info@portalpc.be](mailto:info@portalpc.be)
 
-[Zonder Google beginnen](#toestellen-toevoegen-zonder-google) · [Server toevoegen](#je-eigen-server-of-nas-toevoegen) · [Wat is nieuw?](#wat-veranderde-er) · [Bijwerken](#bijwerken-vanaf-een-eerdere-versie) · [Fout melden](#fout-melden)
+[Privacy en voorwaarden](#privacy-en-voorwaarden) · [Algemene voorwaarden](#algemene-voorwaarden) · [Zonder Google beginnen](#toestellen-toevoegen-zonder-google) · [Server toevoegen](#je-eigen-server-of-nas-toevoegen) · [Wat is nieuw?](#wat-veranderde-er) · [Bijwerken](#bijwerken-vanaf-een-eerdere-versie) · [Fout melden](#fout-melden)
 
-## Download versie 4.0
+## Download versie 4.1
+
+**Nieuw** · Open **Mijn tools → Privacy en voorwaarden**. Je bepaalt zelf of de app leert welke tools je vaak opent. Deze keuze staat op ieder toestel apart en begint uit. Lees vóór gebruik de [algemene voorwaarden](#algemene-voorwaarden) en [privacyinformatie](#privacy).
 
 | Toestel | Download of webapp | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.0/MijnHuis3D-Eigen-Woning-4.0.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.0/MijnHuis3D-Eigen-Woning-4.0-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
-| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.0/MijnHuis3D-Eigen-Woning-4.0-Windows-x64.zip)** | Windows x64 met een moderne browser |
-| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.0/MijnHuis3D-Eigen-Woning-4.0-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.1/MijnHuis3D-Eigen-Woning-4.1.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.1/MijnHuis3D-Eigen-Woning-4.1-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
+| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.1/MijnHuis3D-Eigen-Woning-4.1-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.1/MijnHuis3D-Eigen-Woning-4.1-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
 | iPhone en iPad · webapp | **[Open in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/)** | Recente Safari · [Zet op beginscherm](#iphone-en-ipad) |
 
 Je begint met een lege woning. Kies je eigen apparaten via **Mijn tools**. Gebruik voor gedeelde bediening op meerdere toestellen je eigen Home Assistant.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.0) vind je dezelfde downloads. Kies het installatiebestand voor jouw toestel. De automatisch gemaakte bestanden **Source code** van GitHub bevatten geen installeerbare app.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.1) vind je dezelfde downloads. Kies het installatiebestand voor jouw toestel. De automatisch gemaakte bestanden **Source code** van GitHub bevatten geen installeerbare app.
 
 ## Snel aan de slag
 
 | Ik wil… | Waar begin ik? | Wat heb ik nodig? |
 | --- | --- | --- |
 | [Een installatie lokaal bedienen](#lokale-domotica) | Mijn tools → Lokale domotica | Het lokale adres en de juiste gegevens voor je merk |
-| [Radio bedienen vanaf mijn gsm](#radio-op-de-tablet-bedienen) | Radio → Tablet bedienen | Twee Android-toestellen met 4.0 en dezelfde Home Assistant |
+| [Radio bedienen vanaf mijn gsm](#radio-op-de-tablet-bedienen) | Radio → Tablet bedienen | Twee Android-toestellen met 4.1 en dezelfde Home Assistant |
 | [Buitenshuis mijn huis bedienen](#buitenshuis-verbinden) | Koppelingen → Verbinding | Een eigen, bereikbaar Home Assistant-adres met HTTPS |
 | [Een nachtschema maken](#cameraschemas-instellen) | Mijn tools → Cameraschema’s | Een camera en geschikte sensoren in Home Assistant |
 
@@ -37,7 +39,7 @@ Je kiest op elk toestel je eigen woning. De indeling en opgeslagen voorstellen b
 
 ## Lokale domotica
 
-Op **Windows, Mac en Android** kun je in versie 4.0 rechtstreeks lampen, dimmers en schakelaars bedienen. De bestaande controller en zijn programmering blijven in gebruik. Voor deze route heb je geen Google-account of Home Assistant nodig. Op **iPhone en iPad** gebruik je [je eigen Home Assistant](#domotica-via-home-assistant).
+Op **Windows, Mac en Android** kun je in versie 4.1 rechtstreeks lampen, dimmers en schakelaars bedienen. De bestaande controller en zijn programmering blijven in gebruik. Voor deze route heb je geen Google-account of Home Assistant nodig. Op **iPhone en iPad** gebruik je [je eigen Home Assistant](#domotica-via-home-assistant).
 
 ### Welk adres vul ik in?
 
@@ -113,7 +115,7 @@ Open op [iPhone of iPad](#iphone-en-ipad) de webapp en kies **Mijn tools → Lok
 
 Je gsm kiest de zender. De tablet speelt de radiostream zelf af. De app stuurt hiervoor de zenderkeuze of pauze en een tijdstip naar je eigen Home Assistant. Die kan de geschiedenis van de helper bewaren. Geluid van andere apps op je gsm valt hierbuiten.
 
-1. Installeer op je **Android-tablet én Android-gsm** versie 4.0. Verbind elk toestel via **Koppelingen** met dezelfde Home Assistant. Geef elk toestel een eigen toegangstoken. Gebruik automatische tijd op beide apparaten.
+1. Installeer op je **Android-tablet én Android-gsm** versie 4.1. Verbind elk toestel via **Koppelingen** met dezelfde Home Assistant. Geef elk toestel een eigen toegangstoken. Gebruik automatische tijd op beide apparaten.
 2. Open in Home Assistant **Instellingen → Apparaten en diensten → Helpers → Helper aanmaken → Tekst**. Geef de helper de naam **Mijn Huis 3D Radio**, kies minstens **64** als maximumlengte en controleer de entiteits-ID `input_text.mijn_huis_3d_radio`. De app gebruikt precies deze naam. [Uitleg van Home Assistant](https://www.home-assistant.io/integrations/input_text/).
 3. Open op de tablet **Radio → Tablet bedienen → Op dit toestel ontvangen**. Wacht op **Ontvangst aan**. Zet het mediavolume zacht voor de eerste test. Je kunt terug naar het huis zolang de app zichtbaar blijft.
 4. Open op de gsm **Radio → Tablet bedienen**, kies bijvoorbeeld **MNM** in de keuzelijst en tik op **Speel op tablet**. Kies een andere zender om te wisselen. Tik op **Pauze** om te stoppen. De gewone zenderknoppen spelen op de gsm zelf.
@@ -203,6 +205,8 @@ Stel dat je eigen server op `https://192.168.1.50:8443` staat. Vul dan `192.168.
 Open **Mijn tools → IP & domotica**, kies **Wijzigen** bij je server en daarna **Bewaren** of **Verwijderen**. Bij verwijderen verdwijnt alleen de koppeling op dit toestel. Je bestanden blijven op de server. Herhaal de stappen op elk toestel waarop je de server wilt zien.
 
 ## Wat veranderde er?
+
+- **[4.1](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.1)** geeft je een eigen [privacyvenster](#privacy-en-voorwaarden), lokale suggesties en uitleg bij foutcodes. Na een mislukte opdracht bij lokale domotica blijven de namen zichtbaar en staat de stand op onbekend. Kies **Vernieuwen** voor je opnieuw schakelt. De bediening heeft duidelijkere namen voor schermlezers en behoudt de toetsenbordfocus bij verversen.
 
 - **[4.0](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.0)** voegt [Lokale domotica](#lokale-domotica) toe op Windows, Mac en Android. Verbind Qbus via de lokale MQTT-server, Niko I via de controller, Niko II via de Hobby API en IPBuilding via de IPBox. Bedien geschikte uitgangen en lees de stand terug. Op iPhone en iPad gebruik je de merkhandleiding voor Home Assistant.
 
@@ -317,6 +321,53 @@ Dit is een webapp in testfase. De onderstaande instructies voor de APK, Windows,
 4. Sla op en druk op de echte bel. Handmatig uitvoeren verstuurt geen melding. Bij ingeschakeld voorbeeld kun je [de melding ingedrukt houden voor livebeeld als de camera MJPEG ondersteunt](https://companion.home-assistant.io/docs/notifications/dynamic-content/). Controleer bij problemen ook Focus en de geluidsinstellingen.
 
 **Uitzetten** doe je in de webapp met **Bel uitzetten in deze app**. Schakel de aparte melding uit in Home Assistant bij **Automatiseringen**.
+
+## Privacy en voorwaarden
+
+Je vindt dit venster direct in **Mijn tools**. Gebruik **Mijn keuzes** om zelf te beslissen.
+
+1. Zet **Leer op dit toestel** aan als je sneller naar veelgebruikte tools wilt. Open bijvoorbeeld twee keer **Huiscontrole** via Mijn tools. Bij je volgende bezoek staat bovenaan een extra rij met maximaal drie suggesties. Je vastgezette favorieten blijven staan.
+2. Kies **Voorkeuren wissen** om opnieuw te beginnen. Schakel leren uit om de scores te wissen en het leren te stoppen. Je hoeft op geen enkel toestel deel te nemen.
+3. Bij een herkende fout zie je onder **Mijn keuzes** een uitleg en een voorstel. Wil je helpen, bekijk dan de getoonde regel met foutcodes. Vink voor die ene bijdrage het vakje aan en kies **E-mail opstellen**. Controleer je handtekening en beslis in je mailapp of je verzendt. Er gaan geen gebruiksscores mee.
+4. Via **Foutcodes wissen** wis je de tijdelijke log. Je kunt ook **Fout melden** gebruiken om apart hulp te vragen. Plaats geen foutlog op de openbare GitHub-pagina.
+
+PortalPC telt vrijwillig ingestuurde codes na controle per soort op. Vanaf vijf vermeldingen kan de bijbehorende uitleg bij de drie tips in een volgende uitgave komen. Dit gaat om meldingen, niet om unieke personen. De app installeert hierdoor zelf geen software en voert geen opdrachten uit op je apparaten.
+
+[Officiële bedrijfsgegevens bij de KBO](https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?nummer=0742839559) · [Contact met PortalPC](mailto:info@portalpc.be)
+
+## Privacy
+
+**Wie beheert de gegevens?** · Portal Pc (PortalPC Technieken), België · btw BE 0742.839.559 · info@portalpc.be. Bedrijfsgegevens en vestiging vind je in KBO Public Search via ondernemingsnummer 0742839559. Editie 4.1 · 22 december 2026.
+
+**Jouw woning** · Instellingen, koppelingen en metingen staan op je toestel, je eigen server of bij de diensten die je kiest. Wie toegang heeft tot hetzelfde gebruikersprofiel kan ook de lokale suggesties zien. Beveilig je toestellen. Je blijft zelf verantwoordelijk voor gepast gebruik van beelden en opnames.
+
+**Persoonlijke suggesties** · Alleen als je dit aanzet, bewaart de app op dit toestel een afnemende score per tool die je via Mijn tools opent. Geen tijdstippen, inhoud of bedieningsopdrachten. De scores verdwijnen bij uitschakelen, wissen of verwijderen van de appgegevens. De app stuurt de scores nergens naartoe.
+
+**Fout melden of helpen verbeteren** · De laatste acht foutcodes en hun tijdstip blijven in het geheugen tot je de pagina herlaadt, de log wist of de app afsluit. Via Fout melden kun je een voorbeeld met tijd, onderwerp, platform en versie sturen voor ondersteuning. Om te helpen verbeteren stuur je apart, per keer met je toestemming, alleen de getoonde codes met een vaste aanduiding. Er is geen automatische verzending.
+
+**Wat PortalPC ontvangt** · Je maildienst en die van PortalPC verwerken e-mail. PortalPC ziet ook de afzender en eventuele handtekening. Een mail is dus niet anoniem. Controleer je concept en verwijder extra tekst. Deel geen beelden, adressen, sleutels of wachtwoorden. PortalPC behandelt een hulpvraag om je te antwoorden en gebruikt alleen apart aangeboden verbetercodes om hulp te rangschikken.
+
+**Bewaren en intrekken** · PortalPC verwijdert verbetermails na verwerking en supportmails na afhandeling, behoudens wettelijke bewaarplichten. De verbeterlijst bevat enkel totalen per vaste code zonder koppeling aan afzenders. Deze totalen blijven bruikbaar voor volgende versies. Je kunt toestemming op elk moment intrekken via info@portalpc.be. Dit verandert eerdere rechtmatige verwerking niet. Uit samengevoegde totalen kan PortalPC jouw bijdrage niet afzonderen.
+
+**Je rechten** · Vraag via info@portalpc.be om inzage, correctie, verwijdering, beperking, bezwaar of overdracht waar van toepassing. Je kunt een klacht indienen bij de Belgische Gegevensbeschermingsautoriteit via gegevensbeschermingsautoriteit.be. Je kunt alle gewone functies blijven gebruiken zonder aan verbetering mee te doen.
+
+**Externe diensten** · De webapp en updatecontrole maken verbinding met GitHub. Je gekozen radio, weer, spraak, clouddiensten en apparaatkoppelingen kunnen eigen gegevens verwerken, zoals je netwerkadres. Raadpleeg de uitleg van de betreffende dienst voor ontvangers, eventuele doorgifte buiten de EER en bewaartermijnen. Plaats geen privégegevens in openbare GitHub-meldingen.
+
+## Algemene voorwaarden
+
+**Aanbieder en gebruik** · Portal Pc (PortalPC Technieken) · btw BE 0742.839.559 · België · info@portalpc.be. Editie 4.1 van 22 december 2026. Je mag Mijn Huis 3D voor eigen gebruik installeren en gebruiken op toestellen en installaties waarvoor je toestemming hebt. Delen van foutcodes en persoonlijke suggesties zijn vrijwillig.
+
+**Veilig bedienen** · Test elke koppeling en elk schema eerst onder toezicht. Controleer de werkelijke stand op het toestel. Verouderde metingen, onderbroken verbindingen en wijzigingen bij leveranciers kunnen de werking beïnvloeden. Zorg dat je installatie ook handmatig en veilig te bedienen blijft.
+
+**Camera’s en veiligheid** · Respecteer privacy, informeer betrokkenen waar nodig en beperk opnames en toegang. Gebruik de app alleen als extra hulpmiddel naast de vereiste rookmelders, beveiliging en veiligheidsvoorzieningen. Beeldanalyse en meldingen kunnen iets missen of een vals alarm geven.
+
+**Updates en rechten** · Bewaar een eigen back-up voor een update. Download officiële versies bij PortalPC op GitHub. De makers behouden hun rechten. Licenties van meegeleverde onderdelen en wettelijke rechten blijven gelden. Je mag een aangepaste uitgave niet als een officiële versie van PortalPC presenteren.
+
+**Problemen en aansprakelijkheid** · Meld fouten via info@portalpc.be en geef alleen noodzakelijke informatie. Voor zover wettelijk toegestaan is PortalPC niet verantwoordelijk voor schade die uitsluitend voortkomt uit onbevoegd gebruik, externe storingen of een foutieve installatie door de gebruiker. Dwingende aansprakelijkheid, garanties en consumentenrechten blijven onverkort gelden.
+
+**Wijzigingen** · Bij een nieuwe versie beschrijft PortalPC belangrijke wijzigingen in de handleiding. Een nieuw gebruik van vrijwillig gedeelde gegevens vereist een aparte keuze. Deze tekst verleent op zichzelf geen toestemming om gegevens te delen.
+
+[Belgische Gegevensbeschermingsautoriteit](https://www.gegevensbeschermingsautoriteit.be/burger) · [Toestemming en intrekken](https://www.gegevensbeschermingsautoriteit.be/professioneel/avg/rechtsgronden/toestemming) · [Consumentenrechten](https://economie.fgov.be/nl/themas/verkoop/contracten/onrechtmatige-bedingen)
 
 ## Fout melden
 
@@ -484,13 +535,13 @@ Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bi
 
 | Bestand | SHA-256 |
 | --- | --- |
-| Windows-installer | `2ceb1a156c0f3bf5015c50377a9b8e10abe41517afe56b46299f1dca8e647913` |
-| APK | `23b61e9f8c54b0c3b8ba0bc293026a702a253f27b4bd7dd1234fef50a96a601d` |
-| Windows-zip | `0c4ea085045cff11e44175b04b0270619388d716eceea4ffb55ea809c73fa5fd` |
-| Mac-zip | `ea0bd01a1c449efb9faee2ec27f1e8c00b91615106806b7198170d984d4d4a11` |
+| Windows-installer | `aefd243be8f9a4f1420c93828a9a805a44a9f0ffe4663c12c8e611a5be71bfac` |
+| APK | `98c53ea44cb57df58ec28f91af9218314222beab85ec8b46036f24156904b290` |
+| Windows-zip | `286e4b96823c5c7fdecdf558c5b11adc95203bea8ad99404ff19a509f4a666f0` |
+| Mac-zip | `969bad18d256863a9a22b855c870966e35e72270a7938fc60cdafbd804582342` |
 
-Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-4.0-macOS-universal.zip`.
+Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-4.1-macOS-universal.zip`.
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-4.0*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-4.1*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
