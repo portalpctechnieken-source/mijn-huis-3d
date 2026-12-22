@@ -242,3 +242,5 @@ section.ppAudio32 :is(button,a,summary):focus-visible{outline:3px solid #99e4ff;
 #connect32 button.route37 strong{color:#92f6d2;font-size:16px}
 #connect32 button.route37 span{margin-top:4px;line-height:1.45;color:#d4e4ee;font-size:14px;font-weight:400}
 #connect32 button.route37+h3{margin-top:19px}
+
+.c32launch button.l40launch,#tool31 .c32launch button.l40launch{color:#d7fffa;background:linear-gradient(115deg,#124448,#143c53);border-color:#53b6a7}

@@ -70,7 +70,7 @@ const data=[
 const lookup=k=>data.find(x=>x[0]===k);
 let pins=read('pins',[]);pins=Array.isArray(pins)?[...new Set(pins.filter(k=>lookup(k)))]:[];
 const box=document.createElement('dialog');box.id='tool31';box.setAttribute('aria-labelledby','toolTitle31');
-box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 3.5</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
+box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 4.0</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
 document.body.append(box);
 const bar=document.createElement('div');bar.id='port31';if(apple)start.after(bar);else{
  start.append(bar);
@@ -235,7 +235,7 @@ function open(k){
  if(k==='check')return check();
  if(k==='budget'&&!apple)return budget();
  if(apple&&k==='updates'){
-  detail(k);area.append(line('p','Webapp 3.5 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
+  detail(k);area.append(line('p','Webapp 4.0 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
  }
  const appleViews={p1:'energy',tariffs:'energy',budget:'energy',alert:'energy',lights:'devices',heat:'devices',agenda:'more',shop:'more',cam:'cameras',bell:'cameras'};
  if(apple&&appleViews[k]){
@@ -679,7 +679,7 @@ function base(type,label){
   box=make('dialog');box.id='connect32';box.setAttribute('aria-labelledby','c32title');
   const top=make('div',null,'c32top'),h=make('div');
   title=make('h2');title.id='c32title';
-  h.append(make('small','MIJN HUIS 3D   /   3.5'),title);
+  h.append(make('small','MIJN HUIS 3D   /   4.0'),title);
   const close=button('Sluiten',()=>box.close());close.id='c32close';top.append(h,close);
   body=make('div',null,'c32body');msg=make('p',null,'c32status');msg.setAttribute('role','status');
   box.append(top,body,msg);document.body.append(box);
@@ -909,6 +909,16 @@ function directButton37(){
  b.append(make('strong','＋ Toestel toevoegen'),make('span','Zonder Google'));
  return b
 }
+function local40(){
+ base('domotica','Lokale domotica');
+ body.append(make('p','Op iPhone en iPad loopt de bediening via je eigen Home Assistant. Koppel de installatie daar op je lokale netwerk. Open daarna Koppelingen in deze webapp en kies je lampen en schakelaars.'));
+ for(const k of ['qbus','niko','niko2','ipb']){
+  const [name,hint]=kinds[k];
+  body.append(make('h3',name),make('p',hint));
+ }
+ body.append(button('Koppelingen openen',ha,'c32primary'),button('IP-adres bewaren',()=>edit(-1,'niko')));
+}
+
 function direct37(){
  base('direct','Toestel toevoegen');
  body.append(make('p','Je hebt geen Google-account of Google Home nodig. Kies een verbinding voor je eigen woning.'));
@@ -938,6 +948,7 @@ function direct37(){
   option('Lampen en verwarming','Bekijk en bedien je gekoppelde apparaten.',()=>show('devices'));
   option('P1-meter','Kies de meetgegevens uit Home Assistant.',()=>show('energy'));
  }
+ option('Lokale domotica','Qbus, Niko Home Control en IPBuilding via Home Assistant.',local40);
  option('IP & domotica','Bewaar een serveradres of verbind een apparaat met een beschikbare bron.',list)
 }
 function list(){
@@ -945,7 +956,7 @@ function list(){
  if(!local())body.append(directButton37());
  const choices=make('div',null,'c32row');
  choices.append(button('+ Server of NAS',()=>edit(-1,'server'),'c32primary'));
- choices.append(button('+ Camera met IP',()=>edit(-1,'camera'),'c32primary'),button('+ Domotica',()=>edit(-1,'niko')),button('+ Tv of audio',()=>edit(-1,'tv')),button('Bluetooth',audio),button('Persoonsmelding',away),button('Cameraschema’s',schedule41));
+ choices.append(button('+ Camera met IP',()=>edit(-1,'camera'),'c32primary'),button('+ Domotica',local40),button('+ Tv of audio',()=>edit(-1,'tv')),button('Bluetooth',audio),button('Persoonsmelding',away),button('Cameraschema’s',schedule41));
  body.append(choices);
  if(local())body.append(button('Zoek tv’s en speakers via Cast',()=>navigate(()=>local().cast())));
  else body.append(button('Home Assistant openen',ha));
@@ -1152,7 +1163,7 @@ window.addEventListener('huis:server-add33',()=>{if(!box?.open)edit(-1,'server')
 window.renderConnections32=area=>{
  const line=make('div',null,'c32launch');
  if(!local())line.append(directButton37());
- line.append(button('IP & domotica',list),button('Tv & audio',()=>edit(-1,'tv')),button('Muziek & Bluetooth',audio),button('Persoonsmelding',away),button('Cameraschema’s',schedule41));
+ line.append(button('Lokale domotica',local40,'l40launch'),button('IP & domotica',list),button('Tv & audio',()=>edit(-1,'tv')),button('Muziek & Bluetooth',audio),button('Persoonsmelding',away),button('Cameraschema’s',schedule41));
  area.querySelector('.tSearch').after(line)
 };
 window.cameraAddress32=anchor=>{
