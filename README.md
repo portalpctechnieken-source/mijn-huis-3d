@@ -4,39 +4,116 @@
 
 **Eén plek voor je huis.** Zet je camera, verbruik, radio en boodschappen naast elkaar. Kies zelf wat je wilt zien via [Mijn tools](#je-eigen-beginscherm-in-drie-stappen). Via je eigen Home Assistant kun je ook camera’s, een deurbel en verwarming toevoegen en opdrachten naar Google Home sturen. Je begint met een lege woning. Google Home en een P1-meter zijn optioneel.
 
+Met **[Lokale domotica](#lokale-domotica)** bedien je in versie 4.0 ondersteunde lampen, dimmers en schakelaars van Qbus, Niko Home Control en IPBuilding. Op Windows, Mac en Android koppel je de installatie rechtstreeks via je thuisnetwerk. Op iPhone en iPad gebruik je je eigen Home Assistant.
+
 **Gebouwd door PortalPC** · Meer informatie via [info@portalpc.be](mailto:info@portalpc.be)
 
 [Zonder Google beginnen](#toestellen-toevoegen-zonder-google) · [Server toevoegen](#je-eigen-server-of-nas-toevoegen) · [Wat is nieuw?](#wat-veranderde-er) · [Bijwerken](#bijwerken-vanaf-een-eerdere-versie) · [Fout melden](#fout-melden)
 
-## Download versie 3.5
+## Download versie 4.0
 
 | Toestel | Download of webapp | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.5/MijnHuis3D-Eigen-Woning-3.5.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.5/MijnHuis3D-Eigen-Woning-3.5-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
-| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.5/MijnHuis3D-Eigen-Woning-3.5-Windows-x64.zip)** | Windows x64 met een moderne browser |
-| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v3.5/MijnHuis3D-Eigen-Woning-3.5-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.0/MijnHuis3D-Eigen-Woning-4.0.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.0/MijnHuis3D-Eigen-Woning-4.0-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
+| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.0/MijnHuis3D-Eigen-Woning-4.0-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.0/MijnHuis3D-Eigen-Woning-4.0-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
 | iPhone en iPad · webapp | **[Open in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/)** | Recente Safari · [Zet op beginscherm](#iphone-en-ipad) |
 
 Je begint met een lege woning. Kies je eigen apparaten via **Mijn tools**. Gebruik voor gedeelde bediening op meerdere toestellen je eigen Home Assistant.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.5) vind je dezelfde downloads. De automatisch gemaakte bestanden **Source code** van GitHub bevatten alleen de handleiding.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.0) vind je dezelfde downloads. Kies het installatiebestand voor jouw toestel. De automatisch gemaakte bestanden **Source code** van GitHub bevatten geen installeerbare app.
 
-## Nieuw in 3.5
+## Snel aan de slag
 
 | Ik wil… | Waar begin ik? | Wat heb ik nodig? |
 | --- | --- | --- |
-| [Radio bedienen vanaf mijn gsm](#radio-op-de-tablet-bedienen) | Radio → Tablet bedienen | Twee Android-toestellen met 3.5 en dezelfde Home Assistant |
+| [Een installatie lokaal bedienen](#lokale-domotica) | Mijn tools → Lokale domotica | Het lokale adres en de juiste gegevens voor je merk |
+| [Radio bedienen vanaf mijn gsm](#radio-op-de-tablet-bedienen) | Radio → Tablet bedienen | Twee Android-toestellen met 4.0 en dezelfde Home Assistant |
 | [Buitenshuis mijn huis bedienen](#buitenshuis-verbinden) | Koppelingen → Verbinding | Een eigen, bereikbaar Home Assistant-adres met HTTPS |
 | [Een nachtschema maken](#cameraschemas-instellen) | Mijn tools → Cameraschema’s | Een camera en geschikte sensoren in Home Assistant |
 
 Je kiest op elk toestel je eigen woning. De indeling en opgeslagen voorstellen blijven op dat toestel. Wil je dezelfde apparaten zien op je gsm en tablet? Koppel beide aan dezelfde Home Assistant en kies op elk toestel de apparaten. Gebruik een eigen account per gebruiker. De app bevat geen gedeelde woning of vooraf ingestelde inloggegevens.
 
+## Lokale domotica
+
+Op **Windows, Mac en Android** kun je in versie 4.0 rechtstreeks lampen, dimmers en schakelaars bedienen. De bestaande controller en zijn programmering blijven in gebruik. Voor deze route heb je geen Google-account of Home Assistant nodig. Op **iPhone en iPad** gebruik je [je eigen Home Assistant](#domotica-via-home-assistant).
+
+### Welk adres vul ik in?
+
+Gebruik het lokale IPv4-adres uit de configuratie van je installatie of uit de apparatenlijst van je router. De adressen hieronder zijn fictieve voorbeelden. Vul het adres zonder `http://` of poortnummer in. Bij Qbus kies je de poort apart. De andere merken gebruiken de vaste poort in de tabel.
+
+| Merk | Lokaal IP-adres van | Voorbeeld | Standaardpoort |
+| --- | --- | --- | --- |
+| Qbus | De MQTT-server waarmee de Qbus MQTT Gateway verbonden is | `192.168.10.20` | `1883` of met TLS meestal `8883` |
+| Niko Home Control I | De controller of IP-interface van generatie I | `192.168.10.21` | `8000` |
+| Niko Home Control II | De connected controller II of draadloze slimme hub met Hobby API | `192.168.10.22` | `8884` met TLS |
+| IPBuilding | De IPBox met actieve lokale REST-interface | `192.168.10.23` | `30200` |
+
+### Installatie toevoegen
+
+1. Verbind je telefoon, tablet of computer met het vertrouwde thuisnetwerk van de installatie. Controleer het merk en de generatie op de controller.
+2. Open **Mijn tools → Lokale domotica → Installatie toevoegen** en kies het merk. Vul bij **Naam** bijvoorbeeld *Beneden* in en bij **Lokaal IP-adres** het adres uit je eigen installatie.
+3. Volg de aanwijzingen voor je merk hieronder. Gebruik bij TLS eerst **Certificaat ophalen** en [controleer de vingerafdruk](#certificaat-controleren).
+4. Kies **Verbinden en opslaan**. Open de installatie in **Lokale domotica** en kies **Vernieuwen** om de standen op te vragen.
+5. Kies één herkenbare lamp. Controleer welk toestel de uitgang werkelijk bedient, zeker bij programmeerbare schakelacties. Kies **Aan**, controleer de lamp en de teruggelezen stand, en zet ze daarna weer in de oorspronkelijke stand. Bij geschikte dimmers versleep je de schuifregelaar en kies je **Dimmen**.
+
+**Een voorbeeld met IPBuilding** · Stel dat je IPBox op `192.168.10.23` staat. Kies **IPBuilding**, vul *Gelijkvloers* en `192.168.10.23` in, controleer poort `30200` en kies **Verbinden en opslaan**. Controleer met **Vernieuwen** of de stand van een lamp verandert als je de wandschakelaar gebruikt. Test pas daarna **Aan** en **Uit** in de app.
+
+### Wat heb je per merk nodig?
+
+**Qbus** · De CTD-controller spreekt zelf geen MQTT. Laat de [Qbus MQTT Gateway](https://github.com/Qbus-iot/qbus-mqttgw) op Linux of in Docker draaien, op hetzelfde subnet als de CTD. Verbind de gateway met je eigen MQTT-server, ook wel broker genoemd. Beide moeten blijven draaien. Gebruik de standaard MQTT-onderwerpen onder `cloudapp/QBUSMQTTGW/`. De [Qbus-documentatie bij Home Assistant](https://www.home-assistant.io/integrations/qbus/) noemt de reeksen CTD01E tot CTD03E en CTD10 tot CTDMax.
+
+- Vul bij **Lokaal IP-adres van de MQTT-server** het adres van je broker in. Als de gateway meerdere controllers doorgeeft, kun je bij **CTD-filter** het IP-adres, de ID of het serienummer van één CTD invullen.
+- Vul de MQTT-gebruikersnaam en het wachtwoord in als je server daarom vraagt. Gebruik een account met alleen de nodige rechten. Gebruik bij voorkeur TLS, zeker als je aanmeldgegevens invult. De standaardpoort `1883` is onversleuteld. Gebruik die alleen op een afgeschermd, vertrouwd netwerk. Voor TLS moet je server zelf een beveiligde verbinding aanbieden, meestal op `8883`.
+
+**Niko Home Control I** · Zorg dat de gewenste aan/uit-acties en dimmers in de controller voor bediening via de smartphone zijn ingesteld. Controleer wat elke actie doet. Dezelfde soort actie kan in verschillende woningen iets anders aansturen. Gebruik de [uitleg voor generatie I](https://www.openhab.org/addons/bindings/nikohomecontrol/) om de juiste interface te herkennen.
+
+**Niko Home Control II** · Activeer voor je eigen woning de [Hobby API](https://guide.niko.eu/nl/connhc2/lv/hobby-api). Vraag via de programmeersoftware bij **Dashboard → Geconnecteerde services beheren** een persoonlijk toegangstoken aan. Vul het in op je eigen toestel en vernieuw het jaarlijks volgens de [instructies van Niko](https://guide.niko.eu/nl/smnhc2/lv/hobby-api). De bediening verloopt lokaal via MQTT met TLS. Niko vermeldt een actieve internetverbinding als vereiste. Volledige werking zonder internet is dus niet gegarandeerd. Deze koppeling geeft geen professionele licentie. Voor beroepsmatig gebruik heeft Niko een afzonderlijke [systeemintegrator-API](https://guide.niko.eu/nl/connhc2/lv/systeemintegrator-api).
+
+**IPBuilding** · Controleer eerst of je installatie een [IPBox met de lokale REST-interface](https://github.com/markminnoye/HA-IPBuilding) heeft. Versie 4.0 ondersteunt herkenbare lampen, stopcontacten en dimmers. De aparte [IPBuilding Gateway](https://github.com/markminnoye/IPBuilding-Gateway) op poort `8080` gebruikt een andere interface. Laat bij een nieuw model de compatibiliteit met de IPBox-interface bevestigen.
+
+### Certificaat controleren
+
+TLS versleutelt de verbinding. Bij Niko II en bij Qbus met TLS controleer je ook aan welk toestel je je gegevens geeft.
+
+1. Kies **Certificaat ophalen**.
+2. Vraag je installateur via een onafhankelijk kanaal om de SHA-256-vingerafdruk van het certificaat op de controller of MQTT-server. Je kunt deze ook via de vertrouwde beheeromgeving van je eigen server opzoeken.
+3. Vergelijk de **volledige** vingerafdruk. Bevestig het vinkje alleen bij een exacte overeenkomst. Kun je de waarde niet controleren of wijkt ze af? Stop en laat eerst adres, poort en certificaat nakijken.
+4. Ook na een certificaatwissel moet je de nieuwe vingerafdruk apart controleren.
+
+### Wat als iets ontbreekt?
+
+| Wat zie je? | Wat kun je doen? |
+| --- | --- |
+| Geen verbinding | Controleer wifi, adres, poort en gekozen generatie. Een gastnetwerk kan verbindingen tussen apparaten blokkeren. |
+| Qbus geeft geen apparaten door | Controleer of de gateway de CTD ziet en met dezelfde MQTT-server is verbonden. Probeer zonder controllerfilter en controleer de leesrechten. |
+| Niko II weigert de aanmelding | Controleer of de Hobby API actief is en of je token nog geldig is. |
+| Alleen een naam of geen bedieningsknop | Gebruik **Lokale domotica** voor directe bediening. Bij een onbekende stand, beperkte rechten of een niet-ondersteund type kan bediening ontbreken. |
+| Een opdracht is niet bevestigd | Controleer de fysieke lamp en kies **Vernieuwen** voordat je opnieuw schakelt. Controleer of de app **Stand bevestigd door de installatie** meldt. Een verzonden opdracht bewijst nog niet dat het toestel reageerde. |
+
+**Je gegevens en je netwerk** · Stel de rechtstreekse koppeling op elk toestel afzonderlijk in. **Verwijderen** haalt de koppeling van dat toestel. De programmering van de controller blijft behouden. De app bewaart de aanmeldgegevens lokaal met Windows-gegevensbeveiliging, de macOS-sleutelhanger of Android Keystore. Bescherm de toegang tot je telefoon of computer. Niko I en de IPBox werken via onversleuteld lokaal verkeer. Houd de installatie op een afgeschermd netwerk en zet geen poorten naar internet open. Deel geen wachtwoorden, tokens, serienummers of schermafbeeldingen met aanmeldgegevens.
+
+**Getest met simulaties** · We hebben de koppelingen met gesimuleerde controllers gecontroleerd. De werking op jouw hardware hangt af van firmware en configuratie. De Mac-download is een testversie die nog niet op een echte Mac is uitgevoerd.
+
+### Domotica via Home Assistant
+
+Gebruik deze route op iPhone en iPad of als je de installatie al via Home Assistant bedient. Voeg je merk eerst toe in je eigen Home Assistant. Controleer daar of je de lamp kunt bedienen en de stand kunt teruglezen.
+
+| Merk | Koppeling in Home Assistant |
+| --- | --- |
+| Qbus | Verbind [MQTT](https://www.home-assistant.io/integrations/mqtt/) met dezelfde server als de gateway en voeg [Qbus](https://www.home-assistant.io/integrations/qbus/) toe. |
+| Niko Home Control I | Gebruik de [integratie voor generatie I](https://www.home-assistant.io/integrations/niko_home_control/). |
+| Niko Home Control II | Gebruik een passende koppeling met de Hobby API, bijvoorbeeld de [community-integratie voor generatie II](https://github.com/joleys/niko-home-control-II). |
+| IPBuilding | Voor een IPBox bestaat de [community-integratie HA-IPBuilding](https://github.com/markminnoye/HA-IPBuilding). |
+
+Open op [iPhone of iPad](#iphone-en-ipad) de webapp en kies **Mijn tools → Lokale domotica → Koppelingen openen**. Meld je via HTTPS aan bij je eigen Home Assistant. Met **IP-adres bewaren** maak je alleen een lokale vermelding. Gebruik **Apparaten** voor de beschikbare lampen en schakelaars. Op Android, Windows en Mac vind je de selectie via **Koppelingen → Apparaten kiezen**. Deze route vereist een bereikbare Home Assistant.
+
 ## Radio op de tablet bedienen
 
 Je gsm kiest de zender. De tablet speelt de radiostream zelf af. De app stuurt hiervoor de zenderkeuze of pauze en een tijdstip naar je eigen Home Assistant. Die kan de geschiedenis van de helper bewaren. Geluid van andere apps op je gsm valt hierbuiten.
 
-1. Installeer op je **Android-tablet én Android-gsm** versie 3.5. Verbind elk toestel via **Koppelingen** met dezelfde Home Assistant. Geef elk toestel een eigen toegangstoken. Gebruik automatische tijd op beide apparaten.
+1. Installeer op je **Android-tablet én Android-gsm** versie 4.0. Verbind elk toestel via **Koppelingen** met dezelfde Home Assistant. Geef elk toestel een eigen toegangstoken. Gebruik automatische tijd op beide apparaten.
 2. Open in Home Assistant **Instellingen → Apparaten en diensten → Helpers → Helper aanmaken → Tekst**. Geef de helper de naam **Mijn Huis 3D Radio**, kies minstens **64** als maximumlengte en controleer de entiteits-ID `input_text.mijn_huis_3d_radio`. De app gebruikt precies deze naam. [Uitleg van Home Assistant](https://www.home-assistant.io/integrations/input_text/).
 3. Open op de tablet **Radio → Tablet bedienen → Op dit toestel ontvangen**. Wacht op **Ontvangst aan**. Zet het mediavolume zacht voor de eerste test. Je kunt terug naar het huis zolang de app zichtbaar blijft.
 4. Open op de gsm **Radio → Tablet bedienen**, kies bijvoorbeeld **MNM** in de keuzelijst en tik op **Speel op tablet**. Kies een andere zender om te wisselen. Tik op **Pauze** om te stoppen. De gewone zenderknoppen spelen op de gsm zelf.
@@ -82,6 +159,7 @@ Kies **Mijn tools → ＋ Toestel toevoegen**. Dit kan ook via **IP & domotica**
 
 | Toestel | Android | Windows en Mac | iPhone en iPad |
 | --- | --- | --- | --- |
+| [Qbus, Niko Home Control I en II, IPBuilding IPBox](#lokale-domotica) | Lokaal met de juiste controller of gateway | Lokaal met de juiste controller of gateway | Via Home Assistant |
 | Philips Hue, Shelly Gen2+ en HomeWizard P1 | Rechtstreeks op je thuisnetwerk | Rechtstreeks op je thuisnetwerk | Via je eigen Home Assistant |
 | Tuya / Smart Life | Via Home Assistant | Lokaal voor ondersteunde modellen of via Home Assistant | Via Home Assistant |
 | Camera, deurbel en thermostaat | Via Home Assistant | Via Home Assistant | Via Home Assistant met HTTPS |
@@ -126,6 +204,8 @@ Open **Mijn tools → IP & domotica**, kies **Wijzigen** bij je server en daarna
 
 ## Wat veranderde er?
 
+- **[4.0](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.0)** voegt [Lokale domotica](#lokale-domotica) toe op Windows, Mac en Android. Verbind Qbus via de lokale MQTT-server, Niko I via de controller, Niko II via de Hobby API en IPBuilding via de IPBox. Bedien geschikte uitgangen en lees de stand terug. Op iPhone en iPad gebruik je de merkhandleiding voor Home Assistant.
+
 - **[3.5](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.5)** voegt **Cameraschema’s** toe voor beweging, persoonsmeldingen en opnamevoorstellen in Home Assistant. Op Android kun je via je eigen Home Assistant een zender op de tablet starten of pauzeren en een tweede HTTPS-adres voor buitenshuis instellen. De bediening op afstand staat standaard uit.
 
 - **[3.4](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v3.4)** brengt **Toestel toevoegen** naar Mijn tools. Je ziet meteen welke merken je lokaal kunt koppelen en wanneer je Home Assistant nodig hebt. Een al gekoppelde camera kun je kiezen zonder het adres opnieuw in te vullen. De app toont een opgeslagen Hue Bridge meteen, respecteert een gewiste statusbron en laat je opnieuw bewaren na een opslagfout.
@@ -141,12 +221,14 @@ Tijdens het luisteren houdt de **minispeler** de zender in beeld. Je kunt je hui
 
 ### Niko II en Qbus
 
+Voor een rechtstreekse koppeling gebruik je [Lokale domotica](#lokale-domotica). De stappen hieronder beschrijven de bestaande **Home Assistant-route** voor wie die verkiest.
+
 - Voor **Niko Home Control II** activeer je de [Hobby API bij Niko](https://guide.niko.eu/nl/connhc2/lv/hobby-api). Gebruik bijvoorbeeld de [Home Assistant-integratie voor generatie II](https://github.com/joleys/niko-home-control-II). Vul je persoonlijke toegang uitsluitend in bij die integratie. Selecteer in Mijn tools → IP & domotica het type Niko Home Control II en koppel je apparaten aan de ingelezen bronnen. De knop voor generatie I werkt alleen bij een controller van generatie I.
 - Voor een **Qbus CTD** gebruik je de [lokale Qbus MQTT-gateway](https://github.com/Qbus-iot/qbus-mqttgw) op een geschikte Linux-host, met een eigen MQTT-server. Koppel die server in Home Assistant via MQTT en voeg [Qbus](https://www.home-assistant.io/integrations/qbus/) toe. Kies daarna per lamp of schakelaar Qbus en de juiste bron. Het adres van de controller alleen volstaat hiervoor niet.
 
-Kies **Mijn tools → IP & domotica → Domotica**, vul het adres van je eigen controller in en kies **Verbinden via IP**. Controleer het adres voordat je de installatie in Home Assistant bevestigt. Dit werkt voor Niko Home Control I op poort 8000 en voor IPBuilding met de al geïnstalleerde community-integratie op poort 30200. Home Assistant controleert je rechten en de controller. Kies daarna je apparaten bij Koppelingen. Met **Bewaren** bewaar je alleen een lokale vermelding.
+Op Windows, Mac en Android kun je voor deze Home Assistant-route ook **Mijn tools → IP & domotica → Domotica** kiezen. Vul het adres van je eigen controller in en kies **Verbinden via IP**. Controleer het adres voordat je de installatie in Home Assistant bevestigt. Dit werkt voor Niko Home Control I op poort 8000 en voor IPBuilding met de al geïnstalleerde community-integratie op poort 30200. Home Assistant controleert je rechten en de controller. Kies daarna je apparaten bij Koppelingen. Met **Bewaren** bewaar je alleen een lokale vermelding.
 
-In **Mijn tools** staan vier extra knoppen. De bestaande favorieten blijven op je toestel.
+In **Mijn tools** vind je ook deze mogelijkheden. De bestaande favorieten blijven op je toestel.
 
 - **IP & domotica** bewaart een naam, een lokaal IPv4-adres en eventueel een poort. Kies bij een IP-camera het juiste protocol. Kopieer de host voor [ONVIF](https://www.home-assistant.io/integrations/onvif/) of de streambron voor [Generic Camera](https://www.home-assistant.io/integrations/generic/). Vul wachtwoorden alleen in bij Home Assistant. Controleer het beeld daar, kies de camera onder Camera’s en wijs de videobron toe via **Wijzigen**. Een opgeslagen adres is nog geen liveverbinding. De kijker probeert een onderbroken stream opnieuw te openen. Een bewust gestopte camera blijft dicht.
 - Voor [Niko Home Control I](https://www.home-assistant.io/integrations/niko_home_control/) gebruik je de Home Assistant-integratie. Voor [Niko II](https://guide.niko.eu/nl/connhc2/lv/hobby-api) heb je een passende koppeling met de Hobby API nodig. [IPBuilding](https://github.com/markminnoye/HA-IPBuilding) werkt via een aparte community-integratie voor de IPBox. [Qbus](https://www.home-assistant.io/integrations/qbus/) gebruikt een MQTT-gateway. Kies zelf een beschikbare bron per apparaat. Deze hulpmiddelen installeren geen integraties op je controller.
@@ -196,6 +278,8 @@ Op Windows, Mac en Android kun je maximaal vier beelden per pagina combineren. B
 **Mijn signalen** kan op Windows, Mac en Android een melding geven als de P1-meting langere tijd wegvalt of de actuele afname je gekozen grens bereikt. Kies zelf of nieuwe waarschuwingen voorgelezen worden. Laat het dashboard open. De actuele afname verschilt van het kwartiergemiddelde.
 
 ## iPhone en iPad
+
+Voor Qbus, Niko Home Control en IPBuilding volg je de [merkhandleiding via Home Assistant](#domotica-via-home-assistant). De webapp bedient die installaties via je eigen Home Assistant.
 
 [Open Mijn Huis 3D in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/) of scan de QR-code met de camera van je iPhone of iPad.
 
@@ -377,13 +461,17 @@ Wanneer je een radiozender afspeelt of een externe speler opent, maakt je appara
 
 De woning, foto, agenda en metingen blijven op je eigen toestel. Voor de optionele weersverwachting worden de ingevoerde coördinaten naar Open-Meteo gestuurd. Bij inspreken kan Android of je browser een online spraakdienst gebruiken.
 
-Het toegangstoken wordt versleuteld bewaard op dit toestel. Het geeft de rechten van de Home Assistant-gebruiker. De selectie in het dashboard bepaalt alleen wat getoond wordt. Maak per toestel een eigen token. Bij **Koppelingen → Verbinding → Loskoppelen** verwijder je de koppeling. Trek het token daarna in via je profiel in Home Assistant.
+Op Android, Windows en Mac wordt het Home Assistant-token versleuteld bewaard op dit toestel. Het geeft de rechten van de Home Assistant-gebruiker. De selectie in het dashboard bepaalt alleen wat getoond wordt. Maak per toestel een eigen token. Bij **Koppelingen → Verbinding → Loskoppelen** verwijder je de koppeling. Trek het token daarna in via je profiel in Home Assistant.
 
 Bij controle op updates vraagt de app openbare versiegegevens op bij GitHub. GitHub ziet het IP-adres van de verbinding. De app stuurt je apparatenlijst, beelden en token niet mee.
 
 Deel deze downloadpagina als iemand anders ook wil beginnen. Houd je eigen profielmap, apparaatsleutels en exports privé.
 
 ## Meegeleverde software
+
+De Windows- en Mac-versies gebruiken ook [Eclipse Paho MQTT voor Python](https://github.com/eclipse-paho/paho.mqtt.python) voor de lokale MQTT-verbinding. De bijbehorende licentie is meegeleverd.
+
+Voor MQTT op Windows en Mac gebruikt de app [Eclipse Paho MQTT Python](https://github.com/eclipse-paho/paho.mqtt.python).
 
 De speler gebruikt [hls.js 1.7.5](https://github.com/video-dev/hls.js). De Android-app bevat ook [Java-WebSocket](https://github.com/TooTallNate/Java-WebSocket) en [SLF4J](https://www.slf4j.org/). De bijbehorende licenties zijn in de APK opgenomen.
 
@@ -396,13 +484,13 @@ Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bi
 
 | Bestand | SHA-256 |
 | --- | --- |
-| Windows-installer | `177c16ee5ae585402a7445fed32ea3af7e6cbb972743924673c7d6a039da0b0e` |
-| APK | `46cb03ee6e35477886d08e033658a76dc8fb0d7c4b8a7c2ef4e8dea28f1af6c7` |
-| Windows-zip | `3320c5d410e0cd4bfb5ae5e0d7a9d4b0b5b5c6efbfa917d278021cbf36951464` |
-| Mac-zip | `27f837c5404c721a0873a0d11305cbd1c46892064c8f6d1920aebb45695c6f85` |
+| Windows-installer | `2ceb1a156c0f3bf5015c50377a9b8e10abe41517afe56b46299f1dca8e647913` |
+| APK | `23b61e9f8c54b0c3b8ba0bc293026a702a253f27b4bd7dd1234fef50a96a601d` |
+| Windows-zip | `0c4ea085045cff11e44175b04b0270619388d716eceea4ffb55ea809c73fa5fd` |
+| Mac-zip | `ea0bd01a1c449efb9faee2ec27f1e8c00b91615106806b7198170d984d4d4a11` |
 
-Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-3.5-macOS-universal.zip`.
+Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-4.0-macOS-universal.zip`.
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-3.5*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-4.0*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
