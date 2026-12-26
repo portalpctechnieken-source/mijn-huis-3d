@@ -310,3 +310,49 @@ html.kerst75 body #scene #photoStage,html.kerst75 body #hero {
   outline:1px solid #c8a667;outline-offset:-1px
 }
 html.kerst75 body #photoStage .day-badge{z-index:2}
+
+/* begin hub50 */
+#port31 #hubStart50{display:flex;flex:none;gap:8px;align-items:center;font-weight:650;color:#d4fcfc;border:1px solid #388887;background:linear-gradient(120deg,#15505a,#14334f);padding-inline:13px}
+#port31 #hubStart50 svg{width:19px;color:#88f5db}
+#tool31 header h2{overflow-wrap:anywhere}
+#tool31 .hub50{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0;overflow-wrap:anywhere}
+#tool31 .hub50 [hidden]{display:none!important}
+#tool31 .hubIntro{display:flex;gap:16px;align-items:center;padding:clamp(14px,3vw,23px);border:1px solid #277576;border-radius:20px;background:radial-gradient(ellipse at 2% 5%,#1a8e8d55,transparent 58%),linear-gradient(115deg,#113e4a,#102a42 90%);min-width:0}
+#tool31 .hubSymbol{display:grid;place-items:center;flex:none;width:52px;height:52px;background:#a2f6d8;color:#063e39;border-radius:16px;box-shadow:0 6px 24px #132f4366}
+#tool31 .hubSymbol svg{width:29px;height:29px}
+#tool31 .hubTag{display:block;color:#9beecd;font-size:12px;line-height:1.55;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+#tool31 .hubIntro h3{margin:3px 0 5px;font-weight:700;font-size:clamp(20px,4vw,27px);color:#f2ffff}
+#tool31 .hubIntro p,#tool31 .hub50 .hubHint{margin:0;color:#c3dce6;text-align:left;font-size:14px}
+#tool31 .hub50 .hubNav{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border:1px solid #2d5063;border-radius:16px;background:#081926}
+#tool31 .hub50 .hubNav:empty{display:none}
+#tool31 .hub50 .hubNav button{flex:1 1 101px;padding:8px;border-color:transparent;background:none;font-weight:650;min-width:0;color:#c3dce6}
+#tool31 .hub50 .hubNav button[aria-pressed=true]{background:#214654;color:#abffe6;border-color:#408275}
+#tool31 .hubContent{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+#tool31 .hub50 .hubCard{padding:clamp(12px,2.4vw,18px);background:#122c3e;border:1px solid #2b5065;border-radius:17px;display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+#tool31 .hub50 .hubRow,#tool31 .hub50 .hubSplit{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#tool31 .hub50 .hubName{flex:1 1 148px;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:3px}
+#tool31 .hub50 strong{font-size:16px;color:#f6fcff;line-height:1.4}
+#tool31 .hub50 small{color:#b3cedd;font-size:13px}
+#tool31 .hub50 .hubState{font-weight:650;font-variant-numeric:tabular-nums}
+#tool31 .hub50 .hubState:empty{display:none}
+#tool31 .hub50 button{font-weight:600;justify-content:center;text-align:center;border-radius:11px;min-width:44px;min-height:44px;padding:9px 13px;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+#tool31 .hub50 :disabled{opacity:.55;cursor:default}
+#tool31 .hub50 .hubRemove{color:#ffc7bd}
+#tool31 .hub50 .hubBadge{font-size:13px;font-weight:700;background:#0d202f;color:#bad7e5;border-radius:20px;padding:6px 11px}
+#tool31 .hub50 [data-on=true]{color:#8bf4d5}
+#tool31 .hub50 .hubDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#tool31 .hub50 .hubDays button{min-width:0;padding:6px}
+#tool31 .hub50 .hubSelect{display:grid;grid-template-columns:minmax(0,1fr) minmax(114px,31%);gap:10px;align-items:center}
+#tool31 .hub50 .hubCode{font:600 19px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:12px;background:#071c28;color:#a2f4d8;padding:12px;user-select:all;direction:ltr}
+@media(max-width:520px){
+ #tool31 .hubIntro{gap:10px;align-items:flex-start}
+ #tool31 .hubSymbol{width:36px;height:36px;border-radius:11px}
+ #tool31 .hubSymbol svg{width:21px;height:21px}
+ #tool31 .hub50 .hubDays{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #tool31 .hub50 .hubRow button{flex:1 1 auto;padding-inline:10px}
+ #tool31 .hub50 .hubSplit .hubRow{width:100%}
+ #tool31 .hub50 .hubSelect{grid-template-columns:1fr}
+ #port31 #hubStart50{padding-inline:9px;font-size:13px}
+ #tool31 .hub50 .hubCode{font-size:16px}
+}
+/* end hub50 */

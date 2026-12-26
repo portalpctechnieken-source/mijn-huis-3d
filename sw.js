@@ -1,5 +1,5 @@
 // Cache only a versioned allowlist from this app's own directory.
-const prefix='mh3d-apple-shell-',version=prefix+'42-r1';
+const prefix='mh3d-apple-shell-',version=prefix+'50-r1';
 const base=new URL('./',self.location.href);
 const index=new URL('index.html',base).href;
 const urls=['index.html','app.js','tools.js','tools.css','routines.js','routines.css','media.js','media.css','support.js','support.css','bell.js','player.js','app.css','energy.js','energy.css','house.js','ha.js','manifest.webmanifest','house-day.png','icon-180.png','icon-192.png','icon-512.png','vendor/three.module.js','vendor/OrbitControls.js'].map(x=>new URL(x,base).href);

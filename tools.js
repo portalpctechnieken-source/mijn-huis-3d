@@ -38,6 +38,7 @@ const shapes={
 const ico=k=>'<svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+shapes[k]+'"/></svg>';
 const groups=['Woning','Energie','Dagelijks','Media','Techniek'];
 const data=[
+ ['hub50','Eigen domoticaserver','Apparaten, scènes en tijdschema’s','server',0],
  ['cam','Camera’s','Bekijk één of meer camera’s','cam',0],
  ['bell','Deurbel','Koppel beeld aan de belknop','bell',0],
  ['history','Beweging','Lokale gebeurtenissen en meldingen','clock',0],
@@ -71,7 +72,7 @@ const data=[
 const lookup=k=>data.find(x=>x[0]===k);
 let pins=read('pins',[]);pins=Array.isArray(pins)?[...new Set(pins.filter(k=>lookup(k)))]:[];
 const box=document.createElement('dialog');box.id='tool31';box.setAttribute('aria-labelledby','toolTitle31');
-box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 4.2</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
+box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 5.0</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
 document.body.append(box);
 const bar=document.createElement('div');bar.id='port31';if(apple)start.after(bar);else{
  start.append(bar);
@@ -90,6 +91,9 @@ const btn=(label,fn)=>{const b=document.createElement('button');b.type='button';
 function paint(){
  bar.replaceChildren();
  const edit=btn('',library);edit.id='myTools31';edit.dataset.toolCount=String(data.length);edit.innerHTML=ico('menu')+(apple?'<span>Mijn tools</span>':'<span><b>Mijn tools</b><small>'+(pins.length?pins.length+' vastgezet':'Kies je favorieten')+'</small></span>')+ico('add');edit.setAttribute('aria-haspopup','dialog');bar.append(edit);
+ if(!pins.includes('hub50')){
+  const hub=btn('',()=>open('hub50'));hub.id='hubStart50';hub.setAttribute('aria-label','Eigen domoticaserver');hub.innerHTML=ico('server')+'<span>Domoticaserver</span>';bar.append(hub)
+ }
  const rail=document.createElement('div');rail.className='tPins';bar.append(rail);
  if(apple&&!pins.length){
   const n=btn('Kies wat je op je beginscherm wilt zien',library);n.className='pGuide';bar.append(n)
@@ -452,7 +456,278 @@ function extraHour75(){
  card.append(form,message,output)
 }
 
+/* begin hub50 */
+function hub50(){
+ detail('hub50');
+ const android=!!document.querySelector('script[data-product="Android"]')||location.origin==='https://appassets.androidplatform.net';
+ const desktop=!apple&&!android, el=line, root=el('section','','hub50');
+ const heading=el('div','','hubIntro'), tag=el('span','','hubTag'), title=el('h3','Eigen domoticaserver');
+ const hint=el('p',''), icon=el('span','','hubSymbol');icon.innerHTML=ico('server');
+ const branding=el('div','');branding.append(tag,title,hint);heading.append(icon,branding);
+ const nav=el('div','','hubNav'), content=el('div','','hubContent');
+ nav.setAttribute('role','group');nav.setAttribute('aria-label','Onderdelen domoticaserver');
+ root.append(heading,nav,content);area.append(root);
+ const button=(label,fn,style='')=>{const b=btn(label,fn);b.className=style;return b};
+ const row=(...nodes)=>{const r=el('div','','hubRow');r.append(...nodes);return r};
+ const card=(...nodes)=>{const c=el('div','','hubCard');c.append(...nodes);return c};
+ const label=(title,field)=>{const l=el('label',title);l.append(field);return l};
+ const tip=text=>el('p',text,'hubHint');
+ const headline=(text,description)=>{title.textContent=text;hint.textContent=description};
+ if(apple){
+   tag.textContent='Op je thuisnetwerk';
+   headline('Start op je pc of Mac','Maak van je eigen computer een domoticaserver. Laat die aan voor automatische schakelmomenten.');
+   for(const [k,v] of [
+    ['1 · Open Mijn Huis 3D 5.0','Kies op Windows of macOS de knop Domoticaserver.'],
+    ['2 · Koppel je apparaten','Voeg een lamp of een schakelaar toe. Bij Lokale domotica kun je uitgangen van je installatie inlezen.'],
+    ['3 · Kies je schakelmomenten','Maak een regel, kies de dagen en het uur, bewaar de regel en activeer hem op de computer.'],
+    ['4 · Bedien via Android','Deel apparaten op de computer, activeer de verbinding bij Android en maak een tijdelijke code. Open de domoticaserver in de Android-app om te koppelen.']
+   ])content.append(card(el('strong',k),tip(v)));
+   report('Op iPhone en iPad vind je hier de uitleg. De server bedienen via de webapp is nog niet beschikbaar.');
+   return
+ }
+ let busy=false,tab='devices',model=null,lan=null;
+ const here=()=>box.open&&root.isConnected;
+ function tell(msg){if(here())report(msg)}
+ async function request(payload){
+   const opts={method:'POST',cache:'no-store',headers:{'X-Huis-Request':'1','Content-Type':'application/json'},body:JSON.stringify(payload)};
+   let res,data;
+   try{
+     res=android?await window.Woning.request('/api/lan50',opts):await fetch('/api/hub',{...opts,mode:'same-origin',redirect:'error'});
+     data=await res.json();
+   }catch{throw Error('Geen bevestiging ontvangen. Controleer de verbinding en lees de stand opnieuw.')}
+   if(!res.ok||!data||data.error&&!(payload.op==='lan.info'&&'enabled' in data))
+     throw Error(typeof data?.error==='string'?data.error:'De server heeft deze opdracht niet bevestigd.');
+   return data
+ }
+ async function run(task,pending='Server raadplegen…'){
+   if(busy||!here())return;
+   const enabled=[...root.querySelectorAll('button,input,select')].filter(e=>!e.disabled);
+   busy=true;root.setAttribute('aria-busy','true');for(const e of enabled)e.disabled=true;
+   tell(pending);
+   try{await task()}
+   catch(e){tell(e.message||'Controleer de verbinding.')}
+   finally{for(const e of enabled)if(e.isConnected)e.disabled=false;busy=false;root.removeAttribute('aria-busy')}
+ }
+ function confirmAction(question,caption,yes,fn){
+   if(busy||!here())return;
+   const old=[...content.childNodes],focus=document.activeElement,top=area.scrollTop;
+   const back=button('Annuleren',()=>{content.replaceChildren(...old);area.scrollTop=top;focus?.focus({preventScroll:true});tell('')});
+   const ok=button(yes,fn,'tPrimary');
+   content.replaceChildren(card(el('h3',question),tip(caption),row(back,ok)));
+   tell('');area.scrollTop=0;back.focus({preventScroll:true})
+ }
+ const deviceName=id=>model?.devices?.find(d=>d.id===id)?.name||'Ontbrekend apparaat';
+ const deviceLabel=d=>[d.driver,d.kind==='light'?'Lamp':'Schakelaar'].filter(Boolean).join(' · ');
+ const name=(main,sub)=>{const n=el('div','','hubName');n.append(el('strong',main),el('small',sub));return n};
+ const actionText=r=>r.actions.map(a=>deviceName(a.id)+' '+(a.on?'aan':'uit')).join(' · ');
+ const days=['Ma','Di','Wo','Do','Vr','Za','Zo'];
+ const when=r=>!r.at?'Handmatige scène':(r.days.length===7?'Elke dag':r.days.map(d=>days[d-1]).join(' '))+' · '+r.at;
+ const tabs=android?[['devices','Apparaten'],['lan','Koppeling']]:
+    [['devices','Apparaten'],['rules','Regels'],['lan','Android'],['events','Logboek']];
+ function select(key){
+   tab=key;area.scrollTop=0;content.replaceChildren();nav.replaceChildren();tell('');
+   for(const [id,title] of tabs){
+     const item=button(title,()=>load(id));item.setAttribute('aria-pressed',String(tab===id));nav.append(item)
+   }
+ }
+ function load(key=tab){
+   run(async()=>{
+     if(!model&&!lan){
+       select(key);content.append(card(tip('De server wordt opgehaald.'),button('Opnieuw proberen',()=>load(key))));
+       if(android)content.append(button('Koppeling bekijken',()=>load('lan')))
+     }
+     if(key==='lan'||android){
+       lan=await request({op:'lan.info'});if(!here())return;
+       if(key==='lan'||!lan.paired)return connection()
+     }
+     const data=await request({op:'status'});if(here())render(data,key)
+   })
+ }
+ function render(data,key){
+   if(!Array.isArray(data.devices))throw Error('De server gaf geen geldige apparatenlijst door.');
+   model=data;select(key);
+   tag.textContent=android?'Gekoppeld · '+lan.ip:'Lokale server';
+   const count=model.devices.length;
+   headline(count===1?'1 apparaat':count+' apparaten',android?'Je bedient de apparaten die deze computer met je deelt.':
+      (model.rules||[]).filter(r=>r.enabled&&r.at).length+' actieve tijdschema’s · Laat deze computer aan voor de automatische bediening.');
+   if(tab==='devices')devices();
+   if(tab==='rules')rules();
+   if(tab==='events')events()
+ }
+ function update(data,msg){
+   run(async()=>{
+    const result=await request(data);if(!here())return;
+    render(result,tab);tell(msg||result.message||'Overzicht vernieuwd.')
+   },'Opdracht verwerken…')
+ }
+ function devices(){
+   const head=row(button('Vernieuwen',()=>load()));
+   if(desktop){
+     head.prepend(button('Apparaat toevoegen',()=>{box.close();document.querySelector('[data-panel="devices"]')?.click()},'tPrimary'),
+       button('Lokale domotica',()=>{box.close();window.hubLocal50()}))
+   }
+   content.append(head);
+   if(!model.devices.length){
+     content.append(card(el('strong',android?'Er is nog niets gedeeld':'Koppel je eerste apparaat'),tip(android?
+       'Open de domoticaserver op de computer en kies bij een apparaat Delen. Tik daarna hier op Vernieuwen.':
+       'Voeg rechtstreeks een lamp of schakelaar toe. Gebruik Lokale domotica voor Qbus, Niko of IPBuilding. Open daar je installatie om de uitgangen in te lezen.')));
+     return
+   }
+   for(const d of model.devices){
+     const status=el('small','','hubState');status.setAttribute('role','status');
+     const tile=card(),controls=row();
+     const title=name(d.name,deviceLabel(d));
+     const op=on=>run(async()=>{
+       status.textContent='';status.removeAttribute('data-on');
+       const s=await request(on===undefined?{op:'read',id:d.id}:{op:'switch',id:d.id,on});
+       if(!here()||!tile.isConnected)return;
+       const known=typeof s.on==='boolean';
+       status.dataset.on=known?String(s.on):'unknown';
+       status.textContent=(known?(s.on?'Aan':'Uit'):'Stand onbekend')+' · '+new Date().toLocaleTimeString('nl-BE');
+       tell(s.message||(known?'Stand ontvangen.':'Controleer het apparaat.'))
+     },on===undefined?'Stand opvragen…':'Schakelopdracht versturen…');
+     const change=on=>confirmAction(d.name+' '+(on?'aan':'uit')+'zetten?',deviceLabel(d),on?'Zet aan':'Zet uit',()=>{
+       devicesBack();op(on)
+     });
+     let prev,scroll;
+     function switchTo(on){prev=[...content.childNodes];scroll=area.scrollTop;change(on)}
+     function devicesBack(){content.replaceChildren(...prev);area.scrollTop=scroll;prev=null}
+     controls.append(button('Stand',()=>op()),button('Aan',()=>switchTo(true),'hubOn'),button('Uit',()=>switchTo(false)));
+     for(const b of controls.children)b.setAttribute('aria-label',b.textContent+' · '+d.name);
+     if(desktop){
+       const share=button(d.shared?'Delen stoppen':'Delen',()=>confirmAction(d.shared?'Delen stoppen?':'Met Android delen?',d.shared?
+         d.name+' verdwijnt uit de lijst op alle gekoppelde Android-toestellen.':
+         'Alle gekoppelde Android-toestellen kunnen '+d.name+' lezen en schakelen. Deel alleen apparaten die zij mogen bedienen.',
+         d.shared?'Delen stoppen':'Toestaan',()=>update({op:'share',id:d.id,shared:!d.shared},d.shared?'Delen gestopt.':'Gedeeld met gekoppelde Android-toestellen.')));
+       share.setAttribute('aria-label',share.textContent+' · '+d.name);controls.append(share);
+       if(d.shared)title.lastElementChild.textContent+=' · Gedeeld'
+     }
+     title.append(status);tile.classList.add('hubSplit');tile.append(title,controls);content.append(tile)
+   }
+ }
+ function rules(){
+   content.append(row(button('+ Nieuwe regel',()=>edit(),'tPrimary'),button('Vernieuwen',()=>load())));
+   if(!model.rules.length)content.append(card(el('strong','Stel je eerste regel samen'),tip('Schakel meerdere apparaten op een vast uur of bewaar een scène die je zelf start.')));
+   for(const r of model.rules){
+     const state=el('span',!r.at?'Scène':r.enabled?'Actief':'Inactief','hubBadge');state.dataset.on=String(r.enabled);
+     const tile=card(row(name(r.name,when(r)),state),tip(actionText(r)));
+     if(r.last||r.result)tile.append(el('small',[r.last,r.result].filter(Boolean).join(' · ')));
+     const actions=row(button('Wijzigen',()=>edit(r)));
+     if(r.at)actions.append(button(r.enabled?'Pauzeren':'Activeren',()=>confirmAction(r.enabled?'Regel pauzeren?':'Regel activeren?',r.name+' · '+when(r)+' · '+actionText(r),r.enabled?'Pauzeren':'Activeren',()=>update({op:'enable',id:r.id,enabled:!r.enabled},r.enabled?'Regel gepauzeerd.':'Regel geactiveerd.')),r.enabled?'':'tPrimary'));
+     actions.append(button('Nu uitvoeren',()=>confirmAction('Nu uitvoeren?',actionText(r),'Uitvoeren',()=>update({op:'run',id:r.id},'Uitvoering aangevraagd. Controleer het resultaat in het logboek.'))));
+     actions.append(button('Verwijderen',()=>confirmAction('Regel verwijderen?',r.name+' wordt van de computer verwijderd. De apparaten blijven gekoppeld.','Verwijderen',()=>update({op:'delete',id:r.id},'Regel verwijderd.')),'hubRemove'));
+     tile.append(actions);content.append(tile)
+   }
+ }
+ function edit(r){
+   if(!model.devices.length){tell('Voeg eerst een apparaat toe.');return}
+   if(r?.actions.some(a=>!model.devices.some(d=>d.id===a.id))){tell('Een apparaat ontbreekt. Herstel eerst de koppeling.');return}
+   const title=el('input','');title.placeholder='Bijvoorbeeld Avondlicht';title.maxLength=60;title.value=r?.name||'';
+   const mode=el('select','');mode.add(new Option('Vaste dagen en tijd','timed'));mode.add(new Option('Alleen handmatig starten','manual'));
+   mode.value=r&&!r.at?'manual':'timed';
+   const time=el('input','');time.type='time';time.value=r?.at||'';
+   const week=el('div','','hubDays');
+   days.forEach((day,i)=>{
+     const b=button(day,()=>b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true')));
+     b.setAttribute('aria-pressed',String(r?.at?r.days.includes(i+1):true));week.append(b)
+   });
+   const times=card(label('Tijd op de computer',time),el('strong','Dagen'),week);
+   mode.onchange=()=>{times.hidden=mode.value==='manual'};mode.onchange();
+   const devices=card(el('strong','Wat wil je schakelen?'),tip('Kies voor maximaal 12 apparaten Aan of Uit.'));
+   const selectors=model.devices.map(d=>{
+     const pick=el('select',''),action=r?.actions.find(a=>a.id===d.id);
+     for(const [v,t] of [['','Overslaan'],['on','Aan'],['off','Uit']])pick.add(new Option(t,v));
+     pick.value=action?(action.on?'on':'off'):'';
+     const l=label(d.name+' · '+deviceLabel(d),pick);l.className='hubSelect';devices.append(l);return [d,pick]
+   });
+   const save=()=>{
+     const timed=mode.value==='timed';
+     const rule={id:r?.id||'',name:title.value.trim(),at:timed?time.value:'',days:timed?Array.from(week.children).flatMap((b,i)=>b.getAttribute('aria-pressed')==='true'?[i+1]:[]):[],
+       actions:selectors.filter(([,p])=>p.value).map(([d,p])=>({id:d.id,on:p.value==='on'}))};
+     if(!rule.name){title.focus();return tell('Vul de naam van de regel in.')}
+     if(timed&&!rule.at){time.focus();return tell('Kies een tijdstip.')}
+     if(timed&&!rule.days.length){week.firstChild.focus();return tell('Kies minstens één dag.')}
+     if(!rule.actions.length||rule.actions.length>12)return tell('Kies 1 tot 12 apparaten.');
+     update({op:'save',rule},timed?'Bewaard en nog inactief. Kies Activeren om deze regel te gebruiken.':'Scène bewaard. Kies Nu uitvoeren om haar te starten.')
+   };
+   content.replaceChildren(row(button('Terug',()=>render(model,'rules')),el('h3',r?'Regel wijzigen':'Nieuwe regel')),
+     card(label('Naam van je regel',title),label('Wanneer',mode)),times,devices,
+     tip('Na het bewaren staat de regel uit, ook bij een wijziging. Activeer een tijdschema daarna apart. Een scène start je altijd zelf.'),
+     row(button('Regel bewaren',save,'tPrimary'),button('Annuleren',()=>render(model,'rules'))));
+   area.scrollTop=0;tell('');title.focus({preventScroll:true})
+ }
+ function events(){
+   content.append(row(button('Vernieuwen',()=>load())));
+   if(!model.events.length)content.append(tip('Er zijn nog geen gebeurtenissen op de server.'));
+   for(const e of model.events)content.append(card(name(e.label,e.time),tip(e.result)))
+ }
+ function connection(){
+   select('lan');
+   const command=(op,data={})=>run(async()=>{
+     const result=await request({op:'lan.'+op,...data});if(!here())return;
+     model=null;lan=result;
+     connection()
+   },android&&op==='pair'?'Vul de code op dit toestel in.':'Koppeling bijwerken…');
+   if(android){
+     tag.textContent='Android · Thuisnetwerk';
+     if(lan.paired){
+       headline('Computer gekoppeld',lan.ip+' · Verbind met hetzelfde thuisnetwerk om gedeelde apparaten te bedienen.');
+       content.append(row(button('Apparaten openen',()=>load('devices'),'tPrimary'),button('Ontkoppelen',()=>confirmAction('Koppeling op dit toestel wissen?','De computer behoudt de overige koppelingen. Om alle toegang in te trekken, kies je op de computer Alle koppelingen intrekken.','Ontkoppelen',()=>command('unlink')))));
+     }else{
+       headline('Koppel je computer','Je kiest op je computer welke lampen en schakelaars je hier kunt bedienen.');
+       content.append(card(el('strong','1 · Op de computer'),tip('Open Domoticaserver → Android. Schakel de lokale koppeling in op je thuisnetwerk en kies Koppelcode maken.'),
+          el('strong','2 · Op dit toestel'),tip('Gebruik dezelfde wifi en vul de tijdelijke code alleen in op je eigen toestel.'),row(button('Computer koppelen',()=>command('pair'),'tPrimary'))));
+     }
+     return
+   }
+   tag.textContent='Android · Lokale toegang';
+   headline(lan.running?'Koppeling actief':'Android koppelen',lan.running?
+     lan.ip+' · Poort '+lan.port+' · '+lan.paired+' gekoppeld':
+     'Je kunt individuele apparaten delen met Android-toestellen op je eigen thuisnetwerk.');
+   if(lan.error)content.append(tip(lan.error));
+   if(!lan.running){
+     const addresses=el('select','');
+     for(const ip of lan.ips||[])addresses.add(new Option(ip,ip));
+     if(lan.enabled&&lan.ip)addresses.value=lan.ip;
+     const enable=button('Koppeling inschakelen',()=>{
+       const ip=addresses.value;
+       if(!ip)return tell('Kies het adres van je computer op je thuisnetwerk.');
+       confirmAction('Lokale koppeling inschakelen?',ip+' · Op deze computer wordt poort 8947 voor de app geopend. Alleen gekoppelde Android-toestellen krijgen toegang tot gedeelde apparaten. Gebruik een vertrouwd thuisnetwerk.','Inschakelen',()=>command('enable',{ip}))
+     },'tPrimary');
+     enable.disabled=!addresses.value;
+     addresses.onchange=()=>{enable.disabled=!addresses.value};
+     content.append(card(label('Adres van de computer op je thuisnetwerk',addresses),
+      tip(addresses.value?'Laat je computer aan en kies straks bij Apparaten wat je wilt delen.':'Controleer of deze computer met je thuisnetwerk is verbonden.'),row(enable,button('Vernieuwen',()=>load('lan')))));
+   }else{
+     const tile=card(el('strong','Nieuw Android-toestel'),tip('Kies op je telefoon of tablet Domoticaserver → Computer koppelen. Gebruik de code binnen vijf minuten. Houd de code privé en open geen poorten op je router.'));
+     if(lan.code){
+       const code=el('code',lan.code,'hubCode');
+       delete lan.code;
+       const until=new Date(lan.expires*1000).toLocaleTimeString('nl-BE');
+       tile.append(el('strong','Eenmalig geldig tot '+until),code);
+       setTimeout(()=>{code.textContent='Code verlopen.'},Math.max(0,lan.expires*1000-Date.now()))
+     }else if(lan.expires)tile.append(tip('Een code staat klaar. Als je een nieuwe maakt, vervalt de oude.'));
+     const pair=()=>command('pair');
+     tile.append(row(button(lan.expires?'Nieuwe code maken':'Koppelcode maken',()=>lan.expires?
+       confirmAction('Koppelcode vervangen?','De vorige code vervalt meteen. Bestaande koppelingen blijven behouden.','Vervangen',pair):pair(),'tPrimary'),button('Vernieuwen',()=>load('lan'))));
+     content.append(tile)
+   }
+   if(lan.enabled){
+     const controls=row();
+     if(lan.paired||lan.expires)controls.append(button('Alle koppelingen intrekken',()=>confirmAction('Alle koppelingen intrekken?','Alle Android-toestellen verliezen toegang. Een open koppelcode vervalt ook. De lokale service blijft beschikbaar.','Intrekken',()=>command('revoke'))));
+     controls.append(button('Koppeling uitschakelen',()=>confirmAction('Lokale koppeling uitschakelen?','Dit stopt de lokale verbinding en wist alle gekoppelde Android-toestellen en open codes. Lokale tijdschema’s blijven bestaan.','Uitschakelen',()=>command('disable')),'hubRemove'));
+     content.append(controls)
+   }
+ }
+ if(desktop){
+   const thermostat=el('div','');thermostat.id='heat-local50';area.append(thermostat);
+   window.dispatchEvent(new CustomEvent('huis:heat-local50'))
+ }
+ tag.textContent='Verbinden';load();
+}
+/* end hub50 */
 function open(k,control75=false){
+ if(k==='hub50'){observe48(k);return hub50()}
  if(!lookup(k))return;
  if(k==='heat'&&!control75)return extraHour75();
  if(k==='privacy48')return settings48();
@@ -461,7 +736,7 @@ function open(k,control75=false){
  if(k==='check')return check();
  if(k==='budget'&&!apple)return budget();
  if(apple&&k==='updates'){
-  detail(k);area.append(line('p','Webapp 4.2 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
+  detail(k);area.append(line('p','Webapp 5.0 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
  }
  const appleViews={p1:'energy',tariffs:'energy',budget:'energy',alert:'energy',lights:'devices',heat:'devices',agenda:'more',shop:'more',cam:'cameras',bell:'cameras'};
  if(apple&&appleViews[k]){
@@ -905,7 +1180,7 @@ function base(type,label){
   box=make('dialog');box.id='connect32';box.setAttribute('aria-labelledby','c32title');
   const top=make('div',null,'c32top'),h=make('div');
   title=make('h2');title.id='c32title';
-  h.append(make('small','MIJN HUIS 3D   /   4.2'),title);
+  h.append(make('small','MIJN HUIS 3D   /   5.0'),title);
   const close=button('Sluiten',()=>box.close());close.id='c32close';top.append(h,close);
   body=make('div',null,'c32body');msg=make('p',null,'c32status');msg.setAttribute('role','status');
   box.append(top,body,msg);document.body.append(box);
