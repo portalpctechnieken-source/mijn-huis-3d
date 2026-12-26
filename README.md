@@ -2,46 +2,110 @@
 
 # Mijn Huis 3D · Eigen Woning
 
-**Eén plek voor je huis.** Zet je camera, verbruik, radio en boodschappen naast elkaar. Kies zelf wat je wilt zien via [Mijn tools](#je-eigen-beginscherm-in-drie-stappen). Via je eigen Home Assistant kun je ook camera’s, een deurbel en verwarming toevoegen en opdrachten naar Google Home sturen. Je begint met een lege woning. Google Home en een P1-meter zijn optioneel.
+**Je computer kan nu je lampen en stekkers bedienen.** In de [eigen domoticaserver](#eigen-domoticaserver) maak je een scène of een weekprogramma. Vanaf een gekoppelde Android-telefoon of tablet bedien je de toestellen die je zelf deelt. Voor die functies heb je geen Home Assistant, Google-account of P1-meter nodig.
 
-Met **[Lokale domotica](#lokale-domotica)** bedien je in versie 4.2 ondersteunde lampen, dimmers en schakelaars van Qbus, Niko Home Control en IPBuilding. Op Windows, Mac en Android koppel je de installatie rechtstreeks via je thuisnetwerk. Op iPhone en iPad gebruik je je eigen Home Assistant.
+Met **[Lokale domotica](#lokale-domotica)** bedien je in versie 5.0 ondersteunde lampen, dimmers en schakelaars van Qbus, Niko Home Control en IPBuilding. Op Windows, Mac en Android koppel je de installatie rechtstreeks via je thuisnetwerk. Op iPhone en iPad gebruik je je eigen Home Assistant.
 
 **Gebouwd door PortalPC** · Meer informatie via [info@portalpc.be](mailto:info@portalpc.be)
 
 [Privacy en voorwaarden](#privacy-en-voorwaarden) · [Algemene voorwaarden](#algemene-voorwaarden) · [Zonder Google beginnen](#toestellen-toevoegen-zonder-google) · [Server toevoegen](#je-eigen-server-of-nas-toevoegen) · [Wat is nieuw?](#wat-veranderde-er) · [Bijwerken](#bijwerken-vanaf-een-eerdere-versie) · [Fout melden](#fout-melden)
 
-## Download versie 4.2
+## Download versie 5.0
 
-**Nieuw in 4.2** · Kies een [kerstthema per scherm](#kerstthema) en maak een [extra verwarmingsuur](#een-extra-uur-verwarmen) met je eigen Home Assistant. Controleer bij een update altijd of je de editie **Eigen Woning** gebruikt.
+**Nieuw in 5.0** · [Een eerste lamp instellen](#je-eerste-lamp) · [Dagen en uren kiezen](#een-lamp-elke-avond-aan-en-uit) · [Android koppelen](#android-koppelen) · [Thermostaat op Windows](#thermostaat-via-homekit)
 
 **Privacy** · Open **Mijn tools → Privacy en voorwaarden**. Je bepaalt zelf of de app leert welke tools je vaak opent. Deze keuze staat op ieder toestel apart en begint uit. Lees vóór gebruik de [algemene voorwaarden](#algemene-voorwaarden) en [privacyinformatie](#privacy).
 
 | Toestel | Download of webapp | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.2/MijnHuis3D-Eigen-Woning-4.2.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.2/MijnHuis3D-Eigen-Woning-4.2-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
-| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.2/MijnHuis3D-Eigen-Woning-4.2-Windows-x64.zip)** | Windows x64 met een moderne browser |
-| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.2/MijnHuis3D-Eigen-Woning-4.2-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v5.0/MijnHuis3D-Eigen-Woning-5.0.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v5.0/MijnHuis3D-Eigen-Woning-5.0-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
+| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v5.0/MijnHuis3D-Eigen-Woning-5.0-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v5.0/MijnHuis3D-Eigen-Woning-5.0-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
 | iPhone en iPad · webapp | **[Open in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/)** | Recente Safari · [Zet op beginscherm](#iphone-en-ipad) |
 
-Je begint met een lege woning. Kies je eigen apparaten via **Mijn tools**. Gebruik voor gedeelde bediening op meerdere toestellen je eigen Home Assistant.
+Je begint met een lege woning. Kies je eigen apparaten via **Mijn tools**. Voor gedeelde lampen en stekkers kun je de eigen domoticaserver gebruiken. Home Assistant blijft beschikbaar voor aanvullende koppelingen.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.2) vind je dezelfde downloads. Kies het installatiebestand voor jouw toestel. De automatisch gemaakte bestanden **Source code** van GitHub bevatten geen installeerbare app.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v5.0) vind je dezelfde downloads. Kies het installatiebestand voor jouw toestel. De automatisch gemaakte bestanden **Source code** van GitHub bevatten geen installeerbare app.
 
 ## Snel aan de slag
 
 | Ik wil… | Waar begin ik? | Wat heb ik nodig? |
 | --- | --- | --- |
+| [Een lamp elke avond uitschakelen](#een-lamp-elke-avond-aan-en-uit) | Domoticaserver → Regels | Windows-pc of Mac die thuis aanblijft |
+| [Een stekker bedienen met Android](#android-koppelen) | Domoticaserver → Android | De nieuwe app op computer en Android, op hetzelfde thuisnetwerk |
 | [Een installatie lokaal bedienen](#lokale-domotica) | Mijn tools → Lokale domotica | Het lokale adres en de juiste gegevens voor je merk |
-| [Radio bedienen vanaf mijn gsm](#radio-op-de-tablet-bedienen) | Radio → Tablet bedienen | Twee Android-toestellen met 4.2 en dezelfde Home Assistant |
+| [Radio bedienen vanaf mijn gsm](#radio-op-de-tablet-bedienen) | Radio → Tablet bedienen | Twee Android-toestellen met 5.0 en dezelfde Home Assistant |
 | [Buitenshuis mijn huis bedienen](#buitenshuis-verbinden) | Koppelingen → Verbinding | Een eigen, bereikbaar Home Assistant-adres met HTTPS |
 | [Een nachtschema maken](#cameraschemas-instellen) | Mijn tools → Cameraschema’s | Een camera en geschikte sensoren in Home Assistant |
 
-Je kiest op elk toestel je eigen woning. De indeling en opgeslagen voorstellen blijven op dat toestel. Wil je dezelfde apparaten zien op je gsm en tablet? Koppel beide aan dezelfde Home Assistant en kies op elk toestel de apparaten. Gebruik een eigen account per gebruiker. De app bevat geen gedeelde woning of vooraf ingestelde inloggegevens.
+Je kiest op elk toestel je eigen woning. De indeling en opgeslagen voorstellen blijven op dat toestel. Wil je dezelfde apparaten zien op je gsm en tablet? Koppel je Android-toestellen aan de computer voor gedeelde lampen en stekkers. Voor Home Assistant-apparaten koppel je elk toestel aan dezelfde Home Assistant. Gebruik een eigen account per gebruiker. De app bevat geen gedeelde woning of vooraf ingestelde inloggegevens.
+
+## Eigen domoticaserver
+
+Met een Windows-pc of Mac die thuis aanblijft, kun je lampen en stekkers op vaste uren schakelen. De computer bewaart je regels en voert ze lokaal uit. Je kunt het tabblad van je browser sluiten. Houd het programma Mijn Huis 3D open en laat de computer wakker.
+
+| Wat wil je doen? | Zonder Home Assistant in 5.0 |
+| --- | --- |
+| Lamp of stekker schakelen en stand opvragen | Op Windows en Mac via een ondersteunde directe koppeling. Op Android ook via de gekoppelde computer. |
+| Meerdere toestellen met één knop bedienen | Maak op de computer een handmatige scène voor maximaal 12 toestellen. |
+| Een weekprogramma uitvoeren | Maak op de computer aparte schakelmomenten voor aan en uit. De telefoon mag uit staan. |
+| Verbruik bekijken | Gebruik de bestaande rechtstreekse [HomeWizard P1-koppeling](#je-homewizard-p1-meter-koppelen). |
+| Een thermostaat bedienen | Windows heeft een [proefkoppeling voor één vrije HomeKit-thermostaat](#thermostaat-via-homekit). |
+| De volledige woning uit Home Assistant overnemen | Koppelingen, schema’s en toegangsrechten worden niet automatisch overgezet. Behoud Home Assistant voor de functies die je daar gebruikt. |
+
+### Je eerste lamp
+
+1. Installeer **Eigen Woning 5.0** op Windows of Mac en open het dashboard. Gebruik bij een update hetzelfde gebruikersprofiel.
+2. Kies **Mijn tools → Toestel toevoegen** voor [Hue, Shelly Gen2+ of een geschikte Tuya-stekker](#lampen-en-stopcontacten-toevoegen). Voor **Qbus, Niko Home Control I of II en IPBuilding** open je [Lokale domotica](#lokale-domotica) en lees je de uitgangen van je installatie in. Bij een oudere koppeling open je die installatie één keer opnieuw.
+3. Open **Domoticaserver → Apparaten**. Controleer eerst de stand van een lamp die je kunt zien. Schakel die één keer en vergelijk de bevestiging met de echte lamp.
+4. Ontbreekt een lamp? Controleer of ze via de computer zelf te bedienen is. Alleen lokaal gekoppelde schakelbare uitgangen komen in de lijst. Een toestel dat alleen in Google Home of Home Assistant staat, verschijnt hier niet vanzelf.
+
+### Een lamp elke avond aan en uit
+
+1. Ga naar **Domoticaserver → Regels → + Nieuwe regel**. Geef de regel de naam *Leeslamp aan*.
+2. Kies **Vaste dagen en tijd**, selecteer alle gewenste dagen en vul bijvoorbeeld **18.00 uur** in. Kies **Aan** bij de leeslamp. Laat alle andere toestellen ongemoeid.
+3. Kies **Regel bewaren** en controleer je keuzes. Pas na **Activeren** schakelt de klok. Na elke wijziging activeer je de regel opnieuw.
+4. Maak een tweede regel *Leeslamp uit* voor **23.00 uur** op dezelfde dagen en kies **Uit**. Activeer ook die regel. Valt het einde na middernacht, kies dan de volgende dag voor het uitschakelen.
+5. Kijk onder **Logboek** hoeveel toestellen de gewenste stand bevestigden. Als één toestel geen antwoord geeft, kunnen de andere toestellen al geschakeld zijn. Controleer het toestel voordat je een opdracht herhaalt.
+
+Voor een scène zoals *Filmavond* kies je **Alleen handmatig starten**. Selecteer de toestellen en de gewenste standen. Met **Nu uitvoeren** bedien je de echte toestellen meteen, ook als het tijdschema uit staat.
+
+De server volgt de klok en tijdzone van de computer. Een schakelmoment kan binnen de ingestelde minuut plaatsvinden. Gemiste minuten worden na een onderbreking overgeslagen. Twee actieve regels voor hetzelfde toestel op hetzelfde tijdstip zijn geblokkeerd. Geef trage controllers voldoende tijd tussen opdrachten. Gebruik de klok uitsluitend voor toepassingen die veilig blijven bij een gemiste opdracht. Laat de beveiliging van verwarming, laadapparaten en andere kritieke installaties bij de apparatuur zelf.
+
+### Android koppelen
+
+1. Kies op de computer **Domoticaserver → Apparaten → Delen** bij elke lamp of stekker die je vanaf je Android-toestellen wilt bedienen. Alle gekoppelde Android-toestellen krijgen toegang tot dezelfde selectie.
+2. Ga op de computer naar **Domoticaserver → Android**. Kies het adres van je computer op je vertrouwde thuisnetwerk. Tik op **Koppeling inschakelen** en **Koppelcode maken**.
+3. Verbind je Android-telefoon of tablet met hetzelfde thuisnetwerk. Kies in de APK van 5.0 **Domoticaserver → Koppeling → Computer koppelen**. Vul de volledige koppeltekst binnen vijf minuten in. Gebruik voor elk volgend toestel een nieuwe code. Deel de code nooit via een openbaar bericht of een schermafbeelding.
+4. Ga naar **Apparaten** op Android. Vraag de stand op en probeer je testlamp. De computer moet bereikbaar blijven. Regels maken, logboek bekijken, thermostaat bedienen en toestellen delen doe je op de computer.
+5. Kies op de computer **Delen stoppen** bij een toestel om het voor alle gekoppelde Android-toestellen te verbergen en bediening te blokkeren. Bij een verloren gsm kies je **Alle koppelingen intrekken** en koppel je de overige toestellen opnieuw. **Koppeling uitschakelen** stopt ook de lokale netwerkdienst.
+
+**Geen verbinding?** Controleer of je op hetzelfde netwerk zit, of de computer wakker is en of het gekozen adres nog klopt. De optionele verbinding gebruikt versleuteld verkeer op TCP-poort 8947 op het gekozen adres. Houd de firewall actief. Stel geen poort op je router open. Bij een gewijzigd computeradres schakel je de koppeling uit en koppel je opnieuw op het nieuwe adres. De webapp op iPhone en iPad toont de stappen voor de computer. De rechtstreekse afstandsbediening werkt in deze versie op Android.
+
+### Thermostaat via HomeKit
+
+**Windows · proefversie** voor één wifi-thermostaat met één verwarmingszone. De koppeling gebruikt [aiohomekit](https://github.com/Jc2k/aiohomekit). Getest met een gesimuleerde thermostaat. Ondersteuning van jouw model hangt af van de firmware en beschikbare functies. Bluetooth, Thread, HomeKit-bruggen en meerdere zones vallen buiten deze proef.
+
+- Is je thermostaat al gekoppeld aan Home Assistant of Apple Woning? Laat die koppeling staan. Een [bestaande HomeKit-koppeling](https://www.home-assistant.io/integrations/homekit_controller/) kan voorkomen dat het toestel opnieuw zichtbaar wordt. Een reset kan bestaande bediening en automatiseringen onderbreken.
+- Gebruik voor een vrij toestel een vast lokaal adres via een adresreservering in je router. Open **Domoticaserver → Thermostaat via HomeKit → Thermostaat zoeken**. Kies je eigen thermostaat en **Code opvragen**. Vul de acht cijfers binnen twee minuten in op dezelfde computer. Deel de code met niemand.
+- Kies **Stand uitlezen**. Controleer de meting en de doeltemperatuur. Bij verwarmen kies je 10 tot 25 °C in stappen van 0,5 °C binnen het bereik van je toestel. De app leest de doeltemperatuur terug voordat ze de verwarmingsstand inschakelt. Controleer na een fout de werkelijke stand op de thermostaat.
+- Dit is **handmatige bediening**. De weekklok voor lampen en de automatische stop na een [extra uur verwarmen via Home Assistant](#een-extra-uur-verwarmen) gelden hier niet. Het eigen programma van je thermostaat kan actief blijven. De gemelde stand is geen meting van het gasverbruik.
+- Verandert het adres van de thermostaat, herstel dan het vorige adres om hem weer te bereiken. **Thermostaat ontkoppelen** verwijdert de koppeling op het toestel. Andere HomeKit-gebruikers kunnen daardoor hun toegang verliezen.
+
+### Starten zonder venster
+
+Voor dagelijks gebruik volstaat de gewone app. Wie zelf een permanente taak wil instellen, start de server onder dezelfde gebruiker. Sluit vooraf het gewone startvenster. Start één exemplaar per computer.
+
+- Op Windows start je `MijnHuis.exe --server` vanuit de programmamap.
+- Op macOS start je `"/Applications/Mijn Huis 3D.app/Contents/MacOS/MijnHuis3D" --server`.
+- Open daarna op **dezelfde computer** [het lokale dashboard](http://127.0.0.1:8784/). Deze update maakt zelf geen opstarttaak aan.
+
+**Overstappen in stappen** · Test eerst één lamp. Vergelijk het logboek met het werkelijke resultaat. Zorg dat voor hetzelfde toestel maar één klok actief is. Behoud Home Assistant voor bestaande camera- en deurbelkoppelingen, cameraschema’s, Google Home-opdrachten, de radio-afstandsbediening en verwarmingsregels die daarvan afhangen. De nieuwe server bestuurt deze functies nog niet zelfstandig.
 
 ## Lokale domotica
 
-Op **Windows, Mac en Android** kun je in versie 4.2 rechtstreeks lampen, dimmers en schakelaars bedienen. De bestaande controller en zijn programmering blijven in gebruik. Voor deze route heb je geen Google-account of Home Assistant nodig. Op **iPhone en iPad** gebruik je [je eigen Home Assistant](#domotica-via-home-assistant).
+Op **Windows, Mac en Android** kun je in versie 5.0 rechtstreeks lampen, dimmers en schakelaars bedienen. De bestaande controller en zijn programmering blijven in gebruik. Voor deze route heb je geen Google-account of Home Assistant nodig. Op **iPhone en iPad** gebruik je [je eigen Home Assistant](#domotica-via-home-assistant).
 
 ### Welk adres vul ik in?
 
@@ -117,7 +181,7 @@ Open op [iPhone of iPad](#iphone-en-ipad) de webapp en kies **Mijn tools → Lok
 
 Je gsm kiest de zender. De tablet speelt de radiostream zelf af. De app stuurt hiervoor de zenderkeuze of pauze en een tijdstip naar je eigen Home Assistant. Die kan de geschiedenis van de helper bewaren. Geluid van andere apps op je gsm valt hierbuiten.
 
-1. Installeer op je **Android-tablet én Android-gsm** versie 4.2. Verbind elk toestel via **Koppelingen** met dezelfde Home Assistant. Geef elk toestel een eigen toegangstoken. Gebruik automatische tijd op beide apparaten.
+1. Installeer op je **Android-tablet én Android-gsm** versie 5.0. Verbind elk toestel via **Koppelingen** met dezelfde Home Assistant. Geef elk toestel een eigen toegangstoken. Gebruik automatische tijd op beide apparaten.
 2. Open in Home Assistant **Instellingen → Apparaten en diensten → Helpers → Helper aanmaken → Tekst**. Geef de helper de naam **Mijn Huis 3D Radio**, kies minstens **64** als maximumlengte en controleer de entiteits-ID `input_text.mijn_huis_3d_radio`. De app gebruikt precies deze naam. [Uitleg van Home Assistant](https://www.home-assistant.io/integrations/input_text/).
 3. Open op de tablet **Radio → Tablet bedienen → Op dit toestel ontvangen**. Wacht op **Ontvangst aan**. Zet het mediavolume zacht voor de eerste test. Je kunt terug naar het huis zolang de app zichtbaar blijft.
 4. Open op de gsm **Radio → Tablet bedienen**, kies bijvoorbeeld **MNM** in de keuzelijst en tik op **Speel op tablet**. Kies een andere zender om te wisselen. Tik op **Pauze** om te stoppen. De gewone zenderknoppen spelen op de gsm zelf.
@@ -166,7 +230,7 @@ Kies **Mijn tools → ＋ Toestel toevoegen**. Dit kan ook via **IP & domotica**
 | [Qbus, Niko Home Control I en II, IPBuilding IPBox](#lokale-domotica) | Lokaal met de juiste controller of gateway | Lokaal met de juiste controller of gateway | Via Home Assistant |
 | Philips Hue, Shelly Gen2+ en HomeWizard P1 | Rechtstreeks op je thuisnetwerk | Rechtstreeks op je thuisnetwerk | Via je eigen Home Assistant |
 | Tuya / Smart Life | Via Home Assistant | Lokaal voor ondersteunde modellen of via Home Assistant | Via Home Assistant |
-| Camera, deurbel en thermostaat | Via Home Assistant | Via Home Assistant | Via Home Assistant met HTTPS |
+| Camera, deurbel en thermostaat | Via Home Assistant | Op Windows ook een [vrije HomeKit-thermostaat](#thermostaat-via-homekit). Anders via Home Assistant | Via Home Assistant met HTTPS |
 
 ### Je eerste apparaat
 
@@ -228,6 +292,7 @@ Ook een start door een andere app kan als extra uur tellen. De regel kan de ther
 
 ## Wat veranderde er?
 
+- **[5.0](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v5.0)** brengt een eigen domoticaserver voor Windows en Mac. Maak lokale scènes en een weekklok, deel geselecteerde lampen en stekkers met Android en controleer opdrachten in het logboek. Op Windows kun je één vrije HomeKit-thermostaat rechtstreeks proberen. De webapp toont de stappen voor de computer.
 - **[4.2](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.2)** voegt het kerstthema en een instelhulp voor een extra verwarmingsuur toe. Bij geblokkeerde opslag krijg je een specifieke melding voor snelkoppelingen, opstellingen en het maandbudget waar beschikbaar. Op smalle Android-schermen past de instelknop op twee regels.
 - **[4.1](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.1)** geeft je een eigen [privacyvenster](#privacy-en-voorwaarden), lokale suggesties en uitleg bij foutcodes. Na een mislukte opdracht bij lokale domotica blijven de namen zichtbaar en staat de stand op onbekend. Kies **Vernieuwen** voor je opnieuw schakelt. De bediening heeft duidelijkere namen voor schermlezers en behoudt de toetsenbordfocus bij verversen.
 
@@ -360,6 +425,8 @@ PortalPC telt vrijwillig ingestuurde codes na controle per soort op. Vanaf vijf 
 
 ## Privacy
 
+**Domoticaserver** · De computer bewaart je regels, de laatste uitvoering per regel en maximaal 100 logboekregels lokaal. De laatste 25 staan in het scherm. Bij delen kunnen alle gekoppelde Android-toestellen de gekozen namen, toestellen en standen opvragen en schakelen. De lokale netwerkdienst staat standaard uit. De tijdelijke code vervalt na gebruik of na vijf minuten. Op Android beschermt de systeemkluis de toegangssleutel. Met **Alle koppelingen intrekken** maak je de toegang ongeldig. De Windows-proef bewaart de HomeKit-koppeling versleuteld onder je eigen Windows-account. Deze functies versturen je gegevens niet naar PortalPC of GitHub.
+
 **Wie beheert de gegevens?** · Portal Pc (PortalPC Technieken), België · btw BE 0742.839.559 · info@portalpc.be. Bedrijfsgegevens en vestiging vind je in KBO Public Search via ondernemingsnummer 0742839559. Editie 4.1 · 22 december 2026.
 
 **Jouw woning** · Instellingen, koppelingen en metingen staan op je toestel, je eigen server of bij de diensten die je kiest. Wie toegang heeft tot hetzelfde gebruikersprofiel kan ook de lokale suggesties zien. Beveilig je toestellen. Je blijft zelf verantwoordelijk voor gepast gebruik van beelden en opnames.
@@ -429,7 +496,7 @@ Ook zonder geopende app kun je via GitHub een seintje krijgen. Kies bovenaan dez
 
 ## Eerste keer openen
 
-**Android** · Open de gedownloade APK op je telefoon of tablet en volg de installatie op het scherm. Start **Mijn Huis 3D Eigen Woning**. Voor deze versie heb je geen koppelcode nodig.
+**Android** · Open de gedownloade APK op je telefoon of tablet en volg de installatie op het scherm. Start **Mijn Huis 3D Eigen Woning**. Zonder computer kun je meteen beginnen. Alleen voor de afstandsbediening van de domoticaserver heb je een koppelcode nodig.
 
 **Windows** · Open het installatiebestand en volg de stappen in het Nederlands. Start daarna **Mijn Huis 3D - Eigen Woning** via Start. Kies je voor de zip, gebruik dan **Alles uitpakken** en open **MijnHuis3D → MijnHuis.exe**. Laat de mappen `_internal` en `Licenties` bij het programma staan. Het dashboard opent in de browser. Houd het programmavenster open om metingen te verzamelen. Via **Dashboard openen** kom je terug als je de browser sluit. De Windows-app is niet digitaal ondertekend.
 
@@ -487,7 +554,7 @@ Ondersteuning verschilt per model en firmware. Dit is een testversie. Een rechts
 
 ## Camera’s, deurbel en verwarming
 
-Voor een liveverbinding met deze apparaten heb je een eigen, werkende [Home Assistant](https://www.home-assistant.io/getting-started/) nodig. Voeg daar eerst de apparaten van je merk toe. De P1-meter en de rechtstreekse apparaatkoppelingen hierboven blijven ook zonder Home Assistant werken.
+Voor een vrije wifi-thermostaat kun je op Windows de [rechtstreekse HomeKit-koppeling](#thermostaat-via-homekit) proberen. Voor de volgende koppelingen gebruik je een eigen, werkende [Home Assistant](https://www.home-assistant.io/getting-started/) nodig. Voeg daar eerst de apparaten van je merk toe. De P1-meter en de rechtstreekse apparaatkoppelingen hierboven blijven ook zonder Home Assistant werken.
 
 1. Open je profiel in Home Assistant. Maak bij **Beveiliging → Langdurige toegangstokens** een token voor dit toestel. Gebruik bij voorkeur een aparte gebruiker zonder beheerrechten. [Uitleg over toegangstokens](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token).
 2. Open **Koppelingen** in Mijn Huis 3D. Vul het adres van je eigen Home Assistant in, zonder dashboardpad. Controleer het adres voordat je het token invoert. Gebruik bij voorkeur HTTPS met een geldig certificaat.
@@ -549,7 +616,7 @@ Voor MQTT op Windows en Mac gebruikt de app [Eclipse Paho MQTT Python](https://g
 
 De speler gebruikt [hls.js 1.7.5](https://github.com/video-dev/hls.js). De Android-app bevat ook [Java-WebSocket](https://github.com/TooTallNate/Java-WebSocket) en [SLF4J](https://www.slf4j.org/). De bijbehorende licenties zijn in de APK opgenomen.
 
-De Windows-zip bevat licenties van de gebruikte bibliotheken in de map `Licenties`. Voor het zoeken van een meter gebruikt de Windows-app python-zeroconf 0.148.0. Deze bibliotheek is vervangbaar. Zie `Licenties/zeroconf/LEESMIJ.txt` voor de instructies.
+De Windows-zip bevat licenties van de gebruikte bibliotheken in de map `Licenties`. De Windows-app gebruikt python-zeroconf voor lokale apparaatdetectie. Deze bibliotheek is vervangbaar. Zie `Licenties/zeroconf/LEESMIJ.txt` voor de instructies.
 
 Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bijbehorende bibliotheken. De meegeleverde handleiding wijst de mappen aan.
 
@@ -558,13 +625,13 @@ Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bi
 
 | Bestand | SHA-256 |
 | --- | --- |
-| Windows-installer | `1023978954ef3f972aa8239527d002c4f6b09c805ab9b8f5aee39d00462901b4` |
-| APK | `69731cd1c98d852d1108de5238aaeae40ecab4319573abef765d5ef80a98a10c` |
-| Windows-zip | `e1439cbb01d57f456fa13dc493f8d7ec3a9b5a3354422f238d9d50a7903829b8` |
-| Mac-zip | `856b0ed0956d25fede59d710e87881df781787524d1fe95c7411ea8172e94867` |
+| Windows-installer | `752bbea56e242b0a460359967b94d9727cb8f154d54169df778908629244d3d9` |
+| APK | `fc8ae27d168cc7d87c3e568756a3f0e2563831dbdc2a004666af8f085710e2b3` |
+| Windows-zip | `4e60393b9d03d0226cc61ab5c968577358a75863930a200c00c93de0c557ee59` |
+| Mac-zip | `5e849f49ab7008be14fafce47aa6a20950d5d02fd5caf40ddcf6fb346aa142e4` |
 
-Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-4.2-macOS-universal.zip`.
+Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-5.0-macOS-universal.zip`.
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-4.2*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-5.0*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
