@@ -4,34 +4,36 @@
 
 **Eén plek voor je huis.** Zet je camera, verbruik, radio en boodschappen naast elkaar. Kies zelf wat je wilt zien via [Mijn tools](#je-eigen-beginscherm-in-drie-stappen). Via je eigen Home Assistant kun je ook camera’s, een deurbel en verwarming toevoegen en opdrachten naar Google Home sturen. Je begint met een lege woning. Google Home en een P1-meter zijn optioneel.
 
-Met **[Lokale domotica](#lokale-domotica)** bedien je in versie 4.1 ondersteunde lampen, dimmers en schakelaars van Qbus, Niko Home Control en IPBuilding. Op Windows, Mac en Android koppel je de installatie rechtstreeks via je thuisnetwerk. Op iPhone en iPad gebruik je je eigen Home Assistant.
+Met **[Lokale domotica](#lokale-domotica)** bedien je in versie 4.2 ondersteunde lampen, dimmers en schakelaars van Qbus, Niko Home Control en IPBuilding. Op Windows, Mac en Android koppel je de installatie rechtstreeks via je thuisnetwerk. Op iPhone en iPad gebruik je je eigen Home Assistant.
 
 **Gebouwd door PortalPC** · Meer informatie via [info@portalpc.be](mailto:info@portalpc.be)
 
 [Privacy en voorwaarden](#privacy-en-voorwaarden) · [Algemene voorwaarden](#algemene-voorwaarden) · [Zonder Google beginnen](#toestellen-toevoegen-zonder-google) · [Server toevoegen](#je-eigen-server-of-nas-toevoegen) · [Wat is nieuw?](#wat-veranderde-er) · [Bijwerken](#bijwerken-vanaf-een-eerdere-versie) · [Fout melden](#fout-melden)
 
-## Download versie 4.1
+## Download versie 4.2
 
-**Nieuw** · Open **Mijn tools → Privacy en voorwaarden**. Je bepaalt zelf of de app leert welke tools je vaak opent. Deze keuze staat op ieder toestel apart en begint uit. Lees vóór gebruik de [algemene voorwaarden](#algemene-voorwaarden) en [privacyinformatie](#privacy).
+**Nieuw in 4.2** · Kies een [kerstthema per scherm](#kerstthema) en maak een [extra verwarmingsuur](#een-extra-uur-verwarmen) met je eigen Home Assistant. Controleer bij een update altijd of je de editie **Eigen Woning** gebruikt.
+
+**Privacy** · Open **Mijn tools → Privacy en voorwaarden**. Je bepaalt zelf of de app leert welke tools je vaak opent. Deze keuze staat op ieder toestel apart en begint uit. Lees vóór gebruik de [algemene voorwaarden](#algemene-voorwaarden) en [privacyinformatie](#privacy).
 
 | Toestel | Download of webapp | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.1/MijnHuis3D-Eigen-Woning-4.1.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.1/MijnHuis3D-Eigen-Woning-4.1-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
-| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.1/MijnHuis3D-Eigen-Woning-4.1-Windows-x64.zip)** | Windows x64 met een moderne browser |
-| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.1/MijnHuis3D-Eigen-Woning-4.1-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.2/MijnHuis3D-Eigen-Woning-4.2.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.2/MijnHuis3D-Eigen-Woning-4.2-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
+| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.2/MijnHuis3D-Eigen-Woning-4.2-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v4.2/MijnHuis3D-Eigen-Woning-4.2-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
 | iPhone en iPad · webapp | **[Open in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/)** | Recente Safari · [Zet op beginscherm](#iphone-en-ipad) |
 
 Je begint met een lege woning. Kies je eigen apparaten via **Mijn tools**. Gebruik voor gedeelde bediening op meerdere toestellen je eigen Home Assistant.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.1) vind je dezelfde downloads. Kies het installatiebestand voor jouw toestel. De automatisch gemaakte bestanden **Source code** van GitHub bevatten geen installeerbare app.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.2) vind je dezelfde downloads. Kies het installatiebestand voor jouw toestel. De automatisch gemaakte bestanden **Source code** van GitHub bevatten geen installeerbare app.
 
 ## Snel aan de slag
 
 | Ik wil… | Waar begin ik? | Wat heb ik nodig? |
 | --- | --- | --- |
 | [Een installatie lokaal bedienen](#lokale-domotica) | Mijn tools → Lokale domotica | Het lokale adres en de juiste gegevens voor je merk |
-| [Radio bedienen vanaf mijn gsm](#radio-op-de-tablet-bedienen) | Radio → Tablet bedienen | Twee Android-toestellen met 4.1 en dezelfde Home Assistant |
+| [Radio bedienen vanaf mijn gsm](#radio-op-de-tablet-bedienen) | Radio → Tablet bedienen | Twee Android-toestellen met 4.2 en dezelfde Home Assistant |
 | [Buitenshuis mijn huis bedienen](#buitenshuis-verbinden) | Koppelingen → Verbinding | Een eigen, bereikbaar Home Assistant-adres met HTTPS |
 | [Een nachtschema maken](#cameraschemas-instellen) | Mijn tools → Cameraschema’s | Een camera en geschikte sensoren in Home Assistant |
 
@@ -39,7 +41,7 @@ Je kiest op elk toestel je eigen woning. De indeling en opgeslagen voorstellen b
 
 ## Lokale domotica
 
-Op **Windows, Mac en Android** kun je in versie 4.1 rechtstreeks lampen, dimmers en schakelaars bedienen. De bestaande controller en zijn programmering blijven in gebruik. Voor deze route heb je geen Google-account of Home Assistant nodig. Op **iPhone en iPad** gebruik je [je eigen Home Assistant](#domotica-via-home-assistant).
+Op **Windows, Mac en Android** kun je in versie 4.2 rechtstreeks lampen, dimmers en schakelaars bedienen. De bestaande controller en zijn programmering blijven in gebruik. Voor deze route heb je geen Google-account of Home Assistant nodig. Op **iPhone en iPad** gebruik je [je eigen Home Assistant](#domotica-via-home-assistant).
 
 ### Welk adres vul ik in?
 
@@ -115,7 +117,7 @@ Open op [iPhone of iPad](#iphone-en-ipad) de webapp en kies **Mijn tools → Lok
 
 Je gsm kiest de zender. De tablet speelt de radiostream zelf af. De app stuurt hiervoor de zenderkeuze of pauze en een tijdstip naar je eigen Home Assistant. Die kan de geschiedenis van de helper bewaren. Geluid van andere apps op je gsm valt hierbuiten.
 
-1. Installeer op je **Android-tablet én Android-gsm** versie 4.1. Verbind elk toestel via **Koppelingen** met dezelfde Home Assistant. Geef elk toestel een eigen toegangstoken. Gebruik automatische tijd op beide apparaten.
+1. Installeer op je **Android-tablet én Android-gsm** versie 4.2. Verbind elk toestel via **Koppelingen** met dezelfde Home Assistant. Geef elk toestel een eigen toegangstoken. Gebruik automatische tijd op beide apparaten.
 2. Open in Home Assistant **Instellingen → Apparaten en diensten → Helpers → Helper aanmaken → Tekst**. Geef de helper de naam **Mijn Huis 3D Radio**, kies minstens **64** als maximumlengte en controleer de entiteits-ID `input_text.mijn_huis_3d_radio`. De app gebruikt precies deze naam. [Uitleg van Home Assistant](https://www.home-assistant.io/integrations/input_text/).
 3. Open op de tablet **Radio → Tablet bedienen → Op dit toestel ontvangen**. Wacht op **Ontvangst aan**. Zet het mediavolume zacht voor de eerste test. Je kunt terug naar het huis zolang de app zichtbaar blijft.
 4. Open op de gsm **Radio → Tablet bedienen**, kies bijvoorbeeld **MNM** in de keuzelijst en tik op **Speel op tablet**. Kies een andere zender om te wisselen. Tik op **Pauze** om te stoppen. De gewone zenderknoppen spelen op de gsm zelf.
@@ -204,8 +206,29 @@ Stel dat je eigen server op `https://192.168.1.50:8443` staat. Vul dan `192.168.
 **Later aanpassen**  
 Open **Mijn tools → IP & domotica**, kies **Wijzigen** bij je server en daarna **Bewaren** of **Verwijderen**. Bij verwijderen verdwijnt alleen de koppeling op dit toestel. Je bestanden blijven op de server. Herhaal de stappen op elk toestel waarop je de server wilt zien.
 
+## Kerstthema
+
+Open **Mijn huis instellen** op Windows, Mac of Android. Open op iPhone of iPad **Jouw woning**. Kies bij **Kerstthema** of je de dennentakken en lichtjes wilt tonen. Automatisch volgt de datum op je toestel, van 1 december tot en met 6 januari. Kies aan of uit om zelf te beslissen. Elk scherm onthoudt zijn eigen keuze als lokale opslag beschikbaar is. De dag- en nachtweergave blijven apart instelbaar.
+
+## Een extra uur verwarmen
+
+Open **Mijn tools → Verwarming → Thermostaat bedienen** om je thermostaat zoals gewoonlijk te gebruiken. De optionele instelhulp eronder maakt een regel voor je eigen Home Assistant. Ze gebruikt alleen de drie namen die je invult. Kopiëren activeert niets.
+
+### Wanneer past dit bij je woning?
+
+Gebruik de regel voor één thermostaat met de standen **Uit** en **Verwarmen**. De regel bewaakt de eindtijd. Je bestaande programma blijft verantwoordelijk voor het starten van je normale blokken en de gewenste temperatuur. De weekuren in de helper moeten dus overeenkomen met de blokken waarin je wilt verwarmen. Controleer vooraf andere programma’s en vorstbeveiliging. Gebruik deze regel niet als ze noodzakelijke verwarming kan onderbreken.
+
+1. Open in Home Assistant **Instellingen → Apparaten & diensten → Helpers**. Kies of maak een **Schema** met alle uren waarop je normaal mag verwarmen. Kies een aparte **Timer** van één uur en schakel herstellen na herstart in.
+2. Zoek de volledige entiteits-ID van de thermostaat, het schema en de timer. Die beginnen met `climate.`, `schedule.` en `timer.`. Gebruik de waarden uit je eigen installatie. Deel geen toegangscode.
+3. Vul ze in bij **Mijn tools → Verwarming**. Kies **Regel maken** en **Regel kopiëren**. Als je browser kopiëren blokkeert, kopieer je de geselecteerde tekst zelf.
+4. Open in Home Assistant **Instellingen → Automatiseringen & scènes**. Maak een lege automatisering, open het menu en kies **Bewerken in YAML**. Vervang de lege inhoud door de regel. Controleer de namen en de uren voordat je opslaat. Gebruik één regel en één timer per thermostaat.
+5. Test terwijl je thuis bent. Zet de thermostaat buiten een blok van Uit naar Verwarmen en kijk of de timer aftelt. Zet je vroeger uit, dan stopt de timer. De temperatuur wijzigen verlengt het uur niet. Begint een gepland blok, dan geldt het normale schema. Bij het einde van dat blok schakelt de regel uit.
+
+Ook een start door een andere app kan als extra uur tellen. De regel kan de thermostaat buiten een blok uitschakelen als er geen timer loopt. Laat Home Assistant en de koppeling met de thermostaat beschikbaar. Na uitval kan een uitschakeling later plaatsvinden. Controleer de stand op de thermostaat bij een storing. Om de regeling te stoppen schakel je de automatisering uit en controleer je zelf de actuele stand.
+
 ## Wat veranderde er?
 
+- **[4.2](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.2)** voegt het kerstthema en een instelhulp voor een extra verwarmingsuur toe. Bij geblokkeerde opslag krijg je een specifieke melding voor snelkoppelingen, opstellingen en het maandbudget waar beschikbaar. Op smalle Android-schermen past de instelknop op twee regels.
 - **[4.1](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.1)** geeft je een eigen [privacyvenster](#privacy-en-voorwaarden), lokale suggesties en uitleg bij foutcodes. Na een mislukte opdracht bij lokale domotica blijven de namen zichtbaar en staat de stand op onbekend. Kies **Vernieuwen** voor je opnieuw schakelt. De bediening heeft duidelijkere namen voor schermlezers en behoudt de toetsenbordfocus bij verversen.
 
 - **[4.0](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.0)** voegt [Lokale domotica](#lokale-domotica) toe op Windows, Mac en Android. Verbind Qbus via de lokale MQTT-server, Niko I via de controller, Niko II via de Hobby API en IPBuilding via de IPBox. Bedien geschikte uitgangen en lees de stand terug. Op iPhone en iPad gebruik je de merkhandleiding voor Home Assistant.
@@ -535,13 +558,13 @@ Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bi
 
 | Bestand | SHA-256 |
 | --- | --- |
-| Windows-installer | `aefd243be8f9a4f1420c93828a9a805a44a9f0ffe4663c12c8e611a5be71bfac` |
-| APK | `98c53ea44cb57df58ec28f91af9218314222beab85ec8b46036f24156904b290` |
-| Windows-zip | `286e4b96823c5c7fdecdf558c5b11adc95203bea8ad99404ff19a509f4a666f0` |
-| Mac-zip | `969bad18d256863a9a22b855c870966e35e72270a7938fc60cdafbd804582342` |
+| Windows-installer | `1023978954ef3f972aa8239527d002c4f6b09c805ab9b8f5aee39d00462901b4` |
+| APK | `69731cd1c98d852d1108de5238aaeae40ecab4319573abef765d5ef80a98a10c` |
+| Windows-zip | `e1439cbb01d57f456fa13dc493f8d7ec3a9b5a3354422f238d9d50a7903829b8` |
+| Mac-zip | `856b0ed0956d25fede59d710e87881df781787524d1fe95c7411ea8172e94867` |
 
-Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-4.1-macOS-universal.zip`.
+Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-4.2-macOS-universal.zip`.
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-4.1*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-4.2*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
