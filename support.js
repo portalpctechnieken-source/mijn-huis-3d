@@ -11,7 +11,7 @@
   };
   const platforms=['Android','Windows','macOS','Webapp','Eigen pc','Eigen tablet'];
   const topics=['Algemeen','Verbinding','P1-meter','Energie','Camera','Deurbel','Verwarming','Verlichting','Weer','Updates','Weergave','Overig'];
-  if(!platforms.includes(product)||!['4.1','Eigen versie'].includes(version))return;
+  if(!platforms.includes(product)||!['4.2','Eigen versie'].includes(version))return;
   const rows=[];
   let dialog,topic,preview,explain,status,send,chosen=[];
   function mark(code){

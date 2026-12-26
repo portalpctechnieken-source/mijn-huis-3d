@@ -5,9 +5,9 @@ const $=id=>document.getElementById(id);
 const apple=!!$('tabs')&&!!$('houseTitle'), start=apple?document.querySelector('#home .headline'):$('woningStart');
 if(!start||$('port31'))return;
 const prefix=apple?'mh.ios.home.v1.tools31.':'portalpc.tools31.';
-let storageOK=true,frame=null;
+let frame=null;
 function read(key,def){try{return JSON.parse(localStorage.getItem(prefix+key))??def}catch{return def}}
-function save(key,d){try{localStorage.setItem(prefix+key,JSON.stringify(d));return true}catch{storageOK=false;return false}}
+function save(key,d){try{localStorage.setItem(prefix+key,JSON.stringify(d));return true}catch{return false}}
 const scope=()=>window.huisToolScope?.()||'';
 const signals=()=>window.huisToolSources?.()||[];
 const txt=(n,v)=>{if(n.textContent!==v)n.textContent=v};
@@ -71,7 +71,7 @@ const data=[
 const lookup=k=>data.find(x=>x[0]===k);
 let pins=read('pins',[]);pins=Array.isArray(pins)?[...new Set(pins.filter(k=>lookup(k)))]:[];
 const box=document.createElement('dialog');box.id='tool31';box.setAttribute('aria-labelledby','toolTitle31');
-box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 4.1</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
+box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 4.2</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
 document.body.append(box);
 const bar=document.createElement('div');bar.id='port31';if(apple)start.after(bar);else{
  start.append(bar);
@@ -85,7 +85,7 @@ const bar=document.createElement('div');bar.id='port31';if(apple)start.after(bar
 }
 let page='list',group=-1,query='';
 const area=$('toolBody31');
-const report=msg=>txt($('toolNote31'),storageOK?msg:'Opslaan is geblokkeerd. Wijzigingen gelden alleen in dit venster.');
+const report=msg=>txt($('toolNote31'),msg);
 const btn=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b};
 function paint(){
  bar.replaceChildren();
@@ -101,8 +101,9 @@ function paint(){
 function change(k){
  const row=lookup(k); if(!row)return;
  const on=pins.includes(k);
- pins=on?pins.filter(x=>x!==k):pins.concat(k);
- save('pins',pins);paint();drawCards();report(row[1]+(on?' verwijderd van je beginscherm.':' toegevoegd aan je beginscherm.'));
+ const next75=on?pins.filter(x=>x!==k):pins.concat(k);
+ if(!save('pins',next75))return report('Snelkoppeling niet bewaard. Controleer de vrije ruimte en lokale opslag.');
+ pins=next75;paint();drawCards();report(row[1]+(on?' verwijderd van je beginscherm.':' toegevoegd aan je beginscherm.'));
  $('toolCards31')?.querySelector('[data-pin="'+k+'"]')?.focus({preventScroll:true})
 }
 function drawCards(){
@@ -331,7 +332,7 @@ function srcPanel(k){
  const connect=btn(home?'Koppeling controleren':'Home Assistant koppelen',portalLink);area.append(connect);
  if(!home)return;
  const fields=panelTypes[k], wrap=document.createElement('div');area.append(wrap);
- function store(){save(key,list);srcPanel(k)}
+ function store(){if(!save(key,list)){srcPanel(k);report('Opstelling niet bewaard. Controleer de vrije ruimte en lokale opslag.');return}srcPanel(k)}
  function edit(idx){
   if(scope()!==home)return srcPanel(k);
   const old=list[idx], sources=signals();
@@ -400,7 +401,7 @@ function budget(){
  const f=line('form','','tForm');const b=btn('Opslaan');b.type='submit';f.append(l,b);
  f.onsubmit=e=>{e.preventDefault();const n=input.value.trim().replace(',','.');
  if(n&&(!/^\d{1,6}(\.\d\d?)?$/.test(n)||Number(n)<=0))return report('Vul een geldig bedrag in of laat het veld leeg.');
- save('goal',n?Number(n):null);costs();report(n?'Je budget is bewaard.':'Budget verwijderd.')};
+ if(!save('goal',n?Number(n):null))return report('Budget niet bewaard. Controleer de vrije ruimte en lokale opslag.');costs();report(n?'Je budget is bewaard.':'Budget verwijderd.')};
  const cost=line('p','','tMsg');cost.id='today31';
  area.append(line('p','Verdeel je maandbudget over de dagen van deze maand. De vergelijking gebruikt alleen het verbruik dat vandaag is gemeten en waarvoor je tarieven hebt ingevuld.'),f,cost,btn('Tarieven',()=>open('tariffs')));costs()
 }
@@ -411,15 +412,56 @@ function check(){
  }
  area.append(btn('Koppelingen',portalLink),btn('Opnieuw controleren',check))
 }
-function open(k){
+function extraHour75(){
+ detail('heat');
+ const main=btn('Thermostaat bedienen',()=>open('heat',true));main.className='tPrimary';
+ const card=line('section','','hour75');
+ area.append(main,card);
+ card.append(line('h3','Een extra uur verwarmen'),
+   line('p','Maak een regel voor je eigen Home Assistant. Als je buiten je weekschema van Uit naar Verwarmen gaat, stopt de verwarming een uur later. Een gepland blok neemt het over. De regel start zelf geen verwarming.'),
+   line('p','Ook een start via een andere app telt mee. Gebruik dit alleen met een thermostaat die Uit en Verwarmen ondersteunt, zonder een tweede programma of conflicterende vorstregeling.'),
+   line('p','Maak bij Instellingen → Apparaten & diensten → Helpers een schema met je toegestane uren en een aparte timer van één uur. Zet herstellen na herstart aan. Gebruik de volledige entiteits-ID’s van je eigen woning.'));
+ const form=line('form','','tForm');
+ const message=line('p','','tMsg');message.setAttribute('role','status');
+ const output=line('div','');output.hidden=true;
+ const code=document.createElement('textarea');code.readOnly=true;code.rows=8;code.spellcheck=false;code.setAttribute('aria-label','Automatisering voor Home Assistant');
+ const fields=[['Thermostaat','climate','woonkamer'],['Verwarmingsuren','schedule','verwarming'],['Extra timer','timer','extra_uur']].map(([label,domain,example])=>{
+  const l=line('label',label),f=document.createElement('input');f.autocomplete='off';f.spellcheck=false;f.autocapitalize='none';f.placeholder=domain+'.'+example;f.maxLength=180;f.required=true;
+  f.oninput=()=>{output.hidden=true;code.value='';message.textContent=''};
+  l.append(f);form.append(l);return [f,domain]
+ });
+ const go=btn('Regel maken');go.type='submit';form.append(go);
+ const copy=btn('Regel kopiëren',async()=>{
+  const value=code.value;if(!value)return;
+  try{await navigator.clipboard.writeText(value);if(code.value===value)message.textContent='Gekopieerd. Plak de regel in Home Assistant.'}
+  catch{if(code.value===value){code.focus();code.select();message.textContent='Kopieer de geselecteerde tekst zelf.'}}
+ });
+ output.append(line('p','Ga naar Instellingen → Automatiseringen & scènes. Maak een lege automatisering, kies in het menu Bewerken in YAML en vervang de inhoud door de regel hieronder. Controleer alle drie de namen vóór je opslaat. Deze regel kan je verwarming uitschakelen.'),code,copy);
+ form.onsubmit=e=>{
+  e.preventDefault();const ids=[];
+  for(const [f,d] of fields){
+   const v=f.value.trim();
+   if(!v.startsWith(d+'.')||!/^[a-z]+\.[a-z0-9]+(?:_[a-z0-9]+)*$/.test(v)){
+    message.textContent='Vul een geldige naam in zoals '+f.placeholder+'.';f.focus();return
+   }
+   ids.push(v)
+  }
+  code.value="alias: Mijn Huis 3D · Extra verwarmingsuur\ndescription: Buiten de verwarmingsblokken geeft een overgang van uit naar verwarmen één extra uur. Een nieuw blok neemt het over. De timer geeft zelf geen startopdracht aan de thermostaat.\ntriggers:\n- trigger: state\n  entity_id: climate.kies_thermostaat\n  to: heat\n  id: start\n  from: 'off'\n- trigger: state\n  entity_id: climate.kies_thermostaat\n  to: 'off'\n  id: uit\n- trigger: state\n  entity_id: schedule.kies_schema\n  to: 'on'\n  id: blok\n- trigger: state\n  entity_id: schedule.kies_schema\n  to: 'off'\n  id: einde\n- trigger: state\n  entity_id: timer.kies_timer\n  to: idle\n  id: verstreken\n- trigger: state\n  entity_id: timer.kies_timer\n  to: paused\n  id: pauze\n- trigger: homeassistant\n  event: start\n  id: herstel\n- trigger: time_pattern\n  seconds: '30'\n  id: controle\nconditions: []\nactions:\n- choose:\n  - alias: Een extra uur starten\n    conditions:\n    - condition: trigger\n      id: start\n    - condition: state\n      entity_id: schedule.kies_schema\n      state: 'off'\n    - condition: state\n      entity_id: climate.kies_thermostaat\n      state: heat\n    - condition: state\n      entity_id: timer.kies_timer\n      state:\n      - idle\n      - active\n      - paused\n    sequence:\n    - action: timer.start\n      target:\n        entity_id: timer.kies_timer\n      data:\n        duration: 01:00:00\n  - alias: Stop de timer bij uitzetten of een gepland blok\n    conditions:\n    - condition: state\n      entity_id: timer.kies_timer\n      state:\n      - active\n      - paused\n    - condition: or\n      conditions:\n      - condition: state\n        entity_id: schedule.kies_schema\n        state: 'on'\n      - condition: state\n        entity_id: climate.kies_thermostaat\n        state: 'off'\n    sequence:\n    - action: timer.cancel\n      target:\n        entity_id: timer.kies_timer\n  - alias: Buiten het schema uitschakelen als het uur voorbij is\n    conditions:\n    - condition: state\n      entity_id: schedule.kies_schema\n      state: 'off'\n    - condition: state\n      entity_id: climate.kies_thermostaat\n      state: heat\n    - condition: not\n      conditions:\n      - condition: state\n        entity_id: timer.kies_timer\n        state: active\n    sequence:\n    - condition: state\n      entity_id: schedule.kies_schema\n      state: 'off'\n    - condition: state\n      entity_id: climate.kies_thermostaat\n      state: heat\n    - condition: template\n      value_template: '{{ ''off'' in (state_attr(''climate.kies_thermostaat'', ''hvac_modes'') or []) and not is_state(''timer.kies_timer'', ''active'') }}'\n    - action: climate.set_hvac_mode\n      target:\n        entity_id: climate.kies_thermostaat\n      data:\n        hvac_mode: 'off'\nmode: queued\nmax: 8\n".replaceAll('climate.kies_thermostaat',ids[0]).replaceAll('schedule.kies_schema',ids[1]).replaceAll('timer.kies_timer',ids[2]);
+  output.hidden=false;message.textContent='Voorbeeld gereed. Controleer de namen in Home Assistant. Er is nog niets geactiveerd.';output.scrollIntoView({block:'nearest'})
+ };
+ card.append(form,message,output)
+}
+
+function open(k,control75=false){
  if(!lookup(k))return;
+ if(k==='heat'&&!control75)return extraHour75();
  if(k==='privacy48')return settings48();
  observe48(k);
  if(Object.prototype.hasOwnProperty.call(panelTypes,k))return srcPanel(k);
  if(k==='check')return check();
  if(k==='budget'&&!apple)return budget();
  if(apple&&k==='updates'){
-  detail(k);area.append(line('p','Webapp 4.1 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
+  detail(k);area.append(line('p','Webapp 4.2 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
  }
  const appleViews={p1:'energy',tariffs:'energy',budget:'energy',alert:'energy',lights:'devices',heat:'devices',agenda:'more',shop:'more',cam:'cameras',bell:'cameras'};
  if(apple&&appleViews[k]){
@@ -863,7 +905,7 @@ function base(type,label){
   box=make('dialog');box.id='connect32';box.setAttribute('aria-labelledby','c32title');
   const top=make('div',null,'c32top'),h=make('div');
   title=make('h2');title.id='c32title';
-  h.append(make('small','MIJN HUIS 3D   /   4.1'),title);
+  h.append(make('small','MIJN HUIS 3D   /   4.2'),title);
   const close=button('Sluiten',()=>box.close());close.id='c32close';top.append(h,close);
   body=make('div',null,'c32body');msg=make('p',null,'c32status');msg.setAttribute('role','status');
   box.append(top,body,msg);document.body.append(box);
@@ -1358,4 +1400,97 @@ window.cameraAddress32=anchor=>{
 function hook(){window.cameraAddress32(by('haCameraAdd')||by('cameraAdd'))}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else hook();
 window.addEventListener('load',hook);
+})();
+
+;/* winter-75 */
+(()=>{
+function winter75(panel) {
+  if (!winter75.attach) {
+    const key='mh3d.kerst.1', root=document.documentElement;
+    const choice=s=>s==='on'||s==='off'?s:'auto';
+    let mode='auto', timer, volatile=false;
+    try { mode=choice(localStorage.getItem(key)) } catch {}
+
+    // A single, static illustration, clipped to the house. No canvas or animation loop.
+    function decorate(){
+      const box=document.getElementById('photoStage') || document.getElementById('hero') || document.getElementById('scene');
+      if(!box || box.querySelector('.garland75'))return;
+      const sprigs=[[0,1,16],[22,9,24],[48,13,16],[70,16,6],[91,16,-3],[112,13,-13],[134,10,-10],[162,8,7],[181,13,15],[207,14,9],[228,12,-16]];
+      const branch=sprigs.map(([x,y,a],i)=>'<use href="#sprig75" transform="translate('+x+' '+y+') rotate('+a+') scale('+(i%3===0?1.1:.91)+')" />').join('');
+      const lamps=[[8,8],[40,19],[70,24],[99,20],[128,12],[162,13],[193,20],[222,20]];
+      const lights=lamps.map(([x,y])=>'<use href="#lamp75" x="'+x+'" y="'+y+'"/>').join('');
+      box.insertAdjacentHTML('beforeend',`<svg class="garland75" aria-hidden="true" focusable="false" viewBox="0 0 480 80" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="warm75"><stop stop-color="#fff5c3"/><stop offset=".24" stop-color="#ffce71" stop-opacity=".85"/><stop offset="1" stop-color="#ffad43" stop-opacity="0"/></radialGradient>
+          <radialGradient id="berry75" cx=".28" cy=".2" r=".83"><stop stop-color="#ffaca7"/><stop offset=".45" stop-color="#d94344"/><stop offset="1" stop-color="#841a2e"/></radialGradient>
+          <linearGradient id="brass75" x2="0.85" y2="0.6"><stop stop-color="#ffedac"/><stop offset=".52" stop-color="#f8c572"/><stop offset="1" stop-color="#b0772e"/></linearGradient>
+          <g id="sprig75" fill="none" stroke-linecap="round">
+            <path d="M-17 1 11 0 25 4M-12 0 9 10M-2 0 16-9" stroke="#15463d" stroke-width="4"/>
+            <path d="M-15 0 -6 9M-10 0 2 11M-5 1 10 12M-2 1 17 10M6 2 22 8M9 0 28 3M5 0 22-4M2 0 17-11M-5 0 10-12M-11 0 2-10M-14 0-5-8" stroke="#27775a" stroke-width="2.8"/>
+            <path d="M-7 0 3 6M-1 0 13 6M9 1 22 3M2-1 13-6M-8 0 4-6M-12 1-3 6" stroke="#7ab892" stroke-width="1.3"/>
+          </g>
+          <g id="lamp75"><circle r="14" fill="url(#warm75)"/><circle r="3.3" fill="#fff5be"/><circle r="1.8" fill="#fff"/></g>
+          <g id="bough75">
+            <path d="M-2-2Q60 28 129 9Q151 0 181 7T240 9" stroke="#0a3932" stroke-width="18" fill="none"/>
+            ${branch}
+            <path d="M-5 3Q64 37 128 12Q161 5 192 20Q217 27 244 13" fill="none" stroke="#e9b86c" stroke-width="1.4"/>
+            <g fill="url(#berry75)"><circle cx="53" cy="12" r="5"/><circle cx="62" cy="14" r="5"/><circle cx="56" cy="20" r="4.6"/><circle cx="149" cy="10" r="5"/><circle cx="156" cy="16" r="4.5"/></g>
+            <path d="M107 19v13M204 20v16" stroke="#fff1a7" stroke-width="1.5"/>
+            <path d="M104 31h6v4h-6zM201 36h6v4h-6z" fill="#ffd288"/>
+            <circle cx="107" cy="40" r="7" fill="url(#berry75)"/>
+            <circle cx="204" cy="43" r="5" fill="url(#brass75)"/>
+            ${lights}
+          </g>
+        </defs>
+        <use href="#bough75"/><use href="#bough75" transform="translate(480 0) scale(-1 1)"/>
+        <path d="M240 16v21" stroke="#ffe0a6" stroke-width="1.8"/>
+        <circle cx="240" cy="51" r="30" fill="url(#warm75)"/>
+        <path d="M240 32 246 45 260 48 249 57 252 71 240 64 228 71 231 57 220 48 234 45Z" fill="url(#brass75)" stroke="#ffe9ad" stroke-width="1.5"/>
+        <path d="M240 32 240 53 234 45ZM260 48 240 53 246 45ZM252 71 240 53 249 57ZM228 71 240 53 240 64ZM220 48 240 53 231 57Z" fill="#fff1be"/>
+      </svg>`);
+    }
+
+    function paint(){
+      const d=new Date(), month=d.getMonth();
+      const active=mode==='on'||(mode==='auto'&&(month===11||(month===0&&d.getDate()<=6)));
+      root.classList.toggle('kerst75',active);
+      if(active)decorate();
+      const select=document.getElementById('kerstKeuze75');
+      if(select){
+        select.value=mode;
+        select.closest('.season75').querySelector('small').textContent=
+          (mode==='auto'?'1 december t/m 6 januari':'Op dit toestel')+' · '+(active?'Nu aan':'Nu uit')+(volatile?' · Alleen deze sessie':'');
+      }
+      clearTimeout(timer);
+      if(mode==='auto')timer=setTimeout(paint,new Date(d.getFullYear(),month,d.getDate()+1,0,0,1)-d);
+    }
+    winter75.attach=target=>{
+      if(target&&!target.querySelector('.season75')){
+        const label=document.createElement('label');
+        label.className='season75';
+        label.innerHTML='<span><strong>Kerstthema</strong><small role="status"></small></span><select id="kerstKeuze75" aria-label="Kerstthema op dit toestel" autocomplete="off"><option value="auto">Automatisch</option><option value="on">Aan</option><option value="off">Uit</option></select>';
+        const select=label.querySelector('select');
+        select.addEventListener('change',()=>{
+          mode=choice(select.value);
+          try{localStorage.setItem(key,mode);volatile=false}catch{volatile=true}
+          paint();
+        });
+        const before=target.querySelector(':scope > .portal-contact, :scope > #preferences, :scope > #setupWeather');
+        if(before?.id==='preferences')before.after(label);
+        else if(before)before.before(label);
+        else target.append(label);
+      }
+      paint();
+    };
+    window.addEventListener('storage',e=>{if(e.key===key||e.key===null){mode=choice(e.newValue);paint()}});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
+    window.addEventListener('pageshow',paint);
+  }
+  winter75.attach(panel);
+}
+(() => {
+  const start = () => winter75(document.getElementById('profileFields') || document.getElementById('settings'));
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+})();
 })();

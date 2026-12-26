@@ -265,3 +265,48 @@ section.ppAudio32 :is(button,a,summary):focus-visible{outline:3px solid #99e4ff;
 #tool31 .ppPanel :focus-visible,#tool31 .ppStrip button:focus-visible{outline:3px solid #ffdc7f;outline-offset:3px}
 @media(max-width:500px){#tool31 .ppPanel .ppNav button{flex:auto;font-size:13px;padding:6px 8px}#tool31 .ppStrip strong{width:100%}}
 
+
+.hour75{margin-top:14px;padding:clamp(12px,3vw,22px);border:1px solid #598897;border-radius:18px;background:#10293b;color:#efffff;overflow-wrap:anywhere;line-height:1.55}.hour75 h3{margin:0;color:#9cf4de}.hour75 p{max-width:70ch}.hour75 textarea{box-sizing:border-box;width:100%;border-radius:8px;background:#081926;color:#dbf9ff;padding:10px;font-size:14px}.hour75 input{box-sizing:border-box;width:100%;min-width:0}.hour75 label{min-width:0}.hour75 [hidden]{display:none!important}
+
+/* winter-75 */
+.garland75 {display:none!important}
+html.kerst75 body :is(#scene,#photoStage,#hero) svg.garland75 {
+  display:block!important;position:absolute;inset:0 auto auto 50%;transform:translateX(-50%);
+  width:55%;max-width:510px;height:auto!important;aspect-ratio:6;max-height:24%;color:inherit;
+  pointer-events:none;user-select:none;overflow:visible;z-index:1;
+  background:none;border:0;padding:0;margin:0;
+  filter:drop-shadow(0 2px 3px #001c2399)
+}
+html body :is(#profileFields,#settings,#plus20) label.season75 {
+  box-sizing:border-box;display:flex;flex-flow:row wrap;align-items:center;
+  justify-content:space-between;gap:10px 12px;width:100%;margin:12px 0;padding:12px 14px;
+  background:linear-gradient(112deg,#183e38,#132831);color:#fff8df;border:1px solid #47796a;
+  border-radius:14px;line-height:1.35;text-align:left;font-size:16px
+}
+html body label.season75>span{display:grid;min-width:0;gap:3px}
+html body label.season75>span strong{color:#ffe3a3;font-size:16px;font-weight:650}
+html body :is(#profileFields,#settings,#plus20) label.season75 small {
+  display:block;margin:0;color:#d9ece6;font-size:13px;font-weight:400;line-height:1.4
+}
+html body :is(#profileFields,#settings,#plus20) label.season75 select {
+  box-sizing:border-box;min-width:0;min-height:44px;width:auto;max-width:100%;
+  margin:0;padding:8px 10px;border:1px solid #72958f;border-radius:10px;
+  color:#fff9e9;background:#10292c;color-scheme:dark;appearance:auto;cursor:pointer;
+  font:500 16px/1.35 "Segoe UI",Roboto,system-ui,sans-serif
+}
+html body label.season75 select:focus-visible{outline:2px solid #ffe3a3;outline-offset:3px}
+@media(max-width:500px){
+  html body :is(#profileFields,#settings,#plus20) label.season75 select{width:100%}
+}
+@media(forced-colors:active){html.kerst75 body svg.garland75{visibility:hidden}}
+html.kerst75 body {
+  background:radial-gradient(ellipse at 9% -8%,#164a43,transparent 52%),linear-gradient(122deg,#081e23,#0c1726 76%)
+}
+html.kerst75 body.night {background:radial-gradient(ellipse at 12% 0%,#133632,transparent 54%),#08121d}
+html.kerst75 body>header .brand :is(em,#houseName),html.kerst75 body #home .headline .eyebrow,
+html.kerst75 body .scene-head .eyebrow {color:#ffe1a3}
+html.kerst75 body>header .brand :is(.logo,img){border-color:#be9c5e;box-shadow:0 0 0 2px #e6b96836}
+html.kerst75 body #scene #photoStage,html.kerst75 body #hero {
+  outline:1px solid #c8a667;outline-offset:-1px
+}
+html.kerst75 body #photoStage .day-badge{z-index:2}
