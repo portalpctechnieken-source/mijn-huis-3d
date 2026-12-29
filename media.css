@@ -97,3 +97,28 @@
 #ewMediaMini .ew-move{width:44px;font-size:20px}
 @media(max-width:425px){#ewMediaMini button{padding:7px;font-size:13px}#ewMediaMini .ew-expand:first-child{padding-inline:6px}}
 @media(max-height:540px){#ewMediaMini:not(.ew-high){bottom:calc(6px + env(safe-area-inset-bottom))}}
+
+
+/* Radio volume stays local to the player. */
+#ewMedia .ew-volume {
+  display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px;
+  padding:6px 12px; background:#122c3a; border:1px solid var(--ew-line); border-radius:14px;
+}
+#ewMedia .ew-volume label {
+  display:flex; flex:1 1 184px; align-items:center; gap:12px;
+  font-size:14px; font-weight:600; color:inherit;
+}
+#ewMedia .ew-volume input[type=range] {
+  width:100%; min-width:64px; flex:1; padding:0; margin:0; min-height:44px;
+  accent-color:var(--ew-accent); background:none; cursor:pointer; box-shadow:none;
+}
+#ewMedia .ew-volume output {min-width:4ch; text-align:right; font-variant-numeric:tabular-nums}
+#ewMedia .ew-volume span {flex:1 1 184px; padding-block:6px}
+#ewMediaMini button[hidden] {display:none!important}
+#ewMedia .ew-recover, #ewMediaMini .ew-recover {
+  color:#18272e; background:#ffdf98; border-color:transparent; font-weight:700;
+}
+#ewMedia .ew-recover {margin-inline-start:auto}
+#ewMediaMini.ew-silent {flex-wrap:wrap}
+#ewMediaMini.ew-silent .ew-recover {order:10; flex-basis:100%}
+@media(max-width:520px){#ewMedia .ew-recover{width:100%}}

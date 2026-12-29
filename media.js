@@ -56,6 +56,77 @@
   }
   // Compact radio 32
   let held, hold, fold, miniHold;
+  // Only radio owns this setting. Camera, intercom and device media volume stay separate.
+  const soundKey = storage.replace(/favorites$/, 'sound.v1');
+  let level=45, silenced=false, adjustable=true;
+  let volumeRow, range, percent, deviceHint, recover, miniRecover;
+  function readSound(){
+    try {
+      const saved=JSON.parse(localStorage.getItem(soundKey));
+      if(Number.isInteger(saved?.level) && saved.level>=0 && saved.level<=100 &&
+        typeof saved.muted==='boolean'){
+        level=saved.level;
+        silenced=saved.muted;
+      }
+    }catch{}
+  }
+  function rememberSound(){
+    try{localStorage.setItem(soundKey,JSON.stringify({level,muted:silenced}))}catch{}
+  }
+  function setGain(audio){
+    if(adjustable){
+      try{
+        const gain=level/100;
+        audio.volume=gain;
+        adjustable=Math.abs(audio.volume-gain)<.0001;
+      }catch{adjustable=false}
+    }
+    // A read-only volume property must not turn a stored zero into full volume.
+    audio.muted=silenced||(!adjustable && level===0);
+  }
+  function chooseSound(value,muted=false){
+    level=value;
+    silenced=muted;
+    if(active)setGain(active.audio);
+    rememberSound();
+    refresh();
+  }
+  function recoverSound(){
+    if(level!==0)return;
+    chooseSound(adjustable?25:45);
+    if(dialog.open && adjustable)range.focus({preventScroll:true});
+  }
+  function setupSound(){
+    readSound();
+    // Test an unattached element without a source before offering a percentage.
+    try{
+      const probe=document.createElement('audio');
+      probe.volume=.45;
+      adjustable=Math.abs(probe.volume-.45)<.0001;
+    }catch{adjustable=false}
+    volumeRow=node('div', dialog, '', 'ew-volume');
+    const label=node('label',volumeRow,'Radiovolume');
+    range=node('input',label);
+    range.type='range';range.min='0';range.max='100';range.step='1';
+    range.setAttribute('aria-label','Radiovolume');
+    range.oninput=()=>chooseSound(range.valueAsNumber);
+    percent=node('output',volumeRow);
+    deviceHint=node('span',volumeRow,'Gebruik de volumeknoppen van je toestel.');
+    recover=button(volumeRow,'',recoverSound,'ew-recover');
+  }
+  function renderSound(){
+    volumeRow.hidden=current!=='radio' && !active && !held;
+    range.parentElement.hidden=percent.hidden=!adjustable;
+    deviceHint.hidden=adjustable;
+    range.value=String(level);
+    percent.textContent=level+'%';
+    for (const control of [recover,miniRecover]){
+      control.hidden=level!==0;
+      control.textContent=adjustable?(active?'Geluid aan · 25%':'Volume op 25%'):'Geluid aan';
+    }
+    mini.classList.toggle('ew-silent',level===0);
+  }
+
   function setup() {
     try {
       const saved = JSON.parse(localStorage.getItem(storage));
@@ -79,11 +150,9 @@
     fold.title='Verder luisteren terwijl je je huis bedient';
     hold = button(now,'Pauze',pauseOrResume);
     star = button(now,'Bewaar favoriet',toggleFavorite);
-    mute = button(now,'Dempen',()=>{
-      active.audio.muted = !active.audio.muted;
-      refresh();
-    });
+    mute = button(now,'Dempen',()=>chooseSound(level,!silenced));
     button(now,'Stop',()=>stop(),'ew-stop');
+    setupSound();
     list = node('div', dialog, '', 'ew-list');
     mini = node('div',document.body,'','ew-mini');
     mini.id = 'ewMediaMini';
@@ -99,6 +168,7 @@
     },'ew-move');
     move.setAttribute('aria-label','Radio bovenaan zetten');
     button(mini,'Stop',()=>{ stop(); mini.hidden = true; },'ew-stop');
+    miniRecover=button(mini,'',recoverSound,'ew-recover');
     dialog.addEventListener('close',refresh);
     window.addEventListener('pagehide',()=>stop());
   }
@@ -114,22 +184,23 @@
     if (active) {
       const {id,audio}=active;
       // End the live connection instead of buffering an indefinitely growing feed.
-      stop('',{id,muted:audio.muted,state:'Pauze'});
-    } else if (held) play(held.id,held.muted);
+      stop('',{id,state:'Pauze'});
+    } else if (held) play(held.id);
   }
   function refresh() {
     const item=active||held;
     now.hidden = !item;
     mini.hidden = !item || dialog.open;
+    renderSound();
     if (!item) return;
     star.textContent = favorites.has(item.id) ? 'Verwijder favoriet' : 'Bewaar favoriet';
-    mute.hidden = !active;
+    mute.hidden = !active || level===0;
     mute.textContent = active?.audio.muted ? 'Geluid aan' : 'Dempen';
     hold.textContent=miniHold.textContent=active?'Pauze':held.failed?'Opnieuw':'Hervat';
-    mini.dataset.live=String(item.state==='Live');
+    mini.dataset.live=String(item.state==='Live' && !silenced && level>0);
     const expand=mini.firstElementChild;
     const label=name(item.id);
-    const state=active?.audio.muted?'Gedempt':item.state;
+    const state=!active?item.state:level===0?(adjustable?'Gedempt · 0%':'Gedempt'):silenced?'Gedempt':item.state;
     expand.replaceChildren();
     node('b',expand,label);
     node('small',expand,state+' · Open');
@@ -137,7 +208,7 @@
     if (!held?.failed) {
       status.replaceChildren();
       node('b',status,label);
-      node('span',status,item.state);
+      node('span',status,state);
     }
   }
   function stop(message='',saved=null) {
@@ -154,19 +225,29 @@
     status.textContent = message;
     refresh();
   }
-  function play(id,muted=false) {
+  function play(id) {
     if (!stations.has(id)) return;
     stop();
     const audio = node('audio',dialog);
     audio.hidden = true;
-    audio.muted=muted;
+    setGain(audio);
+    audio.addEventListener('volumechange',()=>{
+      if(active?.audio!==audio)return;
+      const next=adjustable?Math.round(audio.volume*100):level;
+      if(next===level && audio.muted===(silenced||(!adjustable && level===0)))return;
+      if(!adjustable && level===0 && !audio.muted){audio.muted=true;return}
+      level=next;
+      silenced=audio.muted;
+      rememberSound();
+      refresh();
+    });
     audio.preload = 'none';
     active = {audio, id, state:'Verbinden…'};
     refresh();
     const fail = () => {
       if (active?.audio !== audio) return;
       const message = 'Geen verbinding met ' + name(id) + '. Probeer het opnieuw of kies een andere zender.';
-      stop(message,{id,muted:audio.muted,state:'Onderbroken',failed:true});
+      stop(message,{id,state:'Onderbroken',failed:true});
     };
     function wait() {
       if (active?.audio !== audio) return;
@@ -225,6 +306,7 @@
   }
   function show(key) {
     current = key;
+    renderSound();
     for (const item of dialog.querySelectorAll('[data-mode]')) {
       item.setAttribute('aria-pressed',String(item.dataset.mode === key));
     }

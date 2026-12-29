@@ -72,7 +72,7 @@ const data=[
 const lookup=k=>data.find(x=>x[0]===k);
 let pins=read('pins',[]);pins=Array.isArray(pins)?[...new Set(pins.filter(k=>lookup(k)))]:[];
 const box=document.createElement('dialog');box.id='tool31';box.setAttribute('aria-labelledby','toolTitle31');
-box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 5.0</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
+box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 5.0.1</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
 document.body.append(box);
 const bar=document.createElement('div');bar.id='port31';if(apple)start.after(bar);else{
  start.append(bar);
@@ -477,7 +477,7 @@ function hub50(){
    tag.textContent='Op je thuisnetwerk';
    headline('Start op je pc of Mac','Maak van je eigen computer een domoticaserver. Laat die aan voor automatische schakelmomenten.');
    for(const [k,v] of [
-    ['1 · Open Mijn Huis 3D 5.0','Kies op Windows of macOS de knop Domoticaserver.'],
+    ['1 · Open Mijn Huis 3D 5.0.1','Kies op Windows of macOS de knop Domoticaserver.'],
     ['2 · Koppel je apparaten','Voeg een lamp of een schakelaar toe. Bij Lokale domotica kun je uitgangen van je installatie inlezen.'],
     ['3 · Kies je schakelmomenten','Maak een regel, kies de dagen en het uur, bewaar de regel en activeer hem op de computer.'],
     ['4 · Bedien via Android','Deel apparaten op de computer, activeer de verbinding bij Android en maak een tijdelijke code. Open de domoticaserver in de Android-app om te koppelen.']
@@ -736,7 +736,7 @@ function open(k,control75=false){
  if(k==='check')return check();
  if(k==='budget'&&!apple)return budget();
  if(apple&&k==='updates'){
-  detail(k);area.append(line('p','Webapp 5.0 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
+  detail(k);area.append(line('p','Webapp 5.0.1 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
  }
  const appleViews={p1:'energy',tariffs:'energy',budget:'energy',alert:'energy',lights:'devices',heat:'devices',agenda:'more',shop:'more',cam:'cameras',bell:'cameras'};
  if(apple&&appleViews[k]){
@@ -1180,7 +1180,7 @@ function base(type,label){
   box=make('dialog');box.id='connect32';box.setAttribute('aria-labelledby','c32title');
   const top=make('div',null,'c32top'),h=make('div');
   title=make('h2');title.id='c32title';
-  h.append(make('small','MIJN HUIS 3D   /   5.0'),title);
+  h.append(make('small','MIJN HUIS 3D   /   5.0.1'),title);
   const close=button('Sluiten',()=>box.close());close.id='c32close';top.append(h,close);
   body=make('div',null,'c32body');msg=make('p',null,'c32status');msg.setAttribute('role','status');
   box.append(top,body,msg);document.body.append(box);
