@@ -225,7 +225,8 @@
     status.textContent = message;
     refresh();
   }
-  function play(id) {
+  const retryDelays = [1000, 3000];
+  function play(id, attempt=0) {
     if (!stations.has(id)) return;
     stop();
     const audio = node('audio',dialog);
@@ -244,23 +245,47 @@
     audio.preload = 'none';
     active = {audio, id, state:'Verbinden…'};
     refresh();
-    const fail = () => {
+    // Eén timer per speler. Stop, pauze en zenderwissels annuleren ook een geplande poging.
+    let waiting=false, retrying=false;
+    const finish = () => {
       if (active?.audio !== audio) return;
       const message = 'Geen verbinding met ' + name(id) + '. Probeer het opnieuw of kies een andere zender.';
       stop(message,{id,state:'Onderbroken',failed:true});
     };
+    const fail = err => {
+      if (active?.audio !== audio || retrying) return;
+      if (document.hidden || attempt>=retryDelays.length || audio.error?.code===4 ||
+          err?.name==='NotAllowedError' || err?.name==='NotSupportedError') {
+        finish();
+        return;
+      }
+      clearTimeout(timeout);
+      retrying=true;
+      active.state='Opnieuw verbinden…';
+      refresh();
+      timeout=setTimeout(()=>{
+        if (active?.audio !== audio) return;
+        if (document.hidden) finish();
+        else play(id,attempt+1);
+      },retryDelays[attempt]);
+    };
     function wait() {
-      if (active?.audio !== audio) return;
+      if (active?.audio !== audio || waiting || retrying) return;
+      waiting=true;
       active.state = 'Verbinden…';
       refresh();
       clearTimeout(timeout);
       timeout = setTimeout(fail,20000);
     }
     audio.addEventListener('playing',()=>{
-      if (active?.audio !== audio) return;
+      if (active?.audio !== audio || !waiting) return;
+      // Soms herstelt de bestaande stream nog tijdens de wachttijd.
       clearTimeout(timeout);
+      waiting=retrying=false;
       active.state = 'Live';
       refresh();
+      // Een flapperende verbinding krijgt pas na 30 s stabiel afspelen nieuwe pogingen.
+      if (attempt) timeout=setTimeout(()=>{attempt=0},30000);
     });
     audio.addEventListener('waiting',wait);
     audio.addEventListener('pause',()=>{

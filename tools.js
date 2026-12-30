@@ -72,7 +72,7 @@ const data=[
 const lookup=k=>data.find(x=>x[0]===k);
 let pins=read('pins',[]);pins=Array.isArray(pins)?[...new Set(pins.filter(k=>lookup(k)))]:[];
 const box=document.createElement('dialog');box.id='tool31';box.setAttribute('aria-labelledby','toolTitle31');
-box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 5.0.1</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
+box.innerHTML='<header><div><small>MIJN HUIS 3D &nbsp; / &nbsp; 5.4.1</small><h2 id="toolTitle31">Mijn tools</h2></div><button id="toolClose31" aria-label="Sluiten">'+ico('close')+'</button></header><div id="toolBody31"></div><div class="tFoot"><span id="toolNote31" role="status"></span><button id="toolDone31">Gereed</button></div>';
 document.body.append(box);
 const bar=document.createElement('div');bar.id='port31';if(apple)start.after(bar);else{
  start.append(bar);
@@ -112,16 +112,31 @@ function change(k){
 }
 function drawCards(){
  const cards=$('toolCards31');cards.replaceChildren();
- for(const [k,n,desc,img,g] of data){
+ const term=query.toLocaleLowerCase('nl');
+ const shown=data.filter(([k,n,desc,img,g])=>(group===-1||group===g||group===-2&&pins.includes(k))&&
+   (n+' '+desc).toLocaleLowerCase('nl').includes(term));
+ txt($('toolCount541'),shown.length+(shown.length===1?' tool':' tools'));
+ $('toolReset541').hidden=group===-1&&!query;
+ area.querySelector('.tExtras541').hidden=group!==-1||!!query;
+ const sorted=group===-1?shown.sort((a,b)=>a[4]-b[4]):shown;
+ let previous=-1;
+ for(const [k,n,desc,img,g] of sorted){
+  if(group===-1&&previous!==g){
+   const heading=document.createElement('h3');heading.className='tGroup541';heading.textContent=groups[g];
+   cards.append(heading);previous=g
+  }
   const pinned=pins.includes(k);
-  if(group>=0&&g!==group||group===-2&&!pinned||!(n+' '+desc).toLocaleLowerCase('nl').includes(query.toLocaleLowerCase('nl')))continue;
   const row=document.createElement('div');row.className='tCard';row.dataset.color=g;
   const b=btn('',()=>open(k));b.className='tOpen';b.innerHTML='<span class="tIcon">'+ico(img)+'</span><span><b>'+n+'</b><small>'+desc+'</small></span>';
   const add=btn('',()=>change(k));add.className='tPin';add.dataset.pin=k;add.setAttribute('aria-pressed',String(pinned));
   add.title=n+(pinned?' verwijderen van beginscherm':' toevoegen aan beginscherm');add.setAttribute('aria-label',add.title);add.innerHTML=ico(pinned?'tick':'add');
   row.append(b,add);cards.append(row)
  }
- if(!cards.children.length)cards.textContent=group===-2&&!pins.length?'Kies bij Alle tools een plusje om een favoriet toe te voegen.':'Geen resultaten. Kies een andere categorie of zoekterm.';
+ if(!shown.length){
+  const empty=document.createElement('p');empty.className='tEmpty541';
+  empty.textContent=group===-2&&!pins.length?'Hier komen je favorieten. Tik bij Alle tools op + naast een tool.':'Geen tools gevonden. Kies een andere categorie of pas je zoekterm aan.';
+  cards.append(empty)
+ }
 }
 // Optional on-device ranking. Only tool identifiers drawn from the catalog are kept.
 const choiceKey48=prefix+'local-ranking-v1';
@@ -305,13 +320,29 @@ function settings48(){
 }
 
 function library(){
- page='list';txt($('toolTitle31'),'Mijn tools · '+data.length);txt($('toolDone31'),'Gereed');report('Tik op + om een tool vast te zetten. Tik op de naam om hem te openen.');
- area.innerHTML='<label class="tSearch"><input type="search" placeholder="Zoek een tool" aria-label="Zoek een tool" autocomplete="off"></label><div class="tTags"></div><div id="toolCards31"></div>';
- const search=area.querySelector('input');search.value=query;search.oninput=()=>{query=search.value.trim();drawCards()};
+ page='list';txt($('toolTitle31'),'Mijn tools · '+data.length);txt($('toolDone31'),'Sluiten');report('Met + zet je een favoriet op je beginscherm.');
+ area.innerHTML='<label class="tSearch"><input type="search" placeholder="Zoek een tool" aria-label="Zoek een tool" aria-controls="toolCards31" autocomplete="off"></label><div class="tTags" role="group" aria-label="Toon tools per categorie"></div><div class="tResult541"><strong id="toolCount541" role="status" aria-atomic="true"></strong><button type="button" id="toolReset541" hidden>Alles tonen</button></div><div id="toolCards31"></div>';
+ const search=area.querySelector('input'),filters=area.querySelector('.tTags');
+ search.value=query;search.oninput=()=>{query=search.value.trim();drawCards()};
+ function selectGroup(index){
+  group=index;
+  Array.from(filters.children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index+2)));
+  drawCards()
+ }
  ['Mijn keuze','Alle tools',...groups].forEach((n,i)=>{
-  const b=btn(n,()=>{group=i-2;for(const c of b.parentNode.children)c.setAttribute('aria-pressed',String(c===b));drawCards()});b.setAttribute('aria-pressed',String(group===i-2));area.querySelector('.tTags').append(b)
+  const b=btn(n,()=>selectGroup(i-2));b.setAttribute('aria-pressed',String(group===i-2));b.setAttribute('aria-controls','toolCards31');filters.append(b)
  });
- window.renderConnections32(area);strip48();drawCards();if(!box.open)box.showModal();area.scrollTop=0
+ $('toolReset541').onclick=()=>{query=search.value='';selectGroup(-1);filters.children[1].focus({preventScroll:true});area.scrollTop=0};
+ window.renderConnections32(area);strip48();
+ const links=area.querySelector('.c32launch'),extras=document.createElement('div');
+ extras.className='tExtras541';
+ area.querySelector('.tResult541').before(extras);
+ extras.append(area.querySelector('.ppStrip'));
+ if(links){
+  const heading=document.createElement('h3');heading.className='tGroup541';heading.textContent='Apparaten en verbindingen';
+  extras.append(heading,links)
+ }
+ drawCards();if(!box.open)box.showModal();area.scrollTop=0
 }
 function detail(k){
  page=k;txt($('toolTitle31'),lookup(k)[1]);txt($('toolDone31'),'Mijn tools');report('');area.replaceChildren();if(!box.open)box.showModal();area.scrollTop=0
@@ -477,7 +508,7 @@ function hub50(){
    tag.textContent='Op je thuisnetwerk';
    headline('Start op je pc of Mac','Maak van je eigen computer een domoticaserver. Laat die aan voor automatische schakelmomenten.');
    for(const [k,v] of [
-    ['1 · Open Mijn Huis 3D 5.0.1','Kies op Windows of macOS de knop Domoticaserver.'],
+    ['1 · Open Mijn Huis 3D 5.4.1','Kies op Windows of macOS de knop Domoticaserver.'],
     ['2 · Koppel je apparaten','Voeg een lamp of een schakelaar toe. Bij Lokale domotica kun je uitgangen van je installatie inlezen.'],
     ['3 · Kies je schakelmomenten','Maak een regel, kies de dagen en het uur, bewaar de regel en activeer hem op de computer.'],
     ['4 · Bedien via Android','Deel apparaten op de computer, activeer de verbinding bij Android en maak een tijdelijke code. Open de domoticaserver in de Android-app om te koppelen.']
@@ -736,7 +767,7 @@ function open(k,control75=false){
  if(k==='check')return check();
  if(k==='budget'&&!apple)return budget();
  if(apple&&k==='updates'){
-  detail(k);area.append(line('p','Webapp 5.0.1 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
+  detail(k);area.append(line('p','Webapp 5.4.1 · Bij het openen controleert de webapp op nieuwe bestanden. Sluit de andere vensters van de app en laad opnieuw.'),btn('Opnieuw laden',async()=>{const r=await navigator.serviceWorker?.getRegistration();try{await r?.update()}catch{return report('Controleer je internetverbinding en probeer opnieuw.')}location.reload()}));return
  }
  const appleViews={p1:'energy',tariffs:'energy',budget:'energy',alert:'energy',lights:'devices',heat:'devices',agenda:'more',shop:'more',cam:'cameras',bell:'cameras'};
  if(apple&&appleViews[k]){
@@ -1180,7 +1211,7 @@ function base(type,label){
   box=make('dialog');box.id='connect32';box.setAttribute('aria-labelledby','c32title');
   const top=make('div',null,'c32top'),h=make('div');
   title=make('h2');title.id='c32title';
-  h.append(make('small','MIJN HUIS 3D   /   5.0.1'),title);
+  h.append(make('small','MIJN HUIS 3D   /   5.4.1'),title);
   const close=button('Sluiten',()=>box.close());close.id='c32close';top.append(h,close);
   body=make('div',null,'c32body');msg=make('p',null,'c32status');msg.setAttribute('role','status');
   box.append(top,body,msg);document.body.append(box);
