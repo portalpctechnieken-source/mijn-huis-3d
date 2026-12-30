@@ -2,17 +2,17 @@
 
 # Mijn Huis 3D · Eigen Woning
 
-**Je computer kan nu je lampen en stekkers bedienen.** In de [eigen domoticaserver](#eigen-domoticaserver) maak je een scène of een weekprogramma. Vanaf een gekoppelde Android-telefoon of tablet bedien je de toestellen die je zelf deelt. Voor die functies heb je geen Home Assistant, Google-account of P1-meter nodig.
+**Bedien je woning vanaf je computer, tablet of gsm.** In de [eigen domoticaserver](#eigen-domoticaserver) maak je een scène of een weekprogramma. Vanaf een gekoppelde Android-telefoon of tablet bedien je de toestellen die je zelf deelt. Voor die functies heb je geen Home Assistant, Google-account of P1-meter nodig.
 
-Met **[Lokale domotica](#lokale-domotica)** bedien je in versie 5.0.1 ondersteunde lampen, dimmers en schakelaars van Qbus, Niko Home Control en IPBuilding. Op Windows, Mac en Android koppel je de installatie rechtstreeks via je thuisnetwerk. Op iPhone en iPad gebruik je je eigen Home Assistant.
+Met **[Lokale domotica](#lokale-domotica)** bedien je in versie 5.4.1 ondersteunde lampen, dimmers en schakelaars van Qbus, Niko Home Control en IPBuilding. Op Windows, Mac en Android koppel je de installatie rechtstreeks via je thuisnetwerk. Op iPhone en iPad gebruik je je eigen Home Assistant.
 
 **Gebouwd door PortalPC** · Meer informatie via [info@portalpc.be](mailto:info@portalpc.be)
 
 [Privacy en voorwaarden](#privacy-en-voorwaarden) · [Algemene voorwaarden](#algemene-voorwaarden) · [Zonder Google beginnen](#toestellen-toevoegen-zonder-google) · [Server toevoegen](#je-eigen-server-of-nas-toevoegen) · [Wat is nieuw?](#wat-veranderde-er) · [Bijwerken](#bijwerken-vanaf-een-eerdere-versie) · [Fout melden](#fout-melden)
 
-## Download versie 5.0.1
+## Download versie 5.4.1
 
-**Nieuw in 5.0.1** · [Radiovolume instellen](#radiovolume) · [Bijwerken vanaf 5.0](#bijwerken-vanaf-een-eerdere-versie) · [Eerste keer openen](#eerste-keer-openen)
+**[Nieuw in 5.4.1](#nieuw-in-deze-versie)** · [Bijwerken](#bijwerken-vanaf-een-eerdere-versie) · [Eerste keer openen](#eerste-keer-openen) · [Een tool terugvinden](#je-eigen-beginscherm-in-drie-stappen) · [Radio](#radio-bij-een-onderbreking) · [P1 en verbinding](#welke-melding-zie-je)
 
 **Domotica** · [Een eerste lamp instellen](#je-eerste-lamp) · [Dagen en uren kiezen](#een-lamp-elke-avond-aan-en-uit) · [Android koppelen](#android-koppelen) · [Thermostaat op Windows](#thermostaat-via-homekit)
 
@@ -20,15 +20,29 @@ Met **[Lokale domotica](#lokale-domotica)** bedien je in versie 5.0.1 ondersteun
 
 | Toestel | Download of webapp | Vereisten |
 | --- | --- | --- |
-| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v5.0.1/MijnHuis3D-Eigen-Woning-5.0.1.apk)** | Android 8 of hoger met een actuele Android System WebView |
-| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v5.0.1/MijnHuis3D-Eigen-Woning-5.0.1-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
-| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v5.0.1/MijnHuis3D-Eigen-Woning-5.0.1-Windows-x64.zip)** | Windows x64 met een moderne browser |
-| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v5.0.1/MijnHuis3D-Eigen-Woning-5.0.1-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
+| Android-telefoon of tablet | **[Download de APK](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v5.4.1/MijnHuis3D-Eigen-Woning-5.4.1.apk)** | Android 8 of hoger met een actuele Android System WebView |
+| **Windows 10 en 11 · installatie** | **[Download de Windows-installer](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v5.4.1/MijnHuis3D-Eigen-Woning-5.4.1-Setup-x64.exe)** | Windows x64 · installatiewizard per gebruiker |
+| Windows-pc · draagbare versie | **[Download de Windows-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v5.4.1/MijnHuis3D-Eigen-Woning-5.4.1-Windows-x64.zip)** | Windows x64 met een moderne browser |
+| Mac · testversie | **[Download de Mac-zip](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/download/v5.4.1/MijnHuis3D-Eigen-Woning-5.4.1-macOS-universal.zip)** | macOS 14 of hoger · Apple Silicon en Intel |
 | iPhone en iPad · webapp | **[Open in Safari](https://portalpctechnieken-source.github.io/mijn-huis-3d/)** | Recente Safari · [Zet op beginscherm](#iphone-en-ipad) |
 
-Je begint met een lege woning. Kies je eigen apparaten via **Mijn tools**. Voor gedeelde lampen en stekkers kun je de eigen domoticaserver gebruiken. Home Assistant blijft beschikbaar voor aanvullende koppelingen.
+Bij een eerste installatie begin je met een lege woning. Kies je eigen apparaten via **Mijn tools**. Voor gedeelde lampen en stekkers kun je de eigen domoticaserver gebruiken. Home Assistant blijft beschikbaar voor aanvullende koppelingen.
 
-Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v5.0.1) vind je dezelfde downloads. Kies het installatiebestand voor jouw toestel. De automatisch gemaakte bestanden **Source code** van GitHub bevatten geen installeerbare app.
+Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v5.4.1) vind je dezelfde downloads. Kies het installatiebestand voor jouw toestel. De automatisch gemaakte bestanden **Source code** van GitHub bevatten geen installeerbare app.
+
+## Nieuw in deze versie
+
+| Wat is er veranderd? | Zo gebruik je het | Beschikbaar op |
+| --- | --- | --- |
+| **Mijn tools** groepeert de knoppen per categorie en telt de zoekresultaten. | Zoek **Radio**, tik op **+** en open **Mijn keuze**. Met **Alles tonen** maak je de zoekopdracht en het filter leeg. | Alle versies |
+| **Radio** kan na een korte storing zelf opnieuw verbinden. | Laat de app zichtbaar. Wacht bij **Opnieuw verbinden…** even af. Als **Opnieuw** verschijnt, kun je zelf nog een keer proberen. | Alle versies |
+| **Energie** maakt onderscheid tussen een weggevallen meetdienst en verouderde P1-gegevens. | Kijk bij **Fout melden** of je **NET-01** of **P1-01** ziet. [Lees wat je per code kunt doen](#welke-melding-zie-je). | Windows, Mac en Android |
+
+![Het menu Mijn tools met Media geselecteerd. Onder de zoekbalk staan Radio, Kijkradio en TV en YouTube.](handleiding/mijn-tools-541.png)
+
+*De webapp met het filter Media. Tik op het plusteken naast Radio om de speler aan je favorieten toe te voegen. Het aantal tools verschilt per platform.*
+
+Gebruik je de vorige versie al? [Werk bij op elk toestel](#bijwerken-vanaf-een-eerdere-versie). De nieuwe menuknoppen en de radio werken op het toestel waarop je de app opent. Je hoeft hiervoor geen apparaten opnieuw te koppelen.
 
 ## Snel aan de slag
 
@@ -38,7 +52,7 @@ Bij [Releases](https://github.com/portalpctechnieken-source/mijn-huis-3d/release
 | [Een stekker bedienen met Android](#android-koppelen) | Domoticaserver → Android | De nieuwe app op computer en Android, op hetzelfde thuisnetwerk |
 | [Een installatie lokaal bedienen](#lokale-domotica) | Mijn tools → Lokale domotica | Het lokale adres en de juiste gegevens voor je merk |
 | [Het radiovolume regelen](#radiovolume) | Mijn tools → Radio | Internetverbinding |
-| [Radio bedienen vanaf mijn gsm](#radio-op-de-tablet-bedienen) | Radio → Tablet bedienen | Twee Android-toestellen met 5.0.1 en dezelfde Home Assistant |
+| [Radio bedienen vanaf mijn gsm](#radio-op-de-tablet-bedienen) | Radio → Tablet bedienen | Twee Android-toestellen met 5.4.1 en dezelfde Home Assistant |
 | [Buitenshuis mijn huis bedienen](#buitenshuis-verbinden) | Koppelingen → Verbinding | Een eigen, bereikbaar Home Assistant-adres met HTTPS |
 | [Een nachtschema maken](#cameraschemas-instellen) | Mijn tools → Cameraschema’s | Een camera en geschikte sensoren in Home Assistant |
 
@@ -48,7 +62,7 @@ Je kiest op elk toestel je eigen woning. De indeling en opgeslagen voorstellen b
 
 Met een Windows-pc of Mac die thuis aanblijft, kun je lampen en stekkers op vaste uren schakelen. De computer bewaart je regels en voert ze lokaal uit. Je kunt het tabblad van je browser sluiten. Houd het programma Mijn Huis 3D open en laat de computer wakker.
 
-| Wat wil je doen? | Zonder Home Assistant in 5.0.1 |
+| Wat wil je doen? | Zonder Home Assistant in 5.4.1 |
 | --- | --- |
 | Lamp of stekker schakelen en stand opvragen | Op Windows en Mac via een ondersteunde directe koppeling. Op Android ook via de gekoppelde computer. |
 | Meerdere toestellen met één knop bedienen | Maak op de computer een handmatige scène voor maximaal 12 toestellen. |
@@ -59,7 +73,7 @@ Met een Windows-pc of Mac die thuis aanblijft, kun je lampen en stekkers op vast
 
 ### Je eerste lamp
 
-1. Installeer **Eigen Woning 5.0.1** op Windows of Mac en open het dashboard. Gebruik bij een update hetzelfde gebruikersprofiel.
+1. Installeer **Eigen Woning 5.4.1** op Windows of Mac en open het dashboard. Gebruik bij een update hetzelfde gebruikersprofiel.
 2. Kies **Mijn tools → Toestel toevoegen** voor [Hue, Shelly Gen2+ of een geschikte Tuya-stekker](#lampen-en-stopcontacten-toevoegen). Voor **Qbus, Niko Home Control I of II en IPBuilding** open je [Lokale domotica](#lokale-domotica) en lees je de uitgangen van je installatie in. Bij een oudere koppeling open je die installatie één keer opnieuw.
 3. Open **Domoticaserver → Apparaten**. Controleer eerst de stand van een lamp die je kunt zien. Schakel die één keer en vergelijk de bevestiging met de echte lamp.
 4. Ontbreekt een lamp? Controleer of ze via de computer zelf te bedienen is. Alleen lokaal gekoppelde schakelbare uitgangen komen in de lijst. Een toestel dat alleen in Google Home of Home Assistant staat, verschijnt hier niet vanzelf.
@@ -80,7 +94,7 @@ De server volgt de klok en tijdzone van de computer. Een schakelmoment kan binne
 
 1. Kies op de computer **Domoticaserver → Apparaten → Delen** bij elke lamp of stekker die je vanaf je Android-toestellen wilt bedienen. Alle gekoppelde Android-toestellen krijgen toegang tot dezelfde selectie.
 2. Ga op de computer naar **Domoticaserver → Android**. Kies het adres van je computer op je vertrouwde thuisnetwerk. Tik op **Koppeling inschakelen** en **Koppelcode maken**.
-3. Verbind je Android-telefoon of tablet met hetzelfde thuisnetwerk. Kies in de APK van 5.0.1 **Domoticaserver → Koppeling → Computer koppelen**. Vul de volledige koppeltekst binnen vijf minuten in. Gebruik voor elk volgend toestel een nieuwe code. Deel de code nooit via een openbaar bericht of een schermafbeelding.
+3. Verbind je Android-telefoon of tablet met hetzelfde thuisnetwerk. Kies in de APK van 5.4.1 **Domoticaserver → Koppeling → Computer koppelen**. Vul de volledige koppeltekst binnen vijf minuten in. Gebruik voor elk volgend toestel een nieuwe code. Deel de code nooit via een openbaar bericht of een schermafbeelding.
 4. Ga naar **Apparaten** op Android. Vraag de stand op en probeer je testlamp. De computer moet bereikbaar blijven. Regels maken, logboek bekijken, thermostaat bedienen en toestellen delen doe je op de computer.
 5. Kies op de computer **Delen stoppen** bij een toestel om het voor alle gekoppelde Android-toestellen te verbergen en bediening te blokkeren. Bij een verloren gsm kies je **Alle koppelingen intrekken** en koppel je de overige toestellen opnieuw. **Koppeling uitschakelen** stopt ook de lokale netwerkdienst.
 
@@ -108,7 +122,7 @@ Voor dagelijks gebruik volstaat de gewone app. Wie zelf een permanente taak wil 
 
 ## Lokale domotica
 
-Op **Windows, Mac en Android** kun je in versie 5.0.1 rechtstreeks lampen, dimmers en schakelaars bedienen. De bestaande controller en zijn programmering blijven in gebruik. Voor deze route heb je geen Google-account of Home Assistant nodig. Op **iPhone en iPad** gebruik je [je eigen Home Assistant](#domotica-via-home-assistant).
+Op **Windows, Mac en Android** kun je in versie 5.4.1 rechtstreeks lampen, dimmers en schakelaars bedienen. De bestaande controller en zijn programmering blijven in gebruik. Voor deze route heb je geen Google-account of Home Assistant nodig. Op **iPhone en iPad** gebruik je [je eigen Home Assistant](#domotica-via-home-assistant).
 
 ### Welk adres vul ik in?
 
@@ -196,11 +210,20 @@ Kies **Verkleinen** om de minispeler te gebruiken. Het volume en de demping blij
 
 **Nog altijd stil?** Controleer het mediavolume van je toestel en kijk of je de juiste luidspreker of hoofdtelefoon gebruikt. De bediening is getest met gesimuleerde radioweergave. Daarmee is het geluid uit de luidsprekers van echte toestellen niet gecontroleerd.
 
+### Radio bij een onderbreking
+
+1. Open **Mijn tools → Radio**, kies een zender en laat de app zichtbaar. Met **Verkleinen** kun je het dashboard blijven gebruiken.
+2. Valt de verbinding kort weg, dan probeert de speler dezelfde zender maximaal twee keer opnieuw. De eerste wachttijd is één seconde, de tweede drie seconden. Als de stream blijft laden, krijgt die eerst twintig seconden om te herstellen.
+3. Bij **Opnieuw verbinden…** blijven volume en demping behouden. Met **Pauze**, **Stop** of een andere zender annuleer je de geplande poging.
+4. Zie je **Onderbroken**? Controleer je internetverbinding en tik op **Opnieuw**. Probeer een andere zender als alleen deze stream uitvalt.
+
+Bij een verborgen app, een geblokkeerde afspeelactie of een ongeschikt audioformaat kunnen de automatische pogingen uitblijven. Open de speler opnieuw en tik zelf op **Opnieuw**. Voor een stille speler die wel verder speelt, zie [Radiovolume](#radiovolume).
+
 ## Radio op de tablet bedienen
 
 Je gsm kiest de zender. De tablet speelt de radiostream zelf af. De app stuurt hiervoor de zenderkeuze of pauze en een tijdstip naar je eigen Home Assistant. Die kan de geschiedenis van de helper bewaren. Geluid van andere apps op je gsm valt hierbuiten.
 
-1. Installeer op je **Android-tablet én Android-gsm** versie 5.0.1. Verbind elk toestel via **Koppelingen** met dezelfde Home Assistant. Geef elk toestel een eigen toegangstoken. Gebruik automatische tijd op beide apparaten.
+1. Installeer op je **Android-tablet én Android-gsm** versie 5.4.1. Verbind elk toestel via **Koppelingen** met dezelfde Home Assistant. Geef elk toestel een eigen toegangstoken. Gebruik automatische tijd op beide apparaten.
 2. Open in Home Assistant **Instellingen → Apparaten en diensten → Helpers → Helper aanmaken → Tekst**. Geef de helper de naam **Mijn Huis 3D Radio**, kies minstens **64** als maximumlengte en controleer de entiteits-ID `input_text.mijn_huis_3d_radio`. De app gebruikt precies deze naam. [Uitleg van Home Assistant](https://www.home-assistant.io/integrations/input_text/).
 3. Open op de tablet **Radio → Tablet bedienen → Op dit toestel ontvangen**. Wacht op **Ontvangst aan**. Zet het mediavolume zacht voor de eerste test. Je kunt terug naar het huis zolang de app zichtbaar blijft.
 4. Open op de gsm **Radio → Tablet bedienen**, kies bijvoorbeeld **MNM** in de keuzelijst en tik op **Speel op tablet**. Kies een andere zender om te wisselen. Tik op **Pauze** om te stoppen. De gewone zenderknoppen spelen op de gsm zelf.
@@ -311,6 +334,7 @@ Ook een start door een andere app kan als extra uur tellen. De regel kan de ther
 
 ## Wat veranderde er?
 
+- **[5.4.1](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v5.4.1)** groepeert [Mijn tools](#je-eigen-beginscherm-in-drie-stappen) per categorie, toont het aantal zoekresultaten en voegt **Alles tonen** toe. [Radio](#radio-bij-een-onderbreking) probeert bij een korte storing opnieuw verbinding te maken. Op Windows, Mac en Android leidt een onbereikbare meetdienst niet langer tegelijk tot een [P1-waarschuwing](#welke-melding-zie-je).
 - **[5.0.1](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v5.0.1)** onthoudt het [radiovolume](#radiovolume) en de demping per toestel. Bij 0% kun je in de speler en de minispeler met één tik naar 25%.
 - **[5.0](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v5.0)** brengt een eigen domoticaserver voor Windows en Mac. Maak lokale scènes en een weekklok, deel geselecteerde lampen en stekkers met Android en controleer opdrachten in het logboek. Op Windows kun je één vrije HomeKit-thermostaat rechtstreeks proberen. De webapp toont de stappen voor de computer.
 - **[4.2](https://github.com/portalpctechnieken-source/mijn-huis-3d/releases/tag/v4.2)** voegt het kerstthema en een instelhulp voor een extra verwarmingsuur toe. Bij geblokkeerde opslag krijg je een specifieke melding voor snelkoppelingen, opstellingen en het maandbudget waar beschikbaar. Op smalle Android-schermen past de instelknop op twee regels.
@@ -350,9 +374,11 @@ In **Mijn tools** vind je ook deze mogelijkheden. De bestaande favorieten blijve
 
 ## Je eigen beginscherm in drie stappen
 
-1. Open **Mijn tools**. Zoek een naam of kies **Woning**, **Energie**, **Dagelijks**, **Media** of **Techniek**.
+1. Open **Mijn tools → Alle tools**. Kies **Woning**, **Energie**, **Dagelijks**, **Media** of **Techniek**. Typ een naam in **Zoek een tool** om binnen je keuze te zoeken. Boven de lijst staat hoeveel tools er overblijven.
 2. Tik op **+** bij de tools die je vaak gebruikt. Met het vinkje haal je een snelkoppeling weer weg. De instellingen van het apparaat blijven bewaard.
-3. Tik op de naam om een tool te openen. Je favorieten staan onder de hoofdknoppen. Veeg naar links om meer knoppen te zien.
+3. Tik op **Mijn keuze** om de favorieten van dit toestel te zien. Tik op de naam om een tool te openen. Ga terug naar de lijst en kies **Sluiten** om het menu te sluiten.
+
+**Waar zijn mijn knoppen?** Tijdens het zoeken en filteren verdwijnen de extra snelkoppelingen tijdelijk uit beeld. Tik op **Alles tonen** om de volledige lijst en snelkoppelingen te herstellen. Je favorieten blijven staan.
 
 ![Voorbeeld van het dashboard met vier vastgezette tools](https://raw.githubusercontent.com/portalpctechnieken-source/portalpctechnieken-source/main/beelden/voorbeeld-31.png)
 
@@ -505,12 +531,14 @@ De app houdt alleen foutcodes bij in het geheugen. Sluiten of opnieuw laden wist
 
 ## Bijwerken vanaf een eerdere versie
 
-**Gebruik je 5.0?** Maak eerst een back-up. Kies hieronder je toestel en werk bij naar 5.0.1. Open daarna **Mijn tools → Radio** en controleer het [radiovolume](#radiovolume) op het toestel dat afspeelt.
+**Van 5.0 of 5.0.1 naar 5.4.1** · Bewaar eerst een back-up van je instellingen. Gebruik de [download voor jouw toestel](#download-versie-541) en behoud je gebruikersprofiel. Wis de appgegevens of browseropslag niet. Werk de gsm en tablet elk apart bij als je beide gebruikt.
 
 - **iPhone en iPad** · Open de webapp met internetverbinding en geef de update even tijd. Sluit de webapp daarna volledig en open ze opnieuw. Onder **Meer** zie je **Fout melden**.
 - **Android** · Open de nieuwe APK op hetzelfde toestel en kies **Bijwerken**. Laat de bestaande app staan.
 - **Windows** · Sluit Mijn Huis 3D en open de nieuwe installer. Gebruik dezelfde Windows-gebruiker en browser om je gegevens te behouden. Gebruik je de zip, pak die dan volledig uit in een aparte map. Vanaf 3.0 opent **Controleren op updates** in het startvenster het updatescherm. Kies **Nu controleren** en open zelf de aangeboden download.
 - **Mac** · Stop Mijn Huis 3D, pak de Mac-zip uit en vervang de app in de map Apps. Gebruik dezelfde Mac-gebruiker en hetzelfde browserprofiel.
+
+**Controle na het bijwerken** · Op Android, Windows en Mac staat de geïnstalleerde versie bij **Updates**. Controleer of je **5.4.1** ziet. Open op elk toestel **Mijn tools**, kies **Media** en tik op **Alles tonen**. Controleer of je opgeslagen favorieten nog onder **Mijn keuze** staan. Op iPhone en iPad kun je aan deze nieuwe knoppen zien dat de webapp is vernieuwd.
 
 Vanaf versie 0.3 kun je via **Updates → Nu controleren** de laatste publicatie opvragen. Wil je automatisch een melding? Vink **Dagelijks controleren** aan. De app kijkt bij het openen en tijdens gebruik of de vorige controle minstens 24 uur geleden was. Een nieuw versienummer verschijnt bovenaan. Tik erop om de download te openen. Je beslist zelf of je de update installeert.
 
@@ -544,6 +572,16 @@ Deze versie gebruikt de lokale HomeWizard-API v1. Een USB-kabel, v2-token of P1-
 **Metingen lezen** · Positief vermogen is afname van het net. Negatief vermogen is teruglevering. De grafiek toont de laatste 24 uur met gemiddelden per minuut. Je kunt de metingen ook als CSV bewaren. Gas, water en fasen verschijnen als de meter die gegevens levert.
 
 De app vraagt ongeveer elke vijf seconden een meting op. Laat op Android het dashboard zichtbaar om te blijven meten. Gemiste metingen worden niet aangevuld. De geschiedenis hoort bij het lokale adres van de meter. Exporteer je gegevens voor je van adres wisselt.
+
+### Welke melding zie je?
+
+Op Windows, Mac en Android staan de recente codes bij **Mijn huis instellen → Fout melden**. Kijk naar het tijdstip van de laatste code. Een eerdere fout kan na herstel nog in de lijst staan.
+
+| Melding | Wat betekent dit? | Wat kun je doen? |
+| --- | --- | --- |
+| **NET-01** · Meetdienst niet bereikbaar | Het dashboard kreeg geen bruikbaar antwoord van de meetdienst. De toestand van de meter is op dat moment onbekend. | Controleer of de app nog draait. Laat op Windows of Mac ook het kleine startvenster open. Heropen het dashboard en controleer je verbinding. |
+| **P1-01** · Metergegevens onderbroken | De meetdienst antwoordt, maar voor de ingestelde meter ontbreekt een actuele meting. | Controleer in HomeWizard Energy of het wattage verandert. Controleer daarna het lokale adres en de lokale API en kies **Test meter**. |
+| **Laatste meting · niet live** | Je ziet de laatst ontvangen waarde. Het huidige verbruik kan anders zijn. | Wacht op een nieuwe meting. Zodra die binnenkomt, keert de actuele weergave vanzelf terug. |
 
 ## Tarieven voor stroom, gas en water
 
@@ -647,13 +685,13 @@ Bij de Mac-download staan licenties in de map `Licenties` en in de app bij de bi
 
 | Bestand | SHA-256 |
 | --- | --- |
-| Windows-installer | `791c52479db607df374375af4993294d25bdf20674e548e5b8bae7d92e9b9336` |
-| APK | `ee9895a366b0967bcfffc31a004a1ccd1992f114bc6d5ba86d3b93c95f12be29` |
-| Windows-zip | `8b1e171a6b18dcda84bea8ff6d7f14678488a975bd142f30901d2d2bab48c940` |
-| Mac-zip | `164927a0fa844cb1323c3578c65ab27f5d92c1aed069ba1d423fcd1cea89e152` |
+| Windows-installer | `37b935d15fb285019b645d04b9e9795845551cd8a73c79581dd44271606131d0` |
+| APK | `5a067bd610fb192c993f1ae7ae691b3533f731450925aff95723ce7058f056e9` |
+| Windows-zip | `b21b706956fbd97e78fd7927a46ac482c084e816c95b8ac8c91f55fe2344e86d` |
+| Mac-zip | `5b5950ec435f21435fddb7f8c9734e8a81ad6beb2576644d01072847b47e26d0` |
 
-Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-5.0.1-macOS-universal.zip`.
+Op de Mac kun je in de downloadmap de waarde controleren met `shasum -a 256 MijnHuis3D-Eigen-Woning-5.4.1-macOS-universal.zip`.
 
-In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-5.0.1*`. Vergelijk de waarde voor jouw bestand met de tabel.
+In PowerShell kun je in de downloadmap de waarden opvragen met `Get-FileHash .\MijnHuis3D-Eigen-Woning-5.4.1*`. Vergelijk de waarde voor jouw bestand met de tabel.
 
 </details>
