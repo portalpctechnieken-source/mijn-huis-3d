@@ -178,9 +178,9 @@ function sizing(){
 async function loadModel(){
   sizing();
   if(!photo&&!model){
-    try{const h=await import('./house.js');model??=h.mountHouse($('scene'));model.setNight(night);model.setPower(power)}
+    try{const h=await import('./house.js');model??=h.mountHouse($('scene'),()=>{model?.dispose();model=null;loadModel()});model.setNight(night);model.setPower(power)}
     catch{photo=true;tell('3D is hier niet beschikbaar. De huisfoto wordt getoond.')}
-    if(!model?.available){photo=true;$('model').disabled=true}
+    // Bij verlies van WebGL toont de scène de huisfoto en een nieuwe poging.
     sizing();
   }
 }

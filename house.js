@@ -5,10 +5,15 @@ import {OrbitControls} from './vendor/OrbitControls.js';
 const daySky = 'radial-gradient(ellipse at 30% 16%, #f5f6da86, transparent 56%), linear-gradient(160deg,#a5d7e4,#ddeddf 62%,#9fbfb3)';
 const nightSky = 'radial-gradient(ellipse at 68% 24%, #304e7455, transparent 70%), linear-gradient(155deg,#0b172b,#1d3650 58%,#0d2133)';
 const PI = Math.PI;
+const retryHosts=new WeakSet();
 
-export function mountHouse(host) {
+export function mountHouse(host,retry) {
   const doc = host.ownerDocument;
   const view = doc.defaultView;
+  // Houd bij elke nieuwe poging de 3D-buffers klein, ook op een pc.
+  const retrying=retryHosts.has(host);
+  const mobile=retrying || view.navigator.maxTouchPoints>0 || /Android/i.test(view.navigator.userAgent);
+  const budget=retrying?540000:mobile?950000:2000000;
   const canvas = doc.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none';
   canvas.setAttribute('role','img');
@@ -17,11 +22,28 @@ export function mountHouse(host) {
   let live = true, active = true, night = false, disposed = false, watts = null;
   let frame = 0, observer, viewport, visible = true, width = 0, height = 0;
   let renderer, controls, scene, camera, model, image;
+  let retryButton, activeFlows=false, animating=false, last=0;
+  const reduced=view.matchMedia('(prefers-reduced-motion: reduce)');
   const handle = {
+    rotate(){
+      if(disposed||!live)return false;
+      controls.autoRotate=!controls.autoRotate;
+      schedule();
+      return controls.autoRotate
+    },
+    setUsage(data){
+      if(disposed||!live)return;
+      const fresh=data&&!data.stale&&!data.serverUnavailable;
+      const p=fresh?data.meter?.active_power_w:null;
+      handle.setPower(p);
+      activeFlows=model.usage(fresh?data.recent_use:null,p);
+      schedule()
+    },
     get available(){return live && !disposed},
     setActive(state){
       if(disposed)return;
       active = !!state;
+      if(image){image.hidden=!active;retryButton.hidden=!active}
       resume();
     },
     setNight(state){
@@ -38,14 +60,14 @@ export function mountHouse(host) {
     },
     reset(){
       if(disposed || !live)return;
-      controls.reset();
+      controls.autoRotate=false;controls.reset();
       schedule();
     },
     dispose(){
       if(disposed)return;
       disposed = true;
       release();
-      image?.remove();
+      image?.remove();retryButton?.remove();
     }
   };
 
@@ -60,23 +82,34 @@ export function mountHouse(host) {
     canvas.removeEventListener('webglcontextlost',fallback);
     controls?.dispose();
     scene?.traverse(obj=>{
+      if(obj.isInstancedMesh)obj.dispose();
       obj.geometry?.dispose();
       obj.material?.map?.dispose();
       obj.material?.dispose();
       obj.shadow?.dispose();
     });
     renderer?.dispose();
+    if(renderer&&!renderer.getContext().isContextLost())renderer.forceContextLoss();
     canvas.remove();
     renderer = controls = model = scene = camera = null;
   }
-  function fallback(){
+  function fallback(event){
+    event?.preventDefault?.();
     if(!live || disposed)return;
+    retryHosts.add(host);
     release();
     image = doc.createElement('img');
     image.alt = 'Huis met zonnepanelen en tuin';
     image.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
     image.src = new URL('./house-day.png',import.meta.url).href;
     host.prepend(image);
+    retryButton=doc.createElement('button');
+    retryButton.type='button';
+    retryButton.style.cssText='position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #c0ffdd;border-radius:12px;padding:12px 18px;font:600 15px system-ui;color:#092833;background:#97f4d3;white-space:nowrap;cursor:pointer;min-height:44px';
+    retryButton.textContent='3D opnieuw openen';
+    retryButton.onclick=()=>{if(!disposed&&active)retry()};
+    host.append(retryButton);
+    image.hidden=retryButton.hidden=!active;
     lights();
   }
   function lights(){
@@ -97,21 +130,22 @@ export function mountHouse(host) {
     if(enabled())schedule();
     else {view.cancelAnimationFrame(frame);frame=0}
   }
-  // Geen animatielus. Een gebaar of nieuwe weergave kost hoogstens één frame per schermverversing.
+  // Teken alleen op verzoek, of bij draaiing en actieve energiestromen.
   function schedule(){
-    if(!frame && enabled())frame = view.requestAnimationFrame(paint);
+    if(!frame && !animating && enabled())frame = view.requestAnimationFrame(paint);
   }
-  function paint(){
+  function paint(t){
     frame=0;
     if(!enabled())return;
+    const moving=controls.autoRotate||activeFlows&&!reduced.matches&&!retrying;
+    if(last && t-last < (retrying?45:mobile||moving?31:15)){schedule();return}
     const w=host.clientWidth,h=host.clientHeight;
     if(!w || !h)return;
     try{
       if(w!==width || h!==height){
         width=w;height=h;
-        const ratio=Math.min(view.devicePixelRatio || 1,2.4,Math.sqrt(2350000/(w*h)));
-        renderer.setPixelRatio(ratio);
-        renderer.setSize(w,h,false);
+        const ratio=Math.min(view.devicePixelRatio||1,mobile?1.6:2.4,Math.sqrt(budget/(w*h)),(mobile?2048:3072)/Math.max(w,h));
+        renderer.setDrawingBufferSize(w,h,ratio);
         const scale=Math.max(11.94,19.5*h/w);
         camera.left=-scale*w/h/2;
         camera.right=-camera.left;
@@ -119,35 +153,49 @@ export function mountHouse(host) {
         camera.bottom=-camera.top;
         camera.updateProjectionMatrix();
       }
+      animating=true;
+      if(controls.autoRotate)controls.update(Math.min(.06,(t-last)*.001));
+      if(activeFlows)model.advance(reduced.matches?0:t);
       renderer.render(scene,camera);
+      animating=false;
+      last=t;
+      if(moving)schedule();
     }catch{fallback()}
   }
 
   try{
-    const options={alpha:true,antialias:true,powerPreference:'low-power'};
+    // MSAA kost op aanraakschermen meerdere extra kleur- en dieptebuffers.
+    const options={alpha:true,antialias:!mobile,powerPreference:'low-power'};
     const context=canvas.getContext('webgl2',options);
     if(!context){fallback();return handle}
     renderer=new THREE.WebGLRenderer({...options,canvas,context});
     renderer.setClearColor(0,0);
-    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.enabled=!retrying;
     renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     renderer.shadowMap.autoUpdate=false;
     renderer.shadowMap.needsUpdate=true;
     scene=new THREE.Scene();
-    model=build(scene);
+    model=build(scene,mobile);
     camera=new THREE.OrthographicCamera(-10,10,5,-5,.5,90);
     camera.position.set(13,13.4,21);
     controls=new OrbitControls(camera,canvas);
     controls.target.set(0,1.61,0);
     controls.enablePan=false;
     controls.rotateSpeed=.7;
+    controls.zoomSpeed=.72;
     controls.minPolarAngle=.48;
     controls.maxPolarAngle=1.38;
     controls.minZoom=.76;
     controls.maxZoom=3;
     controls.update();
     controls.saveState();
-    controls.addEventListener('change',schedule);
+    let lastZoom=camera.zoom;
+    controls.addEventListener('change',()=>{
+      // Een ongeldige afstand tussen twee vingers mag de projectie niet wissen.
+      if(Number.isFinite(camera.zoom))lastZoom=camera.zoom;
+      else{camera.zoom=lastZoom;camera.updateProjectionMatrix()}
+      schedule()
+    });
     if(view.ResizeObserver){
       observer=new view.ResizeObserver(schedule);
       observer.observe(host);
@@ -166,7 +214,7 @@ export function mountHouse(host) {
   return handle;
 }
 
-function build(scene){
+function build(scene,mobile){
   // Voeg gelijksoortige onderdelen per materiaal samen, ook het kleine tegel- en plantenwerk.
   const pools=new Map();
   const solid=new THREE.MeshLambertMaterial({vertexColors:true});
@@ -263,9 +311,9 @@ function build(scene){
   box(.55,1.68,.62,cx-1.42,5.08,-1.62,0xb26f50);
   box(.71,.14,.78,cx-1.42,5.96,-1.62,graphite);
   box(.34,.19,.38,cx-1.42,6.11,-1.62,bluegray);
-  function windowAt(x,y,z,w,h,side=0){
+  function windowAt(x,y,z,w,h,side=0,back=false){
     function layer(d,wd,ht,off,lift,mat){
-      const offset=side ? 0 : d;
+      const offset=side ? 0 : back ? -d : d;
       box(side ? .1 : wd,ht,side?wd:.1,x+(side?d*side:off),y+lift,z+offset+(side?off:0),mat);
     }
     layer(.04,w,h,0,0,graphite);
@@ -279,6 +327,16 @@ function build(scene){
     windowAt(x,3.12,2.12,1.23,1.04);
   }
   windowAt(cx,4.25,2.12,.96,1.1);
+  // Achteraan een terrasdeur, een keukenraam en ramen onder de nok.
+  const rear=cz-2.6;
+  windowAt(cx-1.1,1.16,rear,2.82,2.19,0,true);
+  box(3.12,.12,.43,cx-1.1,.06,rear-.235,stone);
+  windowAt(cx+1.57,1.47,rear,1.68,1.14,0,true);
+  for(const x of [cx-1.55,cx+1.55])windowAt(x,3.12,rear,1.35,1.02,0,true);
+  windowAt(cx,4.25,rear,.96,1.1,0,true);
+  for(const x of [cx-2.91,cx+2.91])box(.075,3.84,.086,x,1.92,rear-.064,bluegray);
+  patch(cx,cz,10,8.5,shade);
+  patch(3.83,-.85,5.7,6.6,shade);
   box(1.52,3.06,.12,cx,1.54,2.175,0x835134);
   for(let i=-6;i<=6;i++)box(.092,3.06,.06,cx+i*.115,1.54,2.24,wood);
   box(1.08,2.22,.13,cx,1.11,2.29,graphite);
@@ -380,7 +438,8 @@ function build(scene){
   const sun=new THREE.DirectionalLight(0xffefd7,2.22);
   sun.position.set(-6,13,9);
   sun.castShadow=true;
-  sun.shadow.mapSize.set(1024,1024);
+  const shadowSize=mobile?512:1024;
+  sun.shadow.mapSize.set(shadowSize,shadowSize);
   sun.shadow.bias=-.0005;
   sun.shadow.normalBias=.021;
   Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:36});
@@ -388,7 +447,39 @@ function build(scene){
   porch.position.set(cx,1.87,3.33);
   scene.add(sky,sun,porch);
   cable.visible=false;
+  // De openbare voorbeeldwoning heeft op alle schermen dezelfde gevel, tuin en daklijn.
+  const streams=[],point=new THREE.Vector3();
+  function stream(kind,points,color){
+    const path=new THREE.CurvePath();
+    for(let i=1;i<points.length;i++){
+      path.add(new THREE.LineCurve3(new THREE.Vector3(...points[i-1]),new THREE.Vector3(...points[i])))
+    }
+    const tube=new THREE.Mesh(new THREE.TubeGeometry(path,mobile?24:48,.027,6,false),new THREE.MeshBasicMaterial({color}));
+    const dots=new THREE.InstancedMesh(new THREE.SphereGeometry(.068,8,6),new THREE.MeshBasicMaterial({color:0xffffff}),6);
+    tube.visible=dots.visible=false;dots.frustumCulled=false;
+    scene.add(tube,dots);
+    streams.push({kind,path,tube,dots})
+  }
+  stream('export',[[1.58,4.52,1.43],[2.67,3.8,1.6],[2.67,.24,2.4],[1.49,.24,2.63],[1.49,.42,4.58]],0x25da99);
+  stream('import',[[1.49,.42,4.58],[1.49,.17,3.2],[.6,.17,3.2],[.6,.17,2.2]],0x215bdd);
+  stream('gas',[[-5.7,.16,4.92],[-3.97,.16,4.92],[-3.97,.16,2.3],[-3.75,.16,2.12]],0xff9b43);
+  stream('water',[[-5.7,.16,5.15],[-3.63,.16,5.15],[-3.63,.16,2.18]],0x83e5ff);
   return {
+    usage(recent,p){
+      for(const row of streams){
+        row.tube.visible=row.dots.visible=row.kind==='export'?p<0:row.kind==='import'?p>0:recent?.[row.kind]>0
+      }
+      return streams.some(s=>s.tube.visible)
+    },
+    advance(t){
+      for(const {path,dots} of streams)if(dots.visible){
+        for(let i=0;i<6;i++){
+          path.getPoint((t/4500+i/6)%1,point);
+          dots.setMatrixAt(i,matrix.makeTranslation(point.x,point.y,point.z));
+        }
+        dots.instanceMatrix.needsUpdate=true
+      }
+    },
     illuminate(dark){
       sky.color.setHex(dark?0x8aaedb:0xe4f5ff);
       sky.groundColor.setHex(dark?0x5d7396:0xd9cbb6);
